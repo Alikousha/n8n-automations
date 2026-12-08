@@ -1,9 +1,9 @@
 # n8n Automations – Portfolio
 
 Production n8n workflows built and run by **Ali Kousha**, Freelance Technical Specialist (Web & AI) at [elAIguide](https://elaiguide.com).
-Each folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps.
+Each open-source folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps. One folder is a showcase only (marked below).
 
-All four run (or ran) in production on a self-hosted n8n instance. The design rule is the same everywhere:
+All of them run (or ran) in production on a self-hosted n8n instance. The design rule is the same everywhere:
 **use AI only where it is needed, and let deterministic code check everything the AI produces.**
 
 | Automation | Business problem | Result | Key tech |
@@ -12,6 +12,7 @@ All four run (or ran) in production on a self-hosted n8n instance. The design ru
 | [Bewerbungs-Copilot](bewerbungs-copilot/) | Job search across many portals takes hours per day | Daily search, honest AI scoring, tailored cover letter + CV as PDF, human approval before sending | n8n, Bundesagentur für Arbeit API, Gemini, Gotenberg, Telegram, Gmail |
 | [AI Receptionist (dental practice demo)](ai-receptionist-dental-practice/) | Practices miss calls and messages outside opening hours | 24/7 web chat in German and English that answers FAQs and books into Google Calendar, with booking rules enforced in code | n8n AI Agent, Gemini, Google Calendar, webhooks |
 | [Instagram Keyword Bot](instagram-keyword-bot/) | Comments asking for a resource need a manual reply + DM | Keyword comment → public reply + one private DM within seconds, deduplicated | n8n, Meta Graph API webhooks, JavaScript |
+| [Instagram AI Community Manager](instagram-ai-community-manager/) *(showcase, not open source)* | Many DMs and comments with the same questions; "link in bio" makes people search | AI DM answers grounded in official sources, comment replies, and a keyword that DMs the guide section matching each post's caption; followers only | n8n AI Agent, Gemini, search tool, Meta Graph API, JavaScript |
 
 ## Infrastructure
 
@@ -58,3 +59,5 @@ Betrieb: selbst gehostetes n8n auf einem Linux-VPS mit Docker Compose, Caddy (TL
 ## License
 
 [MIT](LICENSE)
+
+Exception: `instagram-ai-community-manager/` is a showcase of a client workflow. Its workflow is not published and is not covered by the MIT license (all rights reserved).

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3046 1600" width="3046" height="1600" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="3046" height="1600" fill="#141414"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a8a"/></marker></defs>
+<path d="M260,188.0 C320,188.0 319,188.0 379,188.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M579,188.0 C639,188.0 638,188.0 698,188.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,620.0 C320,620.0 319,740.0 379,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,860.0 C320,860.0 319,740.0 379,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M579,740.0 C639,740.0 638,740.0 698,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M898,740.0 C958,740.0 957,740.0 1017,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1217,726.0 C1291.0,726.0 1291.0,332.0 1365,332.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1217,740.0 C1277,740.0 1217,910.0 1277,910.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1217,754.0 C1349.0,754.0 1349.0,1244.0 1481,1244.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1565,332.0 C1625,332.0 1595,332.0 1655,332.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1855,325.0 C1915,325.0 1740,92.0 1800,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1855,339.0 C1915,339.0 1885,428.0 1945,428.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2000,92.0 C2060,92.0 2030,92.0 2090,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2290,92.0 C2462.5,92.0 1772.5,236.0 1945,236.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2145,236.0 C2205,236.0 2175,332.0 2235,332.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2145,428.0 C2205,428.0 2175,332.0 2235,332.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2435,325.0 C2495,325.0 2465,308.0 2525,308.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1681,733.0 C1842.0,733.0 1842.0,740.0 2003,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1681,747.0 C1842.0,747.0 1842.0,932.0 2003,932.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1477,910.0 C1537,910.0 1477,910.0 1537,910.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1737,910.0 C1797,910.0 1737,910.0 1797,910.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1997,903.0 C2255.0,903.0 1223.0,740.0 1481,740.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1997,917.0 C2057,917.0 1997,1040.0 2057,1040.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2203,733.0 C2364.0,733.0 2364.0,716.0 2525,716.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2725,716.0 C2785,716.0 2726,716.0 2786,716.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1407.0,972 C1407.0,912 1581.0,832 1581.0,772" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1813.0,972 C1813.0,912 1581.0,832 1581.0,772" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1610.0,972 C1610.0,912 1581.0,832 1581.0,772" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1681,1244.0 C1842.0,1244.0 1842.0,1244.0 2003,1244.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2203,1237.0 C2263,1237.0 2262,1220.0 2322,1220.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1581.0,1476 C1581.0,1416 1581.0,1336 1581.0,1276" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<rect x="60" y="156" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="156" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="184" fill="#F2EFE8" font-size="15" font-weight="600">Meta Verify (GET)</text>
+<text x="78" y="204" fill="#9a9a9a" font-size="12">webhook</text>
+<rect x="379" y="156" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="379" y="156" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="397" y="184" fill="#F2EFE8" font-size="15" font-weight="600">Check Verify Token</text>
+<text x="397" y="204" fill="#9a9a9a" font-size="12">code</text>
+<rect x="698" y="156" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="698" y="156" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="716" y="184" fill="#F2EFE8" font-size="15" font-weight="600">Send Challenge</text>
+<text x="716" y="204" fill="#9a9a9a" font-size="12">respondToWebhook</text>
+<rect x="60" y="588" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="588" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="616" fill="#F2EFE8" font-size="15" font-weight="600">Instagram Events (POST)</text>
+<text x="78" y="636" fill="#9a9a9a" font-size="12">webhook</text>
+<rect x="60" y="828" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="828" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="856" fill="#F2EFE8" font-size="15" font-weight="600">Test Chat</text>
+<text x="78" y="876" fill="#9a9a9a" font-size="12">chatTrigger</text>
+<rect x="379" y="708" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="379" y="708" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="397" y="736" fill="#F2EFE8" font-size="15" font-weight="600">Settings</text>
+<text x="397" y="756" fill="#9a9a9a" font-size="12">code</text>
+<rect x="698" y="708" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="698" y="708" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="716" y="736" fill="#F2EFE8" font-size="15" font-weight="600">Parse &amp; Route</text>
+<text x="716" y="756" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1017" y="708" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1017" y="708" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1035" y="736" fill="#F2EFE8" font-size="15" font-weight="600">Route</text>
+<text x="1035" y="756" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="1365" y="300" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1365" y="300" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1383" y="328" fill="#F2EFE8" font-size="15" font-weight="600">Check Follow (Keyword)</text>
+<text x="1383" y="348" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1655" y="300" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1655" y="300" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1673" y="328" fill="#F2EFE8" font-size="15" font-weight="600">Follows?</text>
+<text x="1673" y="348" fill="#9a9a9a" font-size="12">if</text>
+<rect x="1800" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1800" y="60" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1818" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Get Post Caption</text>
+<text x="1818" y="108" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="2090" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2090" y="60" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2108" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Pick Guide Link</text>
+<text x="2108" y="108" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1945" y="204" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1945" y="204" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1963" y="232" fill="#F2EFE8" font-size="15" font-weight="600">Send Keyword DM</text>
+<text x="1963" y="252" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1945" y="396" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1945" y="396" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1963" y="424" fill="#F2EFE8" font-size="15" font-weight="600">Send Follow Gate</text>
+<text x="1963" y="444" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="2235" y="300" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2235" y="300" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2253" y="328" fill="#F2EFE8" font-size="15" font-weight="600">Public Reply?</text>
+<text x="2253" y="348" fill="#9a9a9a" font-size="12">if</text>
+<rect x="2525" y="276" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2525" y="276" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2543" y="304" fill="#F2EFE8" font-size="15" font-weight="600">Public Reply (Keyword)</text>
+<text x="2543" y="324" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1481" y="708" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1481" y="708" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1499" y="736" fill="#F2EFE8" font-size="15" font-weight="600">AI DM Assistant</text>
+<text x="1499" y="756" fill="#9a9a9a" font-size="12">agent</text>
+<rect x="1307" y="972" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1307" y="972" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1325" y="1000" fill="#F2EFE8" font-size="15" font-weight="600">Gemini (DM)</text>
+<text x="1325" y="1020" fill="#9a9a9a" font-size="12">lmChatGoogleGemini</text>
+<rect x="1510" y="972" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1510" y="972" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1528" y="1000" fill="#F2EFE8" font-size="15" font-weight="600">Conversation Memory</text>
+<text x="1528" y="1020" fill="#9a9a9a" font-size="12">memoryBufferWindow</text>
+<rect x="1713" y="972" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1713" y="972" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1731" y="1000" fill="#F2EFE8" font-size="15" font-weight="600">Search Official Sources</text>
+<text x="1731" y="1020" fill="#9a9a9a" font-size="12">httpRequestTool</text>
+<rect x="2003" y="708" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2003" y="708" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2021" y="736" fill="#F2EFE8" font-size="15" font-weight="600">From Instagram?</text>
+<text x="2021" y="756" fill="#9a9a9a" font-size="12">if</text>
+<rect x="2525" y="684" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2525" y="684" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2543" y="712" fill="#F2EFE8" font-size="15" font-weight="600">Split Long Reply</text>
+<text x="2543" y="732" fill="#9a9a9a" font-size="12">code</text>
+<rect x="2003" y="900" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2003" y="900" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2021" y="928" fill="#F2EFE8" font-size="15" font-weight="600">Send Busy Message</text>
+<text x="2021" y="948" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1277" y="878" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1277" y="878" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1295" y="906" fill="#F2EFE8" font-size="15" font-weight="600">Check Follow (Question)</text>
+<text x="1295" y="926" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1537" y="878" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1537" y="878" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1555" y="906" fill="#F2EFE8" font-size="15" font-weight="600">Decide</text>
+<text x="1555" y="926" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1797" y="878" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1797" y="878" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1815" y="906" fill="#F2EFE8" font-size="15" font-weight="600">Answer?</text>
+<text x="1815" y="926" fill="#9a9a9a" font-size="12">if</text>
+<rect x="2057" y="1008" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2057" y="1008" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2075" y="1036" fill="#F2EFE8" font-size="15" font-weight="600">Send Question Gate</text>
+<text x="2075" y="1056" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="2786" y="684" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2786" y="684" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2804" y="712" fill="#F2EFE8" font-size="15" font-weight="600">Send DM Reply</text>
+<text x="2804" y="732" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1481" y="1212" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1481" y="1212" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1499" y="1240" fill="#F2EFE8" font-size="15" font-weight="600">AI Comment Assistant</text>
+<text x="1499" y="1260" fill="#9a9a9a" font-size="12">agent</text>
+<rect x="1481" y="1476" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1481" y="1476" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1499" y="1504" fill="#F2EFE8" font-size="15" font-weight="600">Gemini (Comments)</text>
+<text x="1499" y="1524" fill="#9a9a9a" font-size="12">lmChatGoogleGemini</text>
+<rect x="2003" y="1212" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2003" y="1212" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2021" y="1240" fill="#F2EFE8" font-size="15" font-weight="600">Not SKIP?</text>
+<text x="2021" y="1260" fill="#9a9a9a" font-size="12">if</text>
+<rect x="2322" y="1188" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2322" y="1188" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2340" y="1216" fill="#F2EFE8" font-size="15" font-weight="600">Reply to Comment (AI)</text>
+<text x="2340" y="1236" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="20" y="18" width="14" height="14" rx="3" fill="#D4A84B"/><text x="40" y="30" fill="#cfcfcf" font-size="14">Trigger</text>
+<rect x="170" y="18" width="14" height="14" rx="3" fill="#B784F7"/><text x="190" y="30" fill="#cfcfcf" font-size="14">AI</text>
+<rect x="320" y="18" width="14" height="14" rx="3" fill="#7FA7D9"/><text x="340" y="30" fill="#cfcfcf" font-size="14">Logic / code</text>
+<rect x="470" y="18" width="14" height="14" rx="3" fill="#6CC59A"/><text x="490" y="30" fill="#cfcfcf" font-size="14">Integration</text>
+</svg>
