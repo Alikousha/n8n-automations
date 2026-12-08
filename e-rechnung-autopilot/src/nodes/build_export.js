@@ -1,0 +1,31 @@
+// Approved and not yet exported invoices → DATEV-style booking CSV (simplified; check the format with your tax advisor).
+const s = $('Settings').first().json.settings;
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+const rows = $input.all().map(i => i.json).filter(r => r['Status'] === 'Freigegeben' && !r['Exportiert']);
+if (!rows.length) return [];
+
+const toNum = v => (typeof v === 'number' ? v : String(v ?? '').includes(',') ? Number(String(v).replace(/\./g, '').replace(',', '.')) : Number(v));
+const money = n => toNum(n).toFixed(2).replace('.', ',');
+const ddmm = iso => (iso ? iso.slice(8, 10) + iso.slice(5, 7) : '');
+const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+const head = ['Umsatz (ohne Soll/Haben-Kz)', 'Soll/Haben-Kennzeichen', 'WKZ Umsatz', 'Konto', 'Gegenkonto (ohne BU-Schlüssel)',
+  'BU-Schlüssel', 'Belegdatum', 'Belegfeld 1', 'Buchungstext', 'Fälligkeit', 'Beleglink'];
+const lines = rows.map(r => [
+  money(r['Brutto']), 'S', r['Währung'] || 'EUR', s.datev.expenseAccount, s.datev.creditorAccount,
+  s.datev.buKey[toNum(r['USt-Satz'])] ?? '', ddmm(r['Rechnungsdatum']), q(String(r['Rechnungsnr.']).slice(0, 36)),
+  q(String(r['Lieferant']).slice(0, 60)), r['Fällig am'] || '', q(r['Archiv-Link']),
+].join(';'));
+const csv = '﻿' + [head.map(q).join(';'), ...lines].join('\r\n') + '\r\n';
+const fileName = `Buchungsstapel_${today}.csv`;
+const buf = Buffer.from(csv, 'utf8');
+let data;
+try { data = await this.helpers.prepareBinaryData(buf, fileName, 'text/csv'); }
+catch (e) { data = { data: buf.toString('base64'), mimeType: 'text/csv', fileName, fileExtension: 'csv' }; }
+const sum = rows.reduce((a, r) => a + (toNum(r['Brutto']) || 0), 0);
+return [{
+  json: {
+    ids: rows.map(r => r['ID']),
+    caption: `📤 Buchungsexport: ${rows.length} Rechnung(en), Summe ${sum.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`,
+  },
+  binary: { data },
+}];

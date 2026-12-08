@@ -1,0 +1,5 @@
+.DS_Store
+.env
+*.local.json
+credentials*.json
+node_modules/

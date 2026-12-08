@@ -1,0 +1,205 @@
+{
+  "name": "Instagram Keyword Bot (comment → reply + DM)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "YOUR_WEBHOOK_PATH/instagram",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook Verify (GET)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "e3be253e-d9a3-497c-9963-029dacafccbb"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst VERIFY_TOKEN = 'CHANGE_ME_VERIFY_TOKEN'; // same text you type in the Meta webhook setup\nconst q = $input.first().json.query || {};\nconst ok = q['hub.mode'] === 'subscribe' && q['hub.verify_token'] === VERIFY_TOKEN;\nreturn [{ json: { ok, challenge: ok ? String(q['hub.challenge']) : 'forbidden' } }];\n"
+      },
+      "name": "Check Verify Token",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.challenge }}",
+        "options": {
+          "responseCode": "={{ $json.ok ? 200 : 403 }}"
+        }
+      },
+      "name": "Respond Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "YOUR_WEBHOOK_PATH/instagram",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook Events (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "c9062dc9-c283-40b4-a55b-cc26f4b6b3b3"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// ===== SETTINGS (edit here) =====\nconst OWN_IG_ID = 'YOUR_IG_ACCOUNT_ID'; // your Instagram account id: ignore own comments/replies\nconst GIFTS = {\n  DEMO:     ['Demo', 'the demo walkthrough'],\n  INVOICE:  ['Invoice', 'the E-Rechnung invoice automation guide'],\n  INBOX:    ['Inbox', 'the AI inbox agent checklist'],\n  BETA:     ['Beta', 'the beta tester spot'],\n  CALLS:    ['Calls', 'the missed-calls automation guide'],\n  BOT:      ['Bot', 'the bot starter guide'],\n  AGENT:    ['Agent', 'the AI agent starter guide'],\n  EMAIL:    ['Email', 'the email automation templates'],\n  PROMPT:   ['Prompt', 'the prompt pack'],\n  LIST:     ['List', 'the automation ideas list'],\n  SERVER:   ['Server', 'the n8n server setup guide'],\n  GUIDE:    ['Guide', 'the free automation guide'],\n  AUTOMATE: ['Automate', 'the free automation guide'],\n  VIDEO:    ['Video', 'the full video walkthrough'],\n};\nconst publicReply = (u) => `Thanks${u ? ' @' + u : ''}! Sent you a DM 📩`;\nconst dmText = (what) => `Hi, thanks for your comment on my Reel! You'll find ${what} in the link on my profile. Questions? Just reply here. – YOUR_NAME`;\n// =================================\n// Fuzzy AUTOMATE: any case, accents, typos, stretched letters, spaced letters, other languages\nconst lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; };\nconst looksLikeAutomate = (words, norm) => {\n  if (norm.replace(/[^A-Z]/g, '').replace(/(.)\\1+/g, '$1').includes('AUTOMAT')) return true;\n  return words.some(w => {\n    const c = w.replace(/(.)\\1+/g, '$1');\n    if (/^(AUTOMA|OTOMA|AUTMA|ATOMA|AUTOMT)/.test(c)) return true;\n    return c.length >= 6 && Math.min(lev(c, 'AUTOMATE'), lev(c, 'AUTOMATION'), lev(c, 'OTOMASYON')) <= (c.length >= 8 ? 2 : 1);\n  });\n};\nconst body = $input.first().json.body || $input.first().json;\nconst sd = $getWorkflowStaticData('global');\nsd.sent = sd.sent || {};\nconst out = [];\nfor (const entry of (body.entry || [])) {\n  for (const ch of (entry.changes || [])) {\n    if (ch.field !== 'comments') continue;\n    const v = ch.value || {};\n    const text = String(v.text || '');\n    const from = v.from || {};\n    if (!v.id || !from.id) continue;\n    if (/^Thanks( @\\S+)?! Sent you a DM/.test(text)) continue;\n    if (OWN_IG_ID && String(from.id) === OWN_IG_ID) continue;\n    const norm = text.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()\n      .replace(/@/g, 'A').replace(/0/g, 'O').replace(/4/g, 'A').replace(/3/g, 'E');\n    const words = norm.split(/[^A-Z0-9]+/).filter(Boolean);\n    const ALIAS = { AUTOMATION: 'AUTOMATE', AUTOMATIONS: 'AUTOMATE', AUTOMATED: 'AUTOMATE', REHBER: 'GUIDE', GUIDES: 'GUIDE', BOTS: 'BOT', AGENTS: 'AGENT', EMAILS: 'EMAIL', PROMPTS: 'PROMPT', VIDEOS: 'VIDEO', INVOICES: 'INVOICE' };\n    const kw = Object.keys(GIFTS).find(k => words.includes(k)) || words.map(w => ALIAS[w]).find(Boolean) || (looksLikeAutomate(words, norm) ? 'AUTOMATE' : undefined);\n    if (!kw) continue;\n    const key = from.id + ':' + kw;\n    if (sd.sent[key]) continue;\n    sd.sent[key] = Date.now();\n    out.push({ json: { commentId: String(v.id), keyword: kw, username: from.username || '', publicReply: publicReply(from.username), dm: dmText(GIFTS[kw][1]) } });\n  }\n}\nreturn out;\n"
+      },
+      "name": "Match Keyword",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v26.0/{{ $json.commentId }}/replies",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.publicReply }) }}",
+        "options": {}
+      },
+      "name": "Public Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 4,
+        "unit": "seconds"
+      },
+      "name": "Wait 4s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        300
+      ],
+      "webhookId": "a12d531f-fca4-47ed-bad8-5b1bbc0bcb6f"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v26.0/{{ $('Webhook Events (POST)').item.json.body.entry[0].id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient: { comment_id: $('Match Keyword').item.json.commentId }, message: { text: $('Match Keyword').item.json.dm } }) }}",
+        "options": {}
+      },
+      "name": "Send DM (private reply)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Webhook Verify (GET)": {
+      "main": [
+        [
+          {
+            "node": "Check Verify Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Verify Token": {
+      "main": [
+        [
+          {
+            "node": "Respond Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Events (POST)": {
+      "main": [
+        [
+          {
+            "node": "Match Keyword",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Keyword": {
+      "main": [
+        [
+          {
+            "node": "Public Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public Reply": {
+      "main": [
+        [
+          {
+            "node": "Wait 4s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 4s": {
+      "main": [
+        [
+          {
+            "node": "Send DM (private reply)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,60 @@
+# n8n Automations – Portfolio
+
+Production n8n workflows built and run by **Ali Kousha**, Freelance Technical Specialist (Web & AI) at [elAIguide](https://elaiguide.com).
+Each folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps.
+
+All four run (or ran) in production on a self-hosted n8n instance. The design rule is the same everywhere:
+**use AI only where it is needed, and let deterministic code check everything the AI produces.**
+
+| Automation | Business problem | Result | Key tech |
+|---|---|---|---|
+| [E-Rechnung Autopilot](e-rechnung-autopilot/) | German supplier invoices (XRechnung, ZUGFeRD, PDF) are typed and checked by hand | Invoices read, checked (sums, VAT, IBAN, duplicates), archived and approved in Telegram; monthly DATEV-style CSV | n8n, custom XML/PDF parser in JS, Gemini (PDF fallback), Google Sheets/Drive, Telegram |
+| [Bewerbungs-Copilot](bewerbungs-copilot/) | Job search across many portals takes hours per day | Daily search, honest AI scoring, tailored cover letter + CV as PDF, human approval before sending | n8n, Bundesagentur für Arbeit API, Gemini, Gotenberg, Telegram, Gmail |
+| [AI Receptionist (dental practice demo)](ai-receptionist-dental-practice/) | Practices miss calls and messages outside opening hours | 24/7 web chat in German and English that answers FAQs and books into Google Calendar, with booking rules enforced in code | n8n AI Agent, Gemini, Google Calendar, webhooks |
+| [Instagram Keyword Bot](instagram-keyword-bot/) | Comments asking for a resource need a manual reply + DM | Keyword comment → public reply + one private DM within seconds, deduplicated | n8n, Meta Graph API webhooks, JavaScript |
+
+## Infrastructure
+
+```mermaid
+flowchart LR
+    U[Users / Webhooks] -->|HTTPS| C[Caddy reverse proxy<br/>TLS, basic auth on editor]
+    C --> N[n8n<br/>Docker]
+    N --> G[Gotenberg<br/>HTML → PDF, internal only]
+    N --> AI[Google Gemini API]
+    N --> GW[Google Workspace APIs]
+    N --> T[Telegram Bot API]
+    subgraph VPS [Linux VPS · Docker Compose]
+        C
+        N
+        G
+    end
+```
+
+- **Hosting:** Linux VPS (Hetzner), Docker Compose, automated backups.
+- **Reverse proxy:** Caddy with automatic TLS. The n8n editor sits behind basic auth; only `/webhook/*` and `/form/*` are public.
+- **Internal services:** Gotenberg runs in the same Docker network without exposed ports.
+- **Secrets:** all API keys and OAuth tokens live in n8n's encrypted credential store, never in the workflow JSON.
+
+## How to import a workflow
+
+1. n8n → **Workflows → Import from file** → choose `workflow.json` from a folder.
+2. Open each node with a red warning and connect your own credentials.
+3. Open the **Settings** code node and replace every `PASTE_…` / `YOUR_…` / `CHANGE_ME_…` placeholder.
+4. Save, test, then activate.
+
+## Sanitization
+
+Before publishing, every workflow was sanitized: credential IDs and names, webhook IDs and paths, Google Sheet/Drive IDs, Telegram chat IDs, server domain and IP, account IDs, shared secrets and personal names were replaced with placeholders. Personal data in demos is fictional (`example.com` addresses, `000` phone numbers).
+
+---
+
+## Deutsch
+
+Produktive n8n-Workflows von **Ali Kousha**, Freelance Technical Specialist (Web & AI). Jeder Ordner enthält einen importierbaren, bereinigten Workflow (JSON), eine Architektur-Übersicht und eine Einrichtungsanleitung.
+Grundprinzip: **KI nur dort, wo sie nötig ist – und Code prüft alles, was die KI erzeugt.**
+Themen: E-Rechnung (XRechnung/ZUGFeRD), Bewerbungsautomatisierung, KI-Terminbuchung für Praxen, Instagram-Automatisierung.
+Betrieb: selbst gehostetes n8n auf einem Linux-VPS mit Docker Compose, Caddy (TLS) und Gotenberg.
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,95 @@
+# Bewerbungs-Copilot
+
+A multi-user Telegram job-search agent for the German job market, built with n8n. It finds jobs, scores them honestly, and writes a tailored cover letter and CV, but **nothing is sent without human approval**, and **code checks every claim the AI writes**.
+
+## Problem and result
+
+Searching job boards, reading ads, and adapting a CV and cover letter for each application takes hours per day. Generic AI tools speed up the writing, but they also invent skills and numbers.
+
+The Bewerbungs-Copilot:
+
+- **Searches daily** in the official Jobbörse of the Bundesagentur für Arbeit (REST API), Arbeitnow, the web (Tavily) and public company career feeds (Greenhouse, Lever, Personio, SmartRecruiters, Workday, Recruitee, Ashby; robots.txt respected).
+- **Pre-filters and deduplicates in code**, then **scores** each job with a cheap LLM call. Hard rules in code cap the score (e.g. required German level C1/C2, security clearance).
+- **Writes a cover letter and a job-specific CV** with a stronger model, in the language of the ad.
+- **Honesty guard:** code compares every sentence against the confirmed CV facts and removes sentences with numbers, tools or job titles that are not in the CV. Removed CV bullets fall back to the original wording.
+- **Renders PDFs** with Gotenberg (HTML → PDF) and sends them to Telegram with ✅ / ✏️ / ❌ buttons.
+- **Applies only after ✅:** by email via Gmail when the ad has an email address, otherwise it prepares copy-ready answers for the portal.
+- **Tracks everything** in Google Sheets and reminds the user to follow up after 10 days.
+- **Multi-user:** each Telegram chat uploads its own CV (PDF or photo), confirms the extracted facts, and picks job types. Data export (`/export`) and deletion (`/delete_my_data`) are built in.
+
+Result: a daily, short list of genuinely fitting jobs with ready-to-review applications, instead of hours of manual searching and writing.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    T[Telegram trigger<br/>commands, CV upload, buttons] --> S[Settings + Route]
+    C1[Daily 07:30] --> S
+    C2[Weekly career-page sweep] --> S
+    C3[Monthly new companies OSM] --> S
+    C4[Daily 09:00 follow-ups] --> S
+
+    S --> J[Job boards<br/>BA Jobbörse API · Arbeitnow]
+    S --> WS[Web search · Tavily]
+    S --> CP[Career pages<br/>public ATS feeds]
+    J --> F[Filter + dedupe in code]
+    WS --> F
+    CP --> F
+    F --> SC[LLM score<br/>Gemini flash-lite]
+    SC --> RU[Hard rules in code<br/>language level, clearance, caps]
+    RU --> WR[LLM writes letter + CV<br/>Gemini flash]
+    WR --> G[Honesty guard in code<br/>drops unconfirmed claims]
+    G --> P[Gotenberg<br/>HTML → PDF]
+    P --> TG[Telegram: ✅ / ✏️ / ❌]
+    TG -->|✅| SEND{Email in ad?}
+    SEND -->|yes| GM[Gmail: send application]
+    SEND -->|no| PK[Telegram: portal answer pack]
+    GM --> SH[Google Sheet tracker<br/>Jobs + Firmen]
+    PK --> SH
+    SH --> FU[Follow-up reminder after 10 days]
+```
+
+## Tech
+
+| Area | Used |
+|---|---|
+| Orchestration | n8n (self-hosted, Docker), ~60 nodes, shared JS core tree-shaken into each Code node at build time |
+| Data sources | Bundesagentur für Arbeit Jobbörse REST API, Arbeitnow API, Tavily search API, public ATS JSON/XML feeds, OpenStreetMap Overpass API |
+| AI | Google Gemini: flash-lite for scoring, flash for writing, structured JSON output (response schema) |
+| Guardrails | Deterministic JavaScript fact checker against the confirmed CV facts |
+| Documents | Gotenberg (Docker, internal network only) for HTML → PDF |
+| Interaction | Telegram bot (EN / DE / TR interface), Gmail |
+| Storage | Google Sheets, n8n workflow static data (per-user state) |
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `workflow.json` | Importable n8n workflow (sanitized). The **demo build**: the CV in the Settings node belongs to a fictional candidate. |
+| `sheet-header-jobs.csv` | Header row for the `Jobs` tab |
+
+## Setup
+
+1. **Gotenberg:** add a `gotenberg/gotenberg` service to the same Docker Compose network as n8n (no public ports). n8n reaches it at `http://gotenberg:3000`.
+2. **Telegram:** create a bot with @BotFather; send `/start` and note your chat ID.
+3. **Google Sheet:** create a sheet with tabs `Jobs` (paste `sheet-header-jobs.csv` into row 1) and `Firmen`.
+4. **Import** `workflow.json` and connect credentials: Telegram, Google Gemini, Google Sheets, Gmail (optional), Tavily (HTTP bearer, optional).
+5. **Settings node:** set `telegramChatId`, `sheetUrl`, search queries and locations, and replace the demo CV facts with your own.
+6. **Activate** the workflow, then send `/start` to the bot, choose a language and upload a CV.
+
+> The Jobbörse API uses its publicly documented client ID (`X-API-Key: jobboerse-jobsuche`); it is not a secret. Check the API terms before commercial use.
+
+## Screenshots
+
+<!-- TODO: add screenshots -->
+| Telegram draft with buttons | Generated CV (PDF) | n8n workflow |
+|---|---|---|
+| `docs/telegram-draft.png` | `docs/cv.png` | `docs/workflow.png` |
+
+---
+
+## Deutsch
+
+Der **Bewerbungs-Copilot** ist ein Telegram-Agent für die Jobsuche in Deutschland. Er durchsucht täglich die Jobbörse der Bundesagentur für Arbeit, Arbeitnow, das Web und Karriereseiten, bewertet jede Stelle ehrlich (KI-Score plus feste Regeln im Code) und schreibt passende Anschreiben und Lebensläufe als PDF.
+**Besonderheit:** Ein Prüfschritt im Code vergleicht jeden Satz mit den bestätigten Lebenslauf-Daten und entfernt erfundene Zahlen, Tools oder Jobtitel. Versendet wird erst nach Freigabe (✅) per Telegram.
+**Technik:** n8n, Google Gemini, Gotenberg, Telegram, Gmail, Google Sheets, Docker.
