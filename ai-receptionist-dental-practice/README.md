@@ -70,10 +70,9 @@ flowchart TD
 
 ## Screenshots
 
-<!-- TODO: add screenshots -->
-| Chat booking | Calendar entry | n8n workflow |
-|---|---|---|
-| `docs/chat.png` | `docs/calendar.png` | `docs/workflow.png` |
+![n8n workflow canvas](docs/workflow.svg)
+
+*Diagram generated from `workflow.json`. Gold = triggers, purple = AI, blue = logic/code, green = integrations.*
 
 ---
 

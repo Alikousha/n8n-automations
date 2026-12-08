@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 484" width="1280" height="484" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="1280" height="484" fill="#141414"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a8a"/></marker></defs>
+<path d="M260,92.0 C320,92.0 240,92.0 300,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500,92.0 C560,92.0 480,92.0 540,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,392.0 C320,392.0 240,392.0 300,392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500,392.0 C560,392.0 480,392.0 540,392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M740,392.0 C800,392.0 720,392.0 780,392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M980,392.0 C1040,392.0 960,392.0 1020,392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="60" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Webhook Verify (GET)</text>
+<text x="78" y="108" fill="#9a9a9a" font-size="12">webhook</text>
+<rect x="300" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="300" y="60" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="318" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Check Verify Token</text>
+<text x="318" y="108" fill="#9a9a9a" font-size="12">code</text>
+<rect x="540" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="540" y="60" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="558" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Respond Challenge</text>
+<text x="558" y="108" fill="#9a9a9a" font-size="12">respondToWebhook</text>
+<rect x="60" y="360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="360" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="388" fill="#F2EFE8" font-size="15" font-weight="600">Webhook Events (POST)</text>
+<text x="78" y="408" fill="#9a9a9a" font-size="12">webhook</text>
+<rect x="300" y="360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="300" y="360" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="318" y="388" fill="#F2EFE8" font-size="15" font-weight="600">Match Keyword</text>
+<text x="318" y="408" fill="#9a9a9a" font-size="12">code</text>
+<rect x="540" y="360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="540" y="360" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="558" y="388" fill="#F2EFE8" font-size="15" font-weight="600">Public Reply</text>
+<text x="558" y="408" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="780" y="360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="780" y="360" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="798" y="388" fill="#F2EFE8" font-size="15" font-weight="600">Wait 4s</text>
+<text x="798" y="408" fill="#9a9a9a" font-size="12">wait</text>
+<rect x="1020" y="360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1020" y="360" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1038" y="388" fill="#F2EFE8" font-size="15" font-weight="600">Send DM (private reply)</text>
+<text x="1038" y="408" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="20" y="18" width="14" height="14" rx="3" fill="#D4A84B"/><text x="40" y="30" fill="#cfcfcf" font-size="14">Trigger</text>
+<rect x="170" y="18" width="14" height="14" rx="3" fill="#B784F7"/><text x="190" y="30" fill="#cfcfcf" font-size="14">AI</text>
+<rect x="320" y="18" width="14" height="14" rx="3" fill="#7FA7D9"/><text x="340" y="30" fill="#cfcfcf" font-size="14">Logic / code</text>
+<rect x="470" y="18" width="14" height="14" rx="3" fill="#6CC59A"/><text x="490" y="30" fill="#cfcfcf" font-size="14">Integration</text>
+</svg>

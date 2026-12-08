@@ -50,10 +50,9 @@ flowchart LR
 
 ## Screenshots
 
-<!-- TODO: add screenshots -->
-| Comment + reply | DM | n8n workflow |
-|---|---|---|
-| `docs/comment.png` | `docs/dm.png` | `docs/workflow.png` |
+![n8n workflow canvas](docs/workflow.svg)
+
+*Diagram generated from `workflow.json`. Gold = triggers, purple = AI, blue = logic/code, green = integrations.*
 
 ---
 

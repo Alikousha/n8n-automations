@@ -87,10 +87,9 @@ python3 build.py ../workflow.json   # rebuild the workflow from source
 
 ## Screenshots
 
-<!-- TODO: add screenshots -->
-| Telegram approval | Google Sheet | n8n workflow |
-|---|---|---|
-| `docs/telegram-approval.png` | `docs/sheet.png` | `docs/workflow.png` |
+![n8n workflow canvas](docs/workflow.svg)
+
+*Diagram generated from `workflow.json`. Gold = triggers, purple = AI, blue = logic/code, green = integrations.*
 
 ---
 

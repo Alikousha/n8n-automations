@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 1304" width="2240" height="1304" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="2240" height="1304" fill="#141414"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a8a"/></marker></defs>
+<path d="M260,212.0 C320,212.0 220,452.0 280,452.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,792.0 C320,792.0 220,452.0 280,452.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,1212.0 C320,1212.0 220,452.0 280,452.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480,452.0 C540,452.0 440,452.0 500,452.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700,438.0 C760,438.0 660,212.0 720,212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700,452.0 C760,452.0 660,792.0 720,792.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700,466.0 C760,466.0 660,1212.0 720,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M920,212.0 C980,212.0 860,212.0 920,212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1120,205.0 C1180,205.0 1120,272.0 1180,272.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1120,219.0 C1180,219.0 1120,92.0 1180,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1140.0,440 C1140.0,380 1280.0,364 1280.0,304" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1280.0,440 C1280.0,380 1280.0,364 1280.0,304" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1420.0,440 C1420.0,380 1280.0,364 1280.0,304" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1560.0,440 C1560.0,380 1280.0,364 1280.0,304" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M1700.0,440 C1700.0,380 1280.0,364 1280.0,304" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+<path d="M920,792.0 C980,792.0 860,792.0 920,792.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1120,785.0 C1180,785.0 1080,752.0 1140,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1120,799.0 C1180,799.0 1080,952.0 1140,952.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1340,752.0 C1400,752.0 1280,752.0 1340,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1540,752.0 C1600,752.0 1480,752.0 1540,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1740,738.0 C1860.0,738.0 1860.0,752.0 1980,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1740,752.0 C1800,752.0 1700,772.0 1760,772.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1740,766.0 C1800,766.0 1700,932.0 1760,932.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1960,772.0 C2020,772.0 1920,752.0 1980,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1960,932.0 C2020,932.0 1920,752.0 1980,752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M920,1212.0 C980,1212.0 860,1212.0 920,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1120,1212.0 C1180,1212.0 1080,1212.0 1140,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1340,1212.0 C1400,1212.0 1280,1212.0 1340,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="180" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="208" fill="#F2EFE8" font-size="15" font-weight="600">Patient Chat</text>
+<text x="78" y="228" fill="#9a9a9a" font-size="12">chatTrigger</text>
+<rect x="280" y="420" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="280" y="420" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="298" y="448" fill="#F2EFE8" font-size="15" font-weight="600">Settings</text>
+<text x="298" y="468" fill="#9a9a9a" font-size="12">code</text>
+<rect x="500" y="420" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="500" y="420" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="518" y="448" fill="#F2EFE8" font-size="15" font-weight="600">Source</text>
+<text x="518" y="468" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="720" y="180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="720" y="180" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="738" y="208" fill="#F2EFE8" font-size="15" font-weight="600">Chat Limits</text>
+<text x="738" y="228" fill="#9a9a9a" font-size="12">code</text>
+<rect x="920" y="180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="920" y="180" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="938" y="208" fill="#F2EFE8" font-size="15" font-weight="600">Allowed?</text>
+<text x="938" y="228" fill="#9a9a9a" font-size="12">if</text>
+<rect x="1180" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1180" y="60" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1198" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Send Limit Message</text>
+<text x="1198" y="108" fill="#9a9a9a" font-size="12">noOp</text>
+<rect x="1180" y="240" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1180" y="240" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1198" y="268" fill="#F2EFE8" font-size="15" font-weight="600">AI Receptionist</text>
+<text x="1198" y="288" fill="#9a9a9a" font-size="12">agent</text>
+<rect x="1040" y="440" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1040" y="440" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1058" y="468" fill="#F2EFE8" font-size="15" font-weight="600">Gemini</text>
+<text x="1058" y="488" fill="#9a9a9a" font-size="12">lmChatGoogleGemini</text>
+<rect x="1180" y="440" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#B784F7" stroke-width="2"/>
+<rect x="1180" y="440" width="8" height="64" rx="4" fill="#B784F7"/>
+<text x="1198" y="468" fill="#F2EFE8" font-size="15" font-weight="600">Conversation Memory</text>
+<text x="1198" y="488" fill="#9a9a9a" font-size="12">memoryBufferWindow</text>
+<rect x="1320" y="440" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1320" y="440" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1338" y="468" fill="#F2EFE8" font-size="15" font-weight="600">Check Availability</text>
+<text x="1338" y="488" fill="#9a9a9a" font-size="12">httpRequestTool</text>
+<rect x="1460" y="440" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1460" y="440" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1478" y="468" fill="#F2EFE8" font-size="15" font-weight="600">Book Appointment</text>
+<text x="1478" y="488" fill="#9a9a9a" font-size="12">httpRequestTool</text>
+<rect x="1600" y="440" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1600" y="440" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1618" y="468" fill="#F2EFE8" font-size="15" font-weight="600">Request Callback</text>
+<text x="1618" y="488" fill="#9a9a9a" font-size="12">httpRequestTool</text>
+<rect x="60" y="760" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="760" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="788" fill="#F2EFE8" font-size="15" font-weight="600">Booking Tools (webhook)</text>
+<text x="78" y="808" fill="#9a9a9a" font-size="12">webhook</text>
+<rect x="720" y="760" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="720" y="760" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="738" y="788" fill="#F2EFE8" font-size="15" font-weight="600">Check Tool Request</text>
+<text x="738" y="808" fill="#9a9a9a" font-size="12">code</text>
+<rect x="920" y="760" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="920" y="760" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="938" y="788" fill="#F2EFE8" font-size="15" font-weight="600">Request OK?</text>
+<text x="938" y="808" fill="#9a9a9a" font-size="12">if</text>
+<rect x="1140" y="920" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="1140" y="920" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="1158" y="948" fill="#F2EFE8" font-size="15" font-weight="600">Respond Rejected</text>
+<text x="1158" y="968" fill="#9a9a9a" font-size="12">respondToWebhook</text>
+<rect x="1140" y="720" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1140" y="720" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1158" y="748" fill="#F2EFE8" font-size="15" font-weight="600">Read Calendar</text>
+<text x="1158" y="768" fill="#9a9a9a" font-size="12">googleCalendar</text>
+<rect x="1340" y="720" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1340" y="720" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1358" y="748" fill="#F2EFE8" font-size="15" font-weight="600">Booking Rules</text>
+<text x="1358" y="768" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1540" y="720" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1540" y="720" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1558" y="748" fill="#F2EFE8" font-size="15" font-weight="600">Next Step</text>
+<text x="1558" y="768" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="1760" y="740" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1760" y="740" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1778" y="768" fill="#F2EFE8" font-size="15" font-weight="600">Create Appointment</text>
+<text x="1778" y="788" fill="#9a9a9a" font-size="12">googleCalendar</text>
+<rect x="1760" y="900" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1760" y="900" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1778" y="928" fill="#F2EFE8" font-size="15" font-weight="600">Save Callback Note</text>
+<text x="1778" y="948" fill="#9a9a9a" font-size="12">googleCalendar</text>
+<rect x="1980" y="720" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="1980" y="720" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="1998" y="748" fill="#F2EFE8" font-size="15" font-weight="600">Respond to AI</text>
+<text x="1998" y="768" fill="#9a9a9a" font-size="12">respondToWebhook</text>
+<rect x="60" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="1180" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Every Night</text>
+<text x="78" y="1228" fill="#9a9a9a" font-size="12">scheduleTrigger</text>
+<rect x="720" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="720" y="1180" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="738" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Cleanup Window</text>
+<text x="738" y="1228" fill="#9a9a9a" font-size="12">code</text>
+<rect x="920" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="920" y="1180" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="938" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Find Demo Bookings</text>
+<text x="938" y="1228" fill="#9a9a9a" font-size="12">googleCalendar</text>
+<rect x="1140" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1140" y="1180" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1158" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Older Than 48 h</text>
+<text x="1158" y="1228" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1340" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1340" y="1180" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1358" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Delete Demo Booking</text>
+<text x="1358" y="1228" fill="#9a9a9a" font-size="12">googleCalendar</text>
+<rect x="20" y="18" width="14" height="14" rx="3" fill="#D4A84B"/><text x="40" y="30" fill="#cfcfcf" font-size="14">Trigger</text>
+<rect x="170" y="18" width="14" height="14" rx="3" fill="#B784F7"/><text x="190" y="30" fill="#cfcfcf" font-size="14">AI</text>
+<rect x="320" y="18" width="14" height="14" rx="3" fill="#7FA7D9"/><text x="340" y="30" fill="#cfcfcf" font-size="14">Logic / code</text>
+<rect x="470" y="18" width="14" height="14" rx="3" fill="#6CC59A"/><text x="490" y="30" fill="#cfcfcf" font-size="14">Integration</text>
+</svg>

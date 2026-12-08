@@ -81,10 +81,9 @@ flowchart TD
 
 ## Screenshots
 
-<!-- TODO: add screenshots -->
-| Telegram draft with buttons | Generated CV (PDF) | n8n workflow |
-|---|---|---|
-| `docs/telegram-draft.png` | `docs/cv.png` | `docs/workflow.png` |
+![n8n workflow canvas](docs/workflow.svg)
+
+*Diagram generated from `workflow.json`. Gold = triggers, purple = AI, blue = logic/code, green = integrations.*
 
 ---
 

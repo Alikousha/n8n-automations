@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4140 2204" width="4140" height="2204" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="4140" height="2204" fill="#141414"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a8a"/></marker></defs>
+<path d="M260,672.0 C320,672.0 280,1032.0 340,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,852.0 C320,852.0 280,1032.0 340,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,1032.0 C320,1032.0 280,1032.0 340,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,1212.0 C320,1212.0 280,1032.0 340,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M260,1392.0 C320,1392.0 280,1032.0 340,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M540,1032.0 C600,1032.0 500,1032.0 560,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M760,1011.0 C820,1011.0 800,672.0 860,672.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M760,1025.0 C820,1025.0 800,352.0 860,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M760,1039.0 C820,1039.0 800,1032.0 860,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M760,1053.0 C820,1053.0 800,1252.0 860,1252.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,672.0 C2160.0,672.0 2160.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,352.0 C1430.0,352.0 1430.0,412.0 1800,412.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2000,405.0 C2060,405.0 1920,172.0 1980,172.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2000,419.0 C2060,419.0 1920,352.0 1980,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2180,172.0 C2240,172.0 2100,172.0 2160,172.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2360,172.0 C2420,172.0 2280,172.0 2340,172.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2540,172.0 C2820.0,172.0 1700.0,352.0 1980,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1232.0 C1120,1232.0 1020,1232.0 1080,1232.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1232.0 C1340,1232.0 1240,1232.0 1300,1232.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1500,1232.0 C2380.0,1232.0 2380.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1412.0 C1120,1412.0 1020,1412.0 1080,1412.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1412.0 C1340,1412.0 1240,1412.0 1300,1412.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1500,1412.0 C2380.0,1412.0 2380.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2180,352.0 C2280.0,352.0 2280.0,352.0 2380,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2580,352.0 C2640,352.0 2540,352.0 2600,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2800,352.0 C3030.0,352.0 3030.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1032.0 C1120,1032.0 1020,1032.0 1080,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1032.0 C2270.0,1032.0 2270.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1252.0 C1120,1252.0 1020,1252.0 1080,1252.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1252.0 C2270.0,1252.0 2270.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,899.0 C3550.0,899.0 3550.0,672.0 3640,672.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,913.0 C4200.0,913.0 1240.0,352.0 1980,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,927.0 C4760.0,927.0 -440.0,1592.0 860,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,941.0 C4760.0,941.0 -440.0,1912.0 860,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,955.0 C3550.0,955.0 3550.0,852.0 3640,852.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,969.0 C3550.0,969.0 3550.0,92.0 3640,92.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,983.0 C3550.0,983.0 3550.0,1212.0 3640,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,997.0 C3550.0,997.0 3550.0,1392.0 3640,1392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1011.0 C4760.0,1011.0 -440.0,352.0 860,352.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1025.0 C4760.0,1025.0 -440.0,1032.0 860,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1039.0 C3670.0,1039.0 3670.0,852.0 3880,852.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1053.0 C3670.0,1053.0 3670.0,1212.0 3880,1212.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1067.0 C3670.0,1067.0 3670.0,1392.0 3880,1392.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1081.0 C4760.0,1081.0 -440.0,1412.0 860,1412.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1095.0 C3670.0,1095.0 3670.0,1572.0 3880,1572.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1109.0 C4760.0,1109.0 -440.0,1232.0 860,1232.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1123.0 C3670.0,1123.0 3670.0,1752.0 3880,1752.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1137.0 C3670.0,1137.0 3670.0,1932.0 3880,1932.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1151.0 C3670.0,1151.0 3670.0,2112.0 3880,2112.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M3460,1165.0 C4540.0,1165.0 220.0,1772.0 1300,1772.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1592.0 C1120,1592.0 1020,1592.0 1080,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1592.0 C1340,1592.0 1240,1592.0 1300,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1500,1592.0 C1560,1592.0 1460,1592.0 1520,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1720,1592.0 C1780,1592.0 1680,1592.0 1740,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1940,1592.0 C2000,1592.0 1900,1592.0 1960,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1500,1772.0 C1560,1772.0 1460,1772.0 1520,1772.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1720,1772.0 C1780,1772.0 1680,1772.0 1740,1772.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1940,1772.0 C2000,1772.0 1900,1592.0 1960,1592.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1060,1912.0 C1120,1912.0 1020,1912.0 1080,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1280,1912.0 C1340,1912.0 1240,1912.0 1300,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1500,1912.0 C1560,1912.0 1460,1912.0 1520,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1720,1898.0 C1780,1898.0 1700,1832.0 1760,1832.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1720,1912.0 C1780,1912.0 1700,1992.0 1760,1992.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1720,1926.0 C2490.0,1926.0 2490.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1960,1832.0 C2020,1832.0 1940,1912.0 2000,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1960,1992.0 C2020,1992.0 1940,1912.0 2000,1912.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2200,1912.0 C2730.0,1912.0 2730.0,1032.0 3260,1032.0" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="640" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="640" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="668" fill="#F2EFE8" font-size="15" font-weight="600">Telegram</text>
+<text x="78" y="688" fill="#9a9a9a" font-size="12">telegramTrigger</text>
+<rect x="60" y="820" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="820" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="848" fill="#F2EFE8" font-size="15" font-weight="600">Täglich 07:30</text>
+<text x="78" y="868" fill="#9a9a9a" font-size="12">scheduleTrigger</text>
+<rect x="60" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="1000" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Montags 07:00</text>
+<text x="78" y="1048" fill="#9a9a9a" font-size="12">scheduleTrigger</text>
+<rect x="60" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="1180" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Monatlich: neue Firmen …</text>
+<text x="78" y="1228" fill="#9a9a9a" font-size="12">scheduleTrigger</text>
+<rect x="60" y="1360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
+<rect x="60" y="1360" width="8" height="64" rx="4" fill="#D4A84B"/>
+<text x="78" y="1388" fill="#F2EFE8" font-size="15" font-weight="600">Täglich 09:00</text>
+<text x="78" y="1408" fill="#9a9a9a" font-size="12">scheduleTrigger</text>
+<rect x="340" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="340" y="1000" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="358" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Settings</text>
+<text x="358" y="1048" fill="#9a9a9a" font-size="12">code</text>
+<rect x="560" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="560" y="1000" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="578" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Route</text>
+<text x="578" y="1048" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="860" y="640" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="640" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="668" fill="#F2EFE8" font-size="15" font-weight="600">Aktion lesen</text>
+<text x="878" y="688" fill="#9a9a9a" font-size="12">code</text>
+<rect x="860" y="320" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="320" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="348" fill="#F2EFE8" font-size="15" font-weight="600">Jobbörsen abfragen</text>
+<text x="878" y="368" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1800" y="380" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1800" y="380" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1818" y="408" fill="#F2EFE8" font-size="15" font-weight="600">Websuche aktiv?</text>
+<text x="1818" y="428" fill="#9a9a9a" font-size="12">if</text>
+<rect x="1980" y="140" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1980" y="140" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1998" y="168" fill="#F2EFE8" font-size="15" font-weight="600">Websuche aufteilen</text>
+<text x="1998" y="188" fill="#9a9a9a" font-size="12">code</text>
+<rect x="2160" y="140" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2160" y="140" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2178" y="168" fill="#F2EFE8" font-size="15" font-weight="600">Websuche (Tavily)</text>
+<text x="2178" y="188" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="2340" y="140" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2340" y="140" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2358" y="168" fill="#F2EFE8" font-size="15" font-weight="600">Websuche zusammenführen</text>
+<text x="2358" y="188" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1980" y="320" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1980" y="320" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1998" y="348" fill="#F2EFE8" font-size="15" font-weight="600">Jobs filtern</text>
+<text x="1998" y="368" fill="#9a9a9a" font-size="12">code</text>
+<rect x="2380" y="320" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2380" y="320" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2398" y="348" fill="#F2EFE8" font-size="15" font-weight="600">KI: Bewerten</text>
+<text x="2398" y="368" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="2600" y="320" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2600" y="320" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2618" y="348" fill="#F2EFE8" font-size="15" font-weight="600">Bewertung lesen</text>
+<text x="2618" y="368" fill="#9a9a9a" font-size="12">code</text>
+<rect x="860" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="860" y="1000" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="878" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Firmen lesen</text>
+<text x="878" y="1048" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="1080" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1080" y="1000" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1098" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Karriereseiten prüfen</text>
+<text x="1098" y="1048" fill="#9a9a9a" font-size="12">code</text>
+<rect x="860" y="1220" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="860" y="1220" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="878" y="1248" fill="#F2EFE8" font-size="15" font-weight="600">Jobs lesen</text>
+<text x="878" y="1268" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="1080" y="1220" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1080" y="1220" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1098" y="1248" fill="#F2EFE8" font-size="15" font-weight="600">Nachfassen finden</text>
+<text x="1098" y="1268" fill="#9a9a9a" font-size="12">code</text>
+<rect x="3260" y="1000" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="3260" y="1000" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="3278" y="1028" fill="#F2EFE8" font-size="15" font-weight="600">Verteiler</text>
+<text x="3278" y="1048" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="860" y="1200" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="1200" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="1228" fill="#F2EFE8" font-size="15" font-weight="600">Lebenslauf vorbereiten</text>
+<text x="878" y="1248" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1080" y="1200" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1080" y="1200" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1098" y="1228" fill="#F2EFE8" font-size="15" font-weight="600">KI: Lebenslauf lesen</text>
+<text x="1098" y="1248" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1300" y="1200" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1300" y="1200" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1318" y="1228" fill="#F2EFE8" font-size="15" font-weight="600">Lebenslauf prüfen</text>
+<text x="1318" y="1248" fill="#9a9a9a" font-size="12">code</text>
+<rect x="3880" y="1720" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="1720" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="1748" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Lebenslauf</text>
+<text x="3898" y="1768" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3880" y="1900" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="1900" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="1928" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Bild?</text>
+<text x="3898" y="1948" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3880" y="2080" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="2080" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="2108" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Datei</text>
+<text x="3898" y="2128" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="860" y="1380" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="1380" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="1408" fill="#F2EFE8" font-size="15" font-weight="600">Profil vorbereiten</text>
+<text x="878" y="1428" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1080" y="1380" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1080" y="1380" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1098" y="1408" fill="#F2EFE8" font-size="15" font-weight="600">KI: Profil</text>
+<text x="1098" y="1428" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1300" y="1380" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1300" y="1380" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1318" y="1408" fill="#F2EFE8" font-size="15" font-weight="600">Profil lesen</text>
+<text x="1318" y="1428" fill="#9a9a9a" font-size="12">code</text>
+<rect x="3880" y="1540" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="1540" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="1568" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Profil</text>
+<text x="3898" y="1588" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="860" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="1560" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">Entwurf vorbereiten</text>
+<text x="878" y="1608" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1080" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1080" y="1560" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1098" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">KI: Schreiben</text>
+<text x="1098" y="1608" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1300" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1300" y="1560" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1318" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">Entwurf prüfen</text>
+<text x="1318" y="1608" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1520" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1520" y="1560" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1538" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">PDF erstellen</text>
+<text x="1538" y="1608" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1740" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1740" y="1560" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1758" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">PDF benennen</text>
+<text x="1758" y="1608" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1960" y="1560" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1960" y="1560" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1978" y="1588" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Entwurf</text>
+<text x="1978" y="1608" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="1300" y="1740" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1300" y="1740" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1318" y="1768" fill="#F2EFE8" font-size="15" font-weight="600">Neu datieren</text>
+<text x="1318" y="1788" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1520" y="1740" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1520" y="1740" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1538" y="1768" fill="#F2EFE8" font-size="15" font-weight="600">PDF neu erstellen</text>
+<text x="1538" y="1788" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1740" y="1740" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1740" y="1740" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1758" y="1768" fill="#F2EFE8" font-size="15" font-weight="600">PDF neu benennen</text>
+<text x="1758" y="1788" fill="#9a9a9a" font-size="12">code</text>
+<rect x="860" y="1880" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="860" y="1880" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="878" y="1908" fill="#F2EFE8" font-size="15" font-weight="600">Bewerbung vorbereiten</text>
+<text x="878" y="1928" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1080" y="1880" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1080" y="1880" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1098" y="1908" fill="#F2EFE8" font-size="15" font-weight="600">PDF für Versand</text>
+<text x="1098" y="1928" fill="#9a9a9a" font-size="12">httpRequest</text>
+<rect x="1300" y="1880" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1300" y="1880" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1318" y="1908" fill="#F2EFE8" font-size="15" font-weight="600">Versand vorbereiten</text>
+<text x="1318" y="1928" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1520" y="1880" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1520" y="1880" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1538" y="1908" fill="#F2EFE8" font-size="15" font-weight="600">Versandweg</text>
+<text x="1538" y="1928" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="1760" y="1800" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1760" y="1800" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1778" y="1828" fill="#F2EFE8" font-size="15" font-weight="600">Gmail: Bewerbung senden</text>
+<text x="1778" y="1848" fill="#9a9a9a" font-size="12">gmail</text>
+<rect x="1760" y="1960" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="1760" y="1960" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="1778" y="1988" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Bewerbungspak…</text>
+<text x="1778" y="2008" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="2000" y="1880" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="2000" y="1880" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="2018" y="1908" fill="#F2EFE8" font-size="15" font-weight="600">Nach Versand</text>
+<text x="2018" y="1928" fill="#9a9a9a" font-size="12">code</text>
+<rect x="3640" y="640" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3640" y="640" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3658" y="668" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Klick bestäti…</text>
+<text x="3658" y="688" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3640" y="820" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3640" y="820" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3658" y="848" fill="#F2EFE8" font-size="15" font-weight="600">Tracker: Jobs</text>
+<text x="3658" y="868" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="3640" y="60" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3640" y="60" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3658" y="88" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Nachricht</text>
+<text x="3658" y="108" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3640" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3640" y="1180" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3658" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Tracker: Firma aktualis…</text>
+<text x="3658" y="1228" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="3640" y="1360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3640" y="1360" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3658" y="1388" fill="#F2EFE8" font-size="15" font-weight="600">Tracker: Firma anlegen</text>
+<text x="3658" y="1408" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="3880" y="820" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="820" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="848" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Nachfassen</text>
+<text x="3898" y="868" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3880" y="1180" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="1180" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="1208" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Initiativ</text>
+<text x="3898" y="1228" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="3880" y="1360" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="3880" y="1360" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="3898" y="1388" fill="#F2EFE8" font-size="15" font-weight="600">Telegram: Sprache</text>
+<text x="3898" y="1408" fill="#9a9a9a" font-size="12">telegram</text>
+<rect x="20" y="18" width="14" height="14" rx="3" fill="#D4A84B"/><text x="40" y="30" fill="#cfcfcf" font-size="14">Trigger</text>
+<rect x="170" y="18" width="14" height="14" rx="3" fill="#B784F7"/><text x="190" y="30" fill="#cfcfcf" font-size="14">AI</text>
+<rect x="320" y="18" width="14" height="14" rx="3" fill="#7FA7D9"/><text x="340" y="30" fill="#cfcfcf" font-size="14">Logic / code</text>
+<rect x="470" y="18" width="14" height="14" rx="3" fill="#6CC59A"/><text x="490" y="30" fill="#cfcfcf" font-size="14">Integration</text>
+</svg>
