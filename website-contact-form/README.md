@@ -1,0 +1,89 @@
+# Website Contact Form → Email
+
+A small, production-tested n8n workflow that replaces a contact-form plugin or a paid form service: a plain HTML form posts to n8n, code checks the message, and the owner gets a clean email with **Reply-To** set to the sender, so answering is one click.
+
+## Quick import
+
+1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/website-contact-form/workflow.json) (right-click → *Save link as*).
+2. n8n → **Workflows → Import from file** → select it.
+3. Connect credentials: Gmail (OAuth2).
+4. Search the workflow for these placeholders and replace them: `YOUR_WEBHOOK_PATH`, `YOUR_WEBSITE`, `owner@example.com`.
+
+Then follow [Setup](#setup).
+
+## Problem and result
+
+Small business websites often lose messages: form plugins break on updates, form services cost money per month, and spam bots fill the inbox.
+
+This workflow:
+
+- **Receives the form** as a normal HTML `POST` (no JavaScript needed on the website).
+- **Cleans every field** in code: strips control characters, limits lengths, validates the email format.
+- **Drops spam silently** with a honeypot field: bots that fill the hidden `website` field still see the "thank you" page, but no email is sent.
+- **Limits floods** to 30 messages per hour.
+- **Emails the owner** with name, company, topic and message; *Reply* answers the customer directly.
+- **Redirects** the visitor to a thank-you page, or back to the form with `?error=1` if the input is invalid.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    F[HTML form] -->|POST| W[Webhook]
+    W --> C[Check Message<br/>clean, validate,<br/>honeypot, rate limit]
+    C --> R{Route}
+    R -->|ok| E[Email Owner<br/>Gmail, Reply-To = sender]
+    E --> T[303 → thanks.html]
+    R -->|spam| T
+    R -->|invalid| X[303 → contact.html?error=1]
+```
+
+## Tech
+
+| Part | Used |
+|---|---|
+| Trigger | n8n Webhook (POST, response by node) |
+| Logic | JavaScript Code node: sanitising, email check, honeypot, hourly counter in workflow static data |
+| Email | Gmail node (OAuth2) |
+| Response | Respond to Webhook (303 redirects) |
+
+## Setup
+
+1. **Import** `workflow.json` and select your Gmail credential in *Email Owner*.
+2. **Replace placeholders:** the webhook path in *Contact Form*, `owner@example.com` in *Email Owner*, and `https://YOUR_WEBSITE` in both redirect nodes.
+3. **Adjust topics:** edit the `services` list in *Check Message* to match the `<select>` options on your form.
+4. **Activate** the workflow and copy the production webhook URL.
+5. **Website form:**
+
+   ```html
+   <form method="post" action="https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH">
+     <input name="name" required>
+     <input name="email" type="email" required>
+     <input name="company">
+     <select name="service">
+       <option value="quote">Request a quote</option>
+       <option value="booking">Booking / appointment</option>
+       <option value="support">Support question</option>
+       <option value="other">Something else</option>
+     </select>
+     <textarea name="message" required></textarea>
+     <!-- honeypot: hidden from people, filled by bots -->
+     <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+     <button type="submit">Send</button>
+   </form>
+   ```
+
+6. **Test:** a normal message (email arrives, thank-you page), an invalid email such as `test@x` (back to the form with `?error=1`), and a message with the hidden field filled (thank-you page, no email).
+
+> The hourly counter uses workflow static data, which n8n only persists in production executions.
+
+## Screenshots
+
+![n8n workflow canvas](docs/workflow.svg)
+
+*Diagram generated from `workflow.json`. Gold = triggers, blue = logic/code, green = integrations.*
+
+---
+
+## Deutsch
+
+Ein schlankes n8n-Kontaktformular für Unternehmenswebsites: Ein normales HTML-Formular sendet an einen Webhook, Code bereinigt und prüft die Eingaben (E-Mail-Format, Honeypot gegen Spam, max. 30 Nachrichten pro Stunde), und der Inhaber erhält eine E-Mail mit Reply-To auf den Absender. Kein Plugin, kein kostenpflichtiger Formulardienst.

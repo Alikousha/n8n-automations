@@ -1,0 +1,182 @@
+{
+  "name": "Website Contact Form → Email",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Website contact form → email\nHTML form → POST → this webhook → checked in code → email to the owner, with Reply-To set to the sender.\n\n1. Replace `YOUR_WEBHOOK_PATH`, `owner@example.com` and `https://YOUR_WEBSITE` placeholders.\n2. Pick your Gmail credential in **Email Owner**.\n3. Activate, then point your form's `action` at the production webhook URL.\n\nSpam: a hidden `website` field (honeypot) is dropped silently. Max 30 messages per hour.",
+        "height": 260,
+        "width": 440
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        -320
+      ],
+      "id": "1b952331-9b6a-438c-8a93-4b512ff5134b",
+      "name": "Note"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "YOUR_WEBHOOK_PATH",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -720,
+        0
+      ],
+      "id": "5253e0de-c520-42ce-9a31-04a28422a976",
+      "name": "Contact Form"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean and check the form fields. Spam (hidden \"website\" field filled) is dropped silently.\nconst b = $json.body || {};\nconst clean = (v, max) => String(v ?? '').replace(/[\\u0000-\\u001f\\u007f]+/g, ' ').trim().slice(0, max);\n\nconst name = clean(b.name, 100);\nconst email = clean(b.email, 200);\nconst company = clean(b.company, 150);\nconst message = String(b.message ?? '').replace(/\\r\\n/g, '\\n').trim().slice(0, 4000);\nconst services = {\n  'quote': 'Request a quote',\n  'booking': 'Booking / appointment',\n  'support': 'Support question',\n  'partnership': 'Partnership',\n  'other': 'Something else',\n};\nconst service = services[b.service] || 'Something else';\nconst emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email);\n\n// Flood guard: at most 30 messages per hour (change the limit below) (only counts in the active workflow)\nconst data = $getWorkflowStaticData('global');\nconst hour = new Date().toISOString().slice(0, 13);\nif (data.hour !== hour) { data.hour = hour; data.count = 0; }\ndata.count = (data.count || 0) + 1;\n\nlet route = 0; // 0 = send email, 1 = spam (pretend success), 2 = error\nif (clean(b.website, 200)) route = 1;\nelse if (!name || !emailOk || message.length < 5) route = 2;\nelse if (data.count > 30) route = 2;\n\nreturn [{ json: { route, name, email, company, service, message } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -500,
+        0
+      ],
+      "id": "7e5b6666-c944-4844-b376-47ebacef87c3",
+      "name": "Check Message"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ $json.route }}"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -280,
+        0
+      ],
+      "id": "bb0babc6-da5a-4f3a-82cc-1e0dc2ab3982",
+      "name": "Route"
+    },
+    {
+      "parameters": {
+        "sendTo": "owner@example.com",
+        "subject": "=Website: {{ $json.service }} from {{ $json.name }}",
+        "emailType": "text",
+        "message": "=New message from the website contact form.\n\nName: {{ $json.name }}\nEmail: {{ $json.email }}\nCompany: {{ $json.company || '-' }}\nTopic: {{ $json.service }}\n\nMessage:\n{{ $json.message }}\n\n(Reply to this email to answer them directly.)",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -40,
+        -140
+      ],
+      "id": "2cceb0c2-d5aa-44a7-8c6b-b52fca8bf1e2",
+      "name": "Email Owner"
+    },
+    {
+      "parameters": {
+        "respondWith": "redirect",
+        "redirectURL": "https://YOUR_WEBSITE/thanks.html",
+        "options": {
+          "responseCode": 303
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        -60
+      ],
+      "id": "bfbf5a82-797a-4185-9295-90b3e1db7e9f",
+      "name": "Go to Thanks"
+    },
+    {
+      "parameters": {
+        "respondWith": "redirect",
+        "redirectURL": "https://YOUR_WEBSITE/contact.html?error=1",
+        "options": {
+          "responseCode": 303
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -40,
+        160
+      ],
+      "id": "e393221b-f124-4638-8964-f5d04b21cd1d",
+      "name": "Go to Error"
+    }
+  ],
+  "connections": {
+    "Contact Form": {
+      "main": [
+        [
+          {
+            "node": "Check Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Message": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Email Owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Go to Thanks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Go to Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Owner": {
+      "main": [
+        [
+          {
+            "node": "Go to Thanks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
