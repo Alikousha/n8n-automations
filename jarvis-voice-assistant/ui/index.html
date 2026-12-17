@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jarvis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --ink: #0B0B0C; --charcoal: #1C1A18; --off: #F5F3EE; --gold: #C9A253;
+    --gold-l: #F1D27F; --gold-d: #94661C; --graphite: #8C8A86;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--ink); color: var(--off); overflow: hidden;
+    font-family: "Inter", -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; cursor: none; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(201,162,83,.10), transparent 60%); }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+
+  .top { position: fixed; top: 4vh; left: 4vw; right: 4vw; display: flex; justify-content: space-between; align-items: flex-start; }
+  .clock { font-weight: 200; font-size: 6vh; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .date { color: var(--graphite); font-size: 1.8vh; letter-spacing: .3em; text-transform: uppercase; margin-top: .6vh; }
+  .wx { text-align: right; }
+  .wx .t { font-weight: 200; font-size: 6vh; }
+  .wx .d { color: var(--graphite); font-size: 1.8vh; letter-spacing: .3em; text-transform: uppercase; margin-top: .6vh; }
+
+  .name { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+    font-weight: 300; font-size: 2.2vh; letter-spacing: 1.1em; padding-left: 1.1em; color: var(--gold-l);
+    text-shadow: 0 0 18px rgba(241,210,127,.55); transition: opacity .6s; }
+
+  .status { position: fixed; left: 0; right: 0; bottom: 25vh; text-align: center; color: var(--graphite);
+    font-size: 1.7vh; letter-spacing: .35em; text-transform: uppercase; transition: opacity .5s, color .5s; }
+  .status.on { color: var(--gold); }
+  .dot { display: inline-block; width: .7vh; height: .7vh; border-radius: 50%; background: currentColor;
+    margin-right: 1.2vh; vertical-align: middle; animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  .caption { position: fixed; left: 12vw; right: 12vw; bottom: 9vh; min-height: 11vh; text-align: center;
+    font-size: 2.9vh; line-height: 1.45; font-weight: 400; color: var(--off); opacity: 0; transition: opacity .4s; }
+  .caption.show { opacity: 1; }
+  .caption b { color: var(--gold-l); font-weight: 500; }
+  .caption i { color: var(--graphite); font-style: normal; }
+
+  .apps { position: fixed; right: 4vw; bottom: 4vh; display: flex; flex-direction: column; gap: .8vh; align-items: flex-end; }
+  .app { font-size: 1.5vh; letter-spacing: .25em; text-transform: uppercase; color: var(--gold);
+    opacity: 0; transform: translateX(2vw); transition: all .45s; }
+  .app.show { opacity: 1; transform: none; }
+  .brand { position: fixed; left: 4vw; bottom: 4vh; font-size: 1.5vh; letter-spacing: .3em; color: #4a4740; text-transform: uppercase; }
+  .brand span { color: var(--gold-d); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="top">
+  <div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
+  <div class="wx" id="wx"><div class="t" id="wxT"></div><div class="d" id="wxD"></div></div>
+</div>
+
+<div class="name" id="name">JARVIS</div>
+<div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting</span></div>
+<div class="caption" id="caption"></div>
+<div class="apps" id="apps"></div>
+<div class="brand">built by el<span>AI</span>guide</div>
+
+<script>
+// ---------- state from the local listener ----------
+let STATE = null, audioCtx = null, analyser = null, level = 0, mode = "idle";
+const $ = id => document.getElementById(id);
+
+async function loadState() {
+  STATE = await (await fetch("/state", {cache: "no-store"})).json();
+}
+
+// ---------- clock + weather ----------
+function tick() {
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", hour12: false});
+  $("date").textContent = d.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"});
+}
+setInterval(tick, 1000); tick();
+
+const WX = {0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",
+  61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Showers",95:"Thunderstorm"};
+async function weather() {
+  if (!STATE || !STATE.weather) return;
+  const w = STATE.weather;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,weather_code`);
+    const j = await r.json();
+    $("wxT").textContent = Math.round(j.current.temperature_2m) + "°";
+    $("wxD").textContent = (w.label ? w.label + " · " : "") + (WX[j.current.weather_code] || "");
+  } catch (e) { /* offline: just hide */ }
+}
+
+// ---------- audio ----------
+function ensureAudio() {
+  if (audioCtx) return;
+  audioCtx = new AudioContext();
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 1024;
+  analyser.connect(audioCtx.destination);
+}
+function chime() {
+  ensureAudio();
+  const t = audioCtx.currentTime;
+  [[659.25, 0], [987.77, .12], [1318.5, .24]].forEach(([f, dt]) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t + dt);
+    g.gain.linearRampToValueAtTime(.18, t + dt + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dt + 1.2);
+    o.connect(g).connect(analyser); o.start(t + dt); o.stop(t + dt + 1.3);
+  });
+  return new Promise(r => setTimeout(r, 900));
+}
+function play(url, onTime) {
+  ensureAudio();
+  return new Promise(resolve => {
+    const a = new Audio(url + "?t=" + Date.now());
+    const src = audioCtx.createMediaElementSource(a);
+    src.connect(analyser);
+    if (onTime) a.ontimeupdate = () => onTime(a.currentTime, a.duration);
+    a.onended = () => resolve();
+    a.onerror = () => resolve();
+    a.play().catch(() => resolve());
+  });
+}
+
+// ---------- captions: sentence by sentence, timed by length ----------
+function makeCaptions(text) {
+  const parts = (text.match(/[^.!?]+[.!?]+["')]*\s*/g) || [text]).map(s => s.trim()).filter(Boolean);
+  const total = parts.reduce((n, s) => n + s.length, 0);
+  let acc = 0;
+  return parts.map(s => { const start = acc / total; acc += s.length; return {s, start}; });
+}
+function showCaption(caps, t, dur) {
+  if (!dur || !isFinite(dur)) return;
+  const p = t / dur;
+  let cur = caps[0];
+  for (const c of caps) if (c.start <= p) cur = c;
+  const html = cur.s.replace(/\b(sir|ma'am)\b/gi, "<b>$1</b>");
+  if ($("caption").innerHTML !== html) $("caption").innerHTML = html;
+}
+
+function setStatus(txt, on) {
+  $("statusText").textContent = txt;
+  $("status").classList.toggle("on", !!on);
+}
+
+// ---------- the wake sequence ----------
+async function wake() {
+  if (mode !== "idle" && mode !== "listen" && mode !== "think") return;
+  const chimed = mode !== "idle";
+  mode = "wake";
+  await loadState();
+  setStatus("Online", true);
+  if (!chimed) await chime();
+  mode = "speak";
+  $("name").style.opacity = 0;
+  const caps = makeCaptions(STATE.text || "");
+  $("caption").classList.add("show");
+  setStatus("Briefing", true);
+  await play("/audio/briefing.wav", (t, d) => showCaption(caps, t, d));
+  $("caption").classList.remove("show");
+  if (STATE.apps && STATE.apps.length) {
+    setStatus("Opening your workspace", true);
+    const outro = play("/audio/outro.wav");
+    fetch("/opening", {method: "POST"});   // listener opens the apps now
+    STATE.apps.forEach((name, i) => setTimeout(() => {
+      const el = document.createElement("div"); el.className = "app"; el.textContent = "› " + name;
+      $("apps").appendChild(el); requestAnimationFrame(() => el.classList.add("show"));
+    }, 400 + i * 700));
+    await outro;
+    await new Promise(r => setTimeout(r, 400 + STATE.apps.length * 700));
+  }
+  await fetch("/done", {method: "POST"});
+  mode = "idle";
+  $("name").style.opacity = 1;
+  setTimeout(() => { $("apps").innerHTML = ""; }, 8000);
+  setStatus(STATE.hint || "Listening", false);
+}
+
+// ---------- talk mode: listen -> think -> answer ----------
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function listen(first) {
+  const fresh = mode === "idle";
+  mode = "listen";
+  $("name").style.opacity = 0;
+  $("caption").classList.remove("show");
+  setStatus(first === "0" ? "Anything else?" : "Listening", true);
+  if (fresh) await chime();
+}
+function think(heard) {
+  mode = "think";
+  setStatus("Checking", true);
+  if (heard && heard !== "1") { $("caption").innerHTML = "<i>“" + esc(heard) + "”</i>"; $("caption").classList.add("show"); }
+}
+async function answer() {
+  mode = "speak";
+  await loadState();
+  if (STATE.heard) { $("caption").innerHTML = "<i>“" + esc(STATE.heard) + "”</i>"; $("caption").classList.add("show"); }
+  await new Promise(r => setTimeout(r, 700));
+  const caps = makeCaptions(STATE.answer || "");
+  setStatus("Jarvis", true);
+  await play("/audio/answer.wav", (t, d) => showCaption(caps, t, d));
+  $("caption").classList.remove("show");
+  await fetch("/done", {method: "POST"});
+  mode = "think";
+}
+function idle() {
+  mode = "idle";
+  $("name").style.opacity = 1;
+  $("caption").classList.remove("show");
+  setStatus((STATE && STATE.hint) || "Listening", false);
+}
+
+// ---------- events from the listener ----------
+function connect() {
+  const es = new EventSource("/events");
+  es.addEventListener("wake", () => wake());
+  es.addEventListener("listen", e => listen(e.data));
+  es.addEventListener("think", e => think(e.data));
+  es.addEventListener("answer", () => answer());
+  es.addEventListener("idle", () => idle());
+  es.addEventListener("status", e => { if (mode === "idle") setStatus(e.data, false); });
+  es.addEventListener("hello", async () => { await loadState(); weather(); if (mode === "idle") setStatus(STATE.hint || "Listening", false); });
+  es.onerror = () => { setStatus("Listener offline", false); };
+}
+connect();
+setInterval(weather, 15 * 60 * 1000);
+
+// ---------- the orb ----------
+const cv = $("c"), ctx = cv.getContext("2d");
+let W, H, DPR;
+function resize() { DPR = devicePixelRatio || 1; W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; }
+addEventListener("resize", resize); resize();
+
+const buf = new Uint8Array(512);
+const rings = [
+  {r: .155, w: 1.2, speed: .10, segs: [[0, .62], [.70, .95]], a: .85},
+  {r: .19,  w: 2.4, speed: -.06, segs: [[.05, .30], [.38, .52], [.60, .88]], a: .55},
+  {r: .225, w: 1,   speed: .035, segs: [[0, 1]], a: .25, ticks: 120},
+  {r: .26,  w: 3.5, speed: -.02, segs: [[.10, .16], [.42, .50], [.76, .80]], a: .45},
+];
+const dust = Array.from({length: 70}, () => ({a: Math.random() * 6.28, r: .12 + Math.random() * .2, s: (Math.random() - .5) * .002, z: Math.random()}));
+
+function draw(ts) {
+  const t = ts / 1000;
+  if (analyser) {
+    analyser.getByteTimeDomainData(buf);
+    let peak = 0; for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+    level += ((peak / 128) - level) * .25;
+  }
+  const active = mode !== "idle";
+  const breathe = .5 + .5 * Math.sin(t * (active ? 2.2 : .9));
+  const L = Math.min(1, level * 2.2);
+  const cx = W / 2, cy = H * .46, U = Math.min(W, H);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // core glow
+  const coreR = U * (.06 + .015 * breathe + .05 * L);
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
+  g.addColorStop(0, `rgba(255,240,179,${active ? .95 : .55})`);
+  g.addColorStop(.18, `rgba(232,192,102,${active ? .75 : .35})`);
+  g.addColorStop(.45, `rgba(183,133,42,${active ? .22 : .10})`);
+  g.addColorStop(1, "rgba(11,11,12,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, coreR * 3.2, 0, 6.283); ctx.fill();
+
+  // voice waveform ring
+  if (analyser && L > .02) {
+    ctx.beginPath();
+    const R0 = U * .118;
+    for (let i = 0; i <= 180; i++) {
+      const a = i / 180 * 6.283;
+      const v = (buf[Math.floor(i / 180 * 511)] - 128) / 128;
+      const r = R0 + v * U * .05;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(241,210,127,${.35 + .5 * L})`; ctx.lineWidth = 1.5 * DPR; ctx.stroke();
+  }
+
+  // rings
+  rings.forEach((rg, k) => {
+    const R = U * rg.r * (1 + .04 * L * (k + 1) / 2);
+    const rot = t * rg.speed * (active ? 3 : 1) * 6.283;
+    ctx.lineWidth = rg.w * DPR;
+    ctx.strokeStyle = `rgba(201,162,83,${rg.a * (active ? 1 : .55)})`;
+    rg.segs.forEach(([s, e]) => { ctx.beginPath(); ctx.arc(cx, cy, R, rot + s * 6.283, rot + e * 6.283); ctx.stroke(); });
+    if (rg.ticks) {
+      for (let i = 0; i < rg.ticks; i++) {
+        const a = rot + i / rg.ticks * 6.283, len = (i % 10 === 0 ? 10 : 4) * DPR;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+        ctx.lineTo(cx + Math.cos(a) * (R + len), cy + Math.sin(a) * (R + len));
+        ctx.strokeStyle = `rgba(201,162,83,${i % 10 === 0 ? .5 : .18})`; ctx.lineWidth = 1 * DPR; ctx.stroke();
+      }
+    }
+  });
+
+  // drifting gold dust
+  dust.forEach(p => {
+    p.a += p.s * (active ? 3 : 1);
+    const r = U * p.r * (1 + .1 * L);
+    ctx.fillStyle = `rgba(241,210,127,${(.15 + .5 * p.z) * (active ? 1 : .5)})`;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(p.a) * r, cy + Math.sin(p.a) * r, (.6 + p.z) * DPR, 0, 6.283); ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// manual test: press Space to run the sequence
+addEventListener("keydown", e => { if (e.code === "Space") fetch("/trigger", {method: "POST"}); });
+</script>
+</body>
+</html>

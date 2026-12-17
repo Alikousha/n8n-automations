@@ -1,0 +1,6 @@
+MAIL: 5 unread in the last 3 days (fictional demo inbox for filming):
+- from Thomas Müller, Müller Logistik GmbH: Quote for the AI inbox agent (Can you send the price for 3 locations? We would like to start in January.)
+- from Bäckerei Schmidt: Demo call confirmed (Today works for us, see you at 5 pm.)
+- from Praxis Dr. Weber: Patients love the new booking replies (Since last week we answer every request within a minute.)
+- from Hosting provider: Your December invoice is ready (Invoice amount 12.40 euro, paid automatically.)
+- from Newsletter: 5 automation ideas for 2027 (Weekly tips.)

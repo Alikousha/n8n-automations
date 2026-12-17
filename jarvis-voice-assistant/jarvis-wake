@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Starts the clap / "Hey Jarvis" listener.
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+pgrep -qf "ollama serve" || { echo "Starting the AI server (ollama serve)..."; nohup ollama serve >/dev/null 2>&1 & sleep 3; }
+# Ollama runs only while Jarvis runs: stop it however Jarvis ends
+trap 'pkill -f "[o]llama (serve|runner)"' EXIT INT TERM
+"$DIR/.venv/bin/python" -I "$DIR/jarvis_wake.py" "$@"
