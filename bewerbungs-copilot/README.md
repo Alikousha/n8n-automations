@@ -1,6 +1,6 @@
 # Bewerbungs-Copilot
 
-A multi-user Telegram job-search agent for the German job market, built with n8n. It finds jobs, scores them honestly, and writes a tailored cover letter and CV, but **nothing is sent without human approval**, and **code checks every claim the AI writes**.
+A multi-user Telegram job-search agent for the German job market, built with n8n. It finds jobs, scores them honestly, and writes a tailored cover letter and CV, but **nothing is sent without human approval** (or, if you opt in, a 2-hour ✋ Stop window), and **code checks every claim the AI writes**.
 
 ## Quick import
 
@@ -23,6 +23,8 @@ The Bewerbungs-Copilot:
 - **Honesty guard:** code compares every sentence against the confirmed CV facts and removes sentences with numbers, tools or job titles that are not in the CV. Removed CV bullets fall back to the original wording.
 - **Renders PDFs** with Gotenberg (HTML → PDF) and sends them to Telegram with ✅ / ✏️ / ❌ buttons.
 - **Applies only after ✅:** by email via Gmail when the ad has an email address, otherwise it prepares copy-ready answers for the portal.
+- **Auto-apply (opt-in, off by default):** every hour from 08:00 to 19:00 it picks email jobs scoring 70+, at most one per company and 5 per day, and skips companies that already replied. It first sends a Telegram notice with a **✋ Stop** button, then mails the application 2 hours later unless stopped. Portal jobs stay manual; it never logs in anywhere.
+- **Daily report** at 19:00 in Telegram, and Gmail replies from companies are read so they are never contacted twice.
 - **Tracks everything** in Google Sheets and reminds the user to follow up after 10 days.
 - **Multi-user:** each Telegram chat uploads its own CV (PDF or photo), confirms the extracted facts, and picks job types. Data export (`/export`) and deletion (`/delete_my_data`) are built in.
 
@@ -53,6 +55,8 @@ flowchart TD
     TG -->|✅| SEND{Email in ad?}
     SEND -->|yes| GM[Gmail: send application]
     SEND -->|no| PK[Telegram: portal answer pack]
+    G -.->|auto-apply opt-in, score ≥ 70| AN[Telegram: ✋ Stop notice]
+    AN -.->|2 h, not stopped| GM
     GM --> SH[Google Sheet tracker<br/>Jobs + Firmen]
     PK --> SH
     SH --> FU[Follow-up reminder after 10 days]
@@ -99,5 +103,5 @@ flowchart TD
 ## Deutsch
 
 Der **Bewerbungs-Copilot** ist ein Telegram-Agent für die Jobsuche in Deutschland. Er durchsucht täglich die Jobbörse der Bundesagentur für Arbeit, Arbeitnow, das Web und Karriereseiten, bewertet jede Stelle ehrlich (KI-Score plus feste Regeln im Code) und schreibt passende Anschreiben und Lebensläufe als PDF.
-**Besonderheit:** Ein Prüfschritt im Code vergleicht jeden Satz mit den bestätigten Lebenslauf-Daten und entfernt erfundene Zahlen, Tools oder Jobtitel. Versendet wird erst nach Freigabe (✅) per Telegram.
+**Besonderheit:** Ein Prüfschritt im Code vergleicht jeden Satz mit den bestätigten Lebenslauf-Daten und entfernt erfundene Zahlen, Tools oder Jobtitel. Versendet wird erst nach Freigabe (✅) per Telegram, oder optional automatisch (Score ab 70, max. 5 pro Tag, 2 Stunden ✋-Stopp-Fenster).
 **Technik:** n8n, Google Gemini, Gotenberg, Telegram, Gmail, Google Sheets, Docker.
