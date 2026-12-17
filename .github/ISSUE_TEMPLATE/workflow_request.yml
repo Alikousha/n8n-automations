@@ -1,0 +1,21 @@
+name: Workflow request
+description: Suggest an automation you would like to see here
+labels: [workflow-request]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Business problem
+      description: What manual work should disappear? Who does it today, and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools involved
+      placeholder: e.g. Gmail, Google Sheets, DATEV export, Telegram
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result
+      description: What should the workflow deliver at the end?

@@ -1,0 +1,37 @@
+name: Bug report
+description: A workflow fails to import or behaves wrongly
+labels: [bug]
+body:
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow
+      options: [e-rechnung-autopilot, bewerbungs-copilot, ai-receptionist-dental-practice, instagram-keyword-bot]
+    validations:
+      required: true
+  - type: input
+    id: n8n
+    attributes:
+      label: n8n version
+      placeholder: e.g. 1.90.2 (self-hosted, Docker)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which node fails, the error message, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Import workflow.json\n2. ...\n3. ..."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed API keys, tokens, webhook URLs and personal data from everything I pasted here.
+          required: true

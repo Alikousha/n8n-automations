@@ -1,0 +1,18 @@
+name: Question
+description: Setup, credentials or how a workflow works
+labels: [question]
+body:
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow
+      options: [e-rechnung-autopilot, bewerbungs-copilot, ai-receptionist-dental-practice, instagram-keyword-bot, general]
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you tried? Please do not paste secrets.
+    validations:
+      required: true
