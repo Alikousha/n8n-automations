@@ -1,5 +1,7 @@
 # n8n Automations – Portfolio
 
+[![Validate workflows](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml/badge.svg)](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml)
+
 Production n8n workflows built and run by **Ali Kousha**, Freelance Technical Specialist (Web & AI) at [elAIguide](https://elaiguide.com).
 Each open-source folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps. One folder is a showcase only (marked below).
 
