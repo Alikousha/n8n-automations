@@ -2,6 +2,15 @@
 
 Automated intake, validation and approval of German supplier invoices (XRechnung, ZUGFeRD / Factur-X and plain PDF) with n8n.
 
+## Quick import
+
+1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/e-rechnung-autopilot/workflow.json) (right-click → *Save link as*).
+2. n8n → **Workflows → Import from file** → select it.
+3. Connect credentials: Telegram, Google Gemini, Gmail, Google Sheets, Google Drive (OAuth2).
+4. Search the workflow for these placeholders and replace them: `PASTE_DRIVE_FOLDER_URL`, `PASTE_GOOGLE_SHEET_URL`, `PASTE_TELEGRAM_CHAT_ID`, `YOUR_N8N_DOMAIN`, `YOUR_WEBHOOK_PATH`.
+
+Then follow [Setup](#setup) for the service-side steps and a test plan.
+
 ## Problem and result
 
 Since 2025, German businesses must be able to receive e-invoices (E-Rechnung). In practice, invoices still arrive in mixed formats by email, and someone types the data into a spreadsheet, checks the totals, files the PDF and chases due dates.

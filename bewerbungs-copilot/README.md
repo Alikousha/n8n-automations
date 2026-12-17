@@ -2,6 +2,15 @@
 
 A multi-user Telegram job-search agent for the German job market, built with n8n. It finds jobs, scores them honestly, and writes a tailored cover letter and CV, but **nothing is sent without human approval**, and **code checks every claim the AI writes**.
 
+## Quick import
+
+1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/bewerbungs-copilot/workflow.json) (right-click → *Save link as*).
+2. n8n → **Workflows → Import from file** → select it.
+3. Connect credentials: Telegram, Google Gemini, Google Sheets (OAuth2); optional: Gmail, HTTP Bearer (Tavily).
+4. Search the workflow for these placeholders and replace them: `PASTE_GOOGLE_SHEET_URL`, `PASTE_TELEGRAM_CHAT_ID`.
+
+Then follow [Setup](#setup) for the service-side steps and a test plan.
+
 ## Problem and result
 
 Searching job boards, reading ads, and adapting a CV and cover letter for each application takes hours per day. Generic AI tools speed up the writing, but they also invent skills and numbers.

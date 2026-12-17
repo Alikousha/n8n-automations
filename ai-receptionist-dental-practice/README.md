@@ -2,6 +2,15 @@
 
 A 24/7 bilingual (German / English) AI chat receptionist for a **fictional** dental practice, "Zahnarztpraxis Dr. Weber, Berlin". It answers questions from the practice data only and books appointments into Google Calendar, with all booking rules enforced in code.
 
+## Quick import
+
+1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/ai-receptionist-dental-practice/workflow.json) (right-click → *Save link as*).
+2. n8n → **Workflows → Import from file** → select it.
+3. Connect credentials: Google Gemini, Google Calendar (OAuth2).
+4. Search the workflow for these placeholders and replace them: `CHANGE_ME_RANDOM_SECRET`, `YOUR_N8N_DOMAIN`, `YOUR_WEBHOOK_PATH`.
+
+Then follow [Setup](#setup) for the service-side steps and a test plan.
+
 ## Problem and result
 
 Small practices lose patients when nobody answers the phone: during treatments, at lunch, in the evening and at weekends. A simple chatbot is not enough, because it may invent prices or book impossible times.

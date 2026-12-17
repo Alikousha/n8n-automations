@@ -2,6 +2,15 @@
 
 An n8n workflow that answers Instagram comments containing a keyword (for example `AUTOMATE`) with a public reply and one private DM, using the official Meta Graph API webhooks.
 
+## Quick import
+
+1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/instagram-keyword-bot/workflow.json) (right-click → *Save link as*).
+2. n8n → **Workflows → Import from file** → select it.
+3. Connect credentials: HTTP Bearer Auth (Instagram access token).
+4. Search the workflow for these placeholders and replace them: `CHANGE_ME_VERIFY_TOKEN`, `YOUR_IG_ACCOUNT_ID`, `YOUR_NAME`, `YOUR_WEBHOOK_PATH`.
+
+Then follow [Setup](#setup) for the service-side steps and a test plan.
+
 ## Problem and result
 
 When a Reel asks viewers to comment a keyword to receive a resource, every comment needs a manual reply and a DM. With many comments this takes hours, and slow answers lose interest.
