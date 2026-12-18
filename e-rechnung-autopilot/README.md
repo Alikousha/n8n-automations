@@ -76,6 +76,7 @@ flowchart TD
 Run the tests locally:
 
 ```bash
+node --test src/core.test.js         # 11 unit tests (parser + checks), also run in CI
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices

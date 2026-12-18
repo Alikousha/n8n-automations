@@ -14,3 +14,8 @@ jobs:
           python-version: "3.12"
       - name: Check workflow JSON, node connections and leaked secrets
         run: python3 scripts/validate_workflows.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Unit tests for the XRechnung / ZUGFeRD parser
+        run: node --test e-rechnung-autopilot/src/core.test.js
