@@ -1,5 +1,7 @@
 # E-Rechnung Autopilot
 
+**English** · [Deutsch](#deutsch)
+
 Automated intake, validation and approval of German supplier invoices (XRechnung, ZUGFeRD / Factur-X and plain PDF) with n8n.
 
 ## Quick import
@@ -108,3 +110,27 @@ python3 build.py ../workflow.json   # rebuild the workflow from source
 **E-Rechnung Autopilot** verarbeitet eingehende Lieferantenrechnungen automatisch: XRechnung (UBL/CII) und ZUGFeRD werden per Code ausgelesen, reine PDFs per KI (Gemini). Jede Rechnung wird geprüft (Summen, Umsatzsteuer, IBAN, USt-IdNr., Empfänger, Datum, Dubletten), das Original in Google Drive archiviert und im Rechnungseingangsbuch (Google Sheets) erfasst. Die Freigabe erfolgt per Telegram mit Einmal-Links, täglich gibt es Erinnerungen zu Skonto und Fälligkeit, monatlich einen Buchungsexport im DATEV-Stil (CSV).
 **Ergebnis:** statt manueller Erfassung genügt ein Klick zur Freigabe – nachvollziehbar dokumentiert.
 **Technik:** n8n, JavaScript (eigener XML-Parser, zlib), Google Gemini, Google Sheets/Drive, Telegram, Docker, Caddy.
+
+### E-Rechnung mit n8n: Schnellimport
+
+1. [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/e-rechnung-autopilot/workflow.json) herunterladen (Rechtsklick → *Link speichern unter*).
+2. n8n → **Workflows → Import from file** → Datei auswählen.
+3. Zugangsdaten verbinden: Telegram, Google Gemini, Gmail, Google Sheets, Google Drive (OAuth2).
+4. Platzhalter im Workflow ersetzen: `PASTE_DRIVE_FOLDER_URL`, `PASTE_GOOGLE_SHEET_URL`, `PASTE_TELEGRAM_CHAT_ID`, `YOUR_N8N_DOMAIN`, `YOUR_WEBHOOK_PATH`.
+
+### Einrichtung
+
+1. **Server:** `NODE_FUNCTION_ALLOW_BUILTIN=zlib` in der Umgebung des n8n-Containers setzen (damit ZUGFeRD per Code gelesen wird; ohne zlib liest die KI diese PDFs).
+2. **Google Sheet:** Tabellenblatt `Rechnungen` anlegen und `sheet-header.csv` in Zeile 1 einfügen.
+3. **Google Drive:** Archivordner anlegen.
+4. **Telegram:** Bot über @BotFather erstellen und die Chat-ID ermitteln.
+5. **Settings-Node:** `company`, `sheetUrl`, `driveFolderUrl`, `telegramChatId` und `decisionUrl` (Produktions-URL des Nodes *Freigabe-Link*) eintragen.
+6. **Aktivieren** und die Dateien aus `test-invoices/` über die Produktions-URL des Formulars hochladen.
+
+> Dublettenerkennung und Freigabe-Tokens nutzen Workflow Static Data, die n8n nur in Produktionsausführungen speichert. Bitte mit der Produktions-URL testen, nicht mit „Test workflow“.
+
+### Was geprüft wird
+
+Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 11 Unit-Tests abgedeckt (`node --test src/core.test.js`, läuft auch in der CI).
+
+[↑ English](#e-rechnung-autopilot)
