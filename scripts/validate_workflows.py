@@ -44,6 +44,8 @@ def main():
     failed = 0
     for f in files:
         errs = check(f)
+        if not (f.parent / "docs" / "workflow.svg").exists():
+            errs.append("missing docs/workflow.svg (run: python3 scripts/render_diagram.py " + str(f.parent) + ")")
         print(("FAIL " if errs else "ok   ") + str(f))
         for e in errs:
             print("     - " + e)

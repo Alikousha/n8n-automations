@@ -13,7 +13,13 @@ Thanks for helping improve these workflows. Bug reports, questions and workflow 
    python3 scripts/validate_workflows.py
    ```
 
-5. Update the folder's README if the behaviour or setup changes.
+5. Redraw the diagram (CI checks that every workflow folder has `docs/workflow.svg`):
+
+   ```bash
+   python3 scripts/render_diagram.py <folder>
+   ```
+
+6. Update the folder's README if the behaviour or setup changes.
 
 ## Design rule
 
