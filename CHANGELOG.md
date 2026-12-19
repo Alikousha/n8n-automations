@@ -2,6 +2,29 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-19
+
+Three new workflows, unit tests in CI and easier imports.
+
+### Added
+
+| Folder | What it does | Nodes |
+|---|---|---|
+| [`ai-lead-follow-up/`](ai-lead-follow-up/) | First personal reply to every website lead within a minute (DE/EN), follow-ups on day 2 and 5, lead score and a Google Sheet log. Fictional painting business. | 20 |
+| [`website-contact-form/`](website-contact-form/) | Plain HTML form → n8n → owner email with Reply-To set to the sender; honeypot and rate limit against spam. | 7 |
+| [`jarvis-voice-assistant/`](jarvis-voice-assistant/) | Local voice assistant for a Mac (Ollama, faster-whisper, Kokoro) that reads mail, calendar and stats aloud through n8n. No cloud LLM. | – |
+
+- **Bewerbungs-Copilot:** opt-in auto-apply (off by default) with a Telegram ✋ Stop window, daily report and reply tracking (now 70 nodes).
+- **Tests:** 11 unit tests for the XRechnung/ZUGFeRD parser and 6 for the lead follow-up code nodes, run in CI on every push.
+- **Diagrams:** [`scripts/render_diagram.py`](scripts/render_diagram.py) builds `docs/workflow.svg` from `workflow.json`; CI checks every workflow has one.
+- **Docs:** Quick import section in every workflow README; English/German toggle and full German setup for `e-rechnung-autopilot`.
+- **Community:** issue forms (bug, question, workflow request) and `CONTRIBUTING.md`.
+- **Social preview:** [`.github/social-preview.png`](.github/social-preview.png) (1280×640).
+
+### Changed
+
+- **AI Receptionist:** the assistant introduces itself as "KI-Assistent / AI assistant" instead of "digital assistant", so users know they are talking to AI (EU AI Act transparency).
+
 ## [1.0.0] – 2026-12-17
 
 First stable release. Four importable, sanitized n8n workflows that run (or ran) in production, plus one showcase.
@@ -29,4 +52,5 @@ Each folder's README has the full setup guide.
 - CI ([`validate.yml`](.github/workflows/validate.yml)) checks on every push that each workflow is valid JSON, every connection points to an existing node, and no secrets, credential IDs or real webhook URLs leaked.
 - All demo data is fictional (`example.com` addresses, `000` phone numbers).
 
+[1.1.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.0.0
