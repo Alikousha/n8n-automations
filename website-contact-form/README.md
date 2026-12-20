@@ -76,6 +76,14 @@ flowchart LR
 
 > The hourly counter uses workflow static data, which n8n only persists in production executions.
 
+## Tests
+
+The *Check Message* code lives in [`src/check_message.js`](src/check_message.js) and is copied into `workflow.json` by `python3 src/build.py`. Five unit tests cover the honeypot, invalid emails, field cleaning and the hourly flood guard (also in CI):
+
+```bash
+node --test website-contact-form/src/check_message.test.js
+```
+
 ## Screenshots
 
 ![n8n workflow canvas](docs/workflow.svg)

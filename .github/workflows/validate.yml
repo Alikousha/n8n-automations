@@ -21,3 +21,5 @@ jobs:
         run: node --test e-rechnung-autopilot/src/core.test.js
       - name: Unit tests for the AI Lead Follow-up Code nodes
         run: node --test ai-lead-follow-up/src/nodes.test.js
+      - name: Unit tests for the Website Contact Form Code node
+        run: node --test website-contact-form/src/check_message.test.js
