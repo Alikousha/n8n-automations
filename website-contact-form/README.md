@@ -6,7 +6,7 @@ A small, production-tested n8n workflow that replaces a contact-form plugin or a
 
 1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/website-contact-form/workflow.json) (right-click → *Save link as*).
 2. n8n → **Workflows → Import from file** → select it.
-3. Connect credentials: Gmail (OAuth2).
+3. Connect credentials: Gmail (OAuth2). Optional: Google Sheets (OAuth2) for the message log.
 4. Search the workflow for these placeholders and replace them: `YOUR_WEBHOOK_PATH`, `YOUR_WEBSITE`, `owner@example.com`.
 
 Then follow [Setup](#setup).
@@ -22,6 +22,7 @@ This workflow:
 - **Drops spam silently** with a honeypot field: bots that fill the hidden `website` field still see the "thank you" page, but no email is sent.
 - **Limits floods** to 30 messages per hour.
 - **Emails the owner** with name, company, topic and message; *Reply* answers the customer directly.
+- **Logs every message (optional):** enable the *Log to Sheet* node and each message becomes a row in Google Sheets (date, name, email, company, topic, message). It is off by default and never blocks the thank-you page if Sheets is down.
 - **Redirects** the visitor to a thank-you page, or back to the form with `?error=1` if the input is invalid.
 
 ## Architecture
@@ -32,7 +33,8 @@ flowchart LR
     W --> C[Check Message<br/>clean, validate,<br/>honeypot, rate limit]
     C --> R{Route}
     R -->|ok| E[Email Owner<br/>Gmail, Reply-To = sender]
-    E --> T[303 → thanks.html]
+    E --> L[Log to Sheet<br/>optional, off by default]
+    L --> T[303 → thanks.html]
     R -->|spam| T
     R -->|invalid| X[303 → contact.html?error=1]
 ```
@@ -44,6 +46,7 @@ flowchart LR
 | Trigger | n8n Webhook (POST, response by node) |
 | Logic | JavaScript Code node: sanitising, email check, honeypot, hourly counter in workflow static data |
 | Email | Gmail node (OAuth2) |
+| Log (optional) | Google Sheets node, append one row per message (disabled until you enable it) |
 | Response | Respond to Webhook (303 redirects) |
 
 ## Setup
@@ -72,7 +75,8 @@ flowchart LR
    </form>
    ```
 
-6. **Test:** a normal message (email arrives, thank-you page), an invalid email such as `test@x` (back to the form with `?error=1`), and a message with the hidden field filled (thank-you page, no email).
+6. **Optional message log:** create a Google Sheet with a tab named `Messages`, paste [`sheet-header.csv`](sheet-header.csv) into row 1, open *Log to Sheet*, paste the sheet URL over `PASTE_GOOGLE_SHEET_URL`, pick your Google Sheets credential and enable the node (right-click → *Activate*, or press `D`).
+7. **Test:** a normal message (email arrives, thank-you page), an invalid email such as `test@x` (back to the form with `?error=1`), and a message with the hidden field filled (thank-you page, no email).
 
 > The hourly counter uses workflow static data, which n8n only persists in production executions.
 
@@ -94,4 +98,4 @@ node --test website-contact-form/src/check_message.test.js
 
 ## Deutsch
 
-Ein schlankes n8n-Kontaktformular für Unternehmenswebsites: Ein normales HTML-Formular sendet an einen Webhook, Code bereinigt und prüft die Eingaben (E-Mail-Format, Honeypot gegen Spam, max. 30 Nachrichten pro Stunde), und der Inhaber erhält eine E-Mail mit Reply-To auf den Absender. Kein Plugin, kein kostenpflichtiger Formulardienst.
+Ein schlankes n8n-Kontaktformular für Unternehmenswebsites: Ein normales HTML-Formular sendet an einen Webhook, Code bereinigt und prüft die Eingaben (E-Mail-Format, Honeypot gegen Spam, max. 30 Nachrichten pro Stunde), und der Inhaber erhält eine E-Mail mit Reply-To auf den Absender. Kein Plugin, kein kostenpflichtiger Formulardienst. Optional speichert der Knoten *Log to Sheet* jede Nachricht als Zeile in Google Sheets.

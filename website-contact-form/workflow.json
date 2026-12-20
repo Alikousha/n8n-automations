@@ -3,8 +3,8 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Website contact form → email\nHTML form → POST → this webhook → checked in code → email to the owner, with Reply-To set to the sender.\n\n1. Replace `YOUR_WEBHOOK_PATH`, `owner@example.com` and `https://YOUR_WEBSITE` placeholders.\n2. Pick your Gmail credential in **Email Owner**.\n3. Activate, then point your form's `action` at the production webhook URL.\n\nSpam: a hidden `website` field (honeypot) is dropped silently. Max 30 messages per hour.",
-        "height": 260,
+        "content": "## Website contact form → email\nHTML form → POST → this webhook → checked in code → email to the owner, with Reply-To set to the sender.\n\n1. Replace `YOUR_WEBHOOK_PATH`, `owner@example.com` and `https://YOUR_WEBSITE` placeholders.\n2. Pick your Gmail credential in **Email Owner**.\n3. Activate, then point your form's `action` at the production webhook URL.\n\nSpam: a hidden `website` field (honeypot) is dropped silently. Max 30 messages per hour.\n\nOptional: enable **Log to Sheet** to keep every message as a row in Google Sheets (paste `sheet-header.csv` into row 1 of a tab named `Messages`).",
+        "height": 320,
         "width": 440
       },
       "type": "n8n-nodes-base.stickyNote",
@@ -82,6 +82,53 @@
     },
     {
       "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Messages"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "Received": "={{ $now.toISO() }}",
+            "Name": "={{ $('Check Message').item.json.name }}",
+            "Email": "={{ $('Check Message').item.json.email }}",
+            "Company": "={{ $('Check Message').item.json.company }}",
+            "Topic": "={{ $('Check Message').item.json.service }}",
+            "Message": "={{ $('Check Message').item.json.message }}"
+          }
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        200,
+        -220
+      ],
+      "id": "1357fccd-2f2d-5fad-81f0-a3e2164f4dca",
+      "name": "Log to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "YOUR_GOOGLE_SHEETS_CREDENTIAL"
+        }
+      },
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
         "respondWith": "redirect",
         "redirectURL": "https://YOUR_WEBSITE/thanks.html",
         "options": {
@@ -91,7 +138,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        200,
+        440,
         -60
       ],
       "id": "bfbf5a82-797a-4185-9295-90b3e1db7e9f",
@@ -164,6 +211,17 @@
       ]
     },
     "Email Owner": {
+      "main": [
+        [
+          {
+            "node": "Log to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Sheet": {
       "main": [
         [
           {
