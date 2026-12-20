@@ -107,3 +107,33 @@ test('Due Follow-ups: day 2 first follow-up, last one closes the lead, others sk
   assert.equal(out[1].NextFollowUp, '');
   assert.match(out[1].emailText, /^Hi Tom,/);
 });
+
+test('Skip Replied: a lead who answered since our last email gets no follow-up', async () => {
+  const r = runner();
+  await r.run('Settings', 'settings.js');
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const rows = [
+    { ID: 'A', Name: 'Jana Becker', Email: 'A@Example.com', Language: 'de', Status: 'waiting', FollowUps: 0, LastContact: day(2) },
+    { ID: 'B', Name: 'Tom Hill', Email: 'b@example.com', Language: 'en', Status: 'waiting', FollowUps: 1, LastContact: day(5) },
+  ].map(json => ({ json }));
+  const due = await r.run('Due Follow-ups', 'due_follow_ups.js', rows);
+  const since = Math.floor(Date.parse(day(5) + 'T00:00:00Z') / 1000);
+  assert.equal(due[0].json.replyQuery, `from:(a@example.com OR b@example.com) after:${since}`);
+
+  const msgs = [
+    { id: '1', From: 'Jana Becker <a@example.com>', internalDate: String(Date.now() - 864e5) },   // reply after our email
+    { id: '2', From: 'Tom Hill <b@example.com>', internalDate: String(Date.now() - 9 * 864e5) }, // older than our email
+  ].map(json => ({ json }));
+  const out = (await r.run('Skip Replied', 'skip_replied.js', msgs)).map(i => i.json);
+  assert.deepEqual(out.map(o => [o.ID, o.route, o.Status]), [['A', 1, 'replied'], ['B', 0, 'closed (no reply)']]);
+  assert.equal(out[0].FollowUps, 0);
+  assert.equal(out[0].LastContact, day(2));
+  assert.equal(out[0].emailText, undefined);
+  assert.match(out[1].emailText, /^Hi Tom,/);
+
+  // Empty or failed Gmail search: everybody gets the follow-up
+  for (const input of [[{ json: {} }], [{ json: { error: 'Gmail down' } }]]) {
+    const all = (await r.run('Skip Replied', 'skip_replied.js', input)).map(i => i.json.route);
+    assert.deepEqual(all, [0, 0]);
+  }
+});

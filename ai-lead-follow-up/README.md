@@ -25,6 +25,7 @@ This workflow:
 - **Is transparent:** every first reply says it was written with AI and that a person reads the enquiry (EU AI Act).
 - **Logs every lead** in Google Sheets and sends the owner a short note: score, category, one-sentence summary, contact data.
 - **Follows up daily at 09:00:** leads still `waiting` get a friendly nudge on day 2 and a short closing message on day 5, then they are marked `closed (no reply)`. Change Status in the sheet to `replied`, `won` or `lost` and the follow-ups stop.
+- **Stops by itself when the lead answers:** before each follow-up, one Gmail search looks for an email from the lead since your last message. If there is one, no follow-up goes out and Status becomes `replied`. If the search fails, follow-ups run as before.
 
 ## Architecture
 
@@ -40,7 +41,9 @@ flowchart LR
     R -->|invalid| BAD[400]
     AI --> P[Parse AI<br/>guards + template fallback]
     P --> M[Reply to Lead<br/>Gmail] --> L[Log Lead<br/>Sheets] --> O[Notify Owner]
-    WT -->|daily| RL[Read Leads] --> D[Due Follow-ups<br/>day 2 / day 5] --> SF[Send Follow-up] --> U[Update Lead]
+    WT -->|daily| RL[Read Leads] --> D[Due Follow-ups<br/>day 2 / day 5] --> FR[Find Replies<br/>Gmail search] --> SR{Skip Replied}
+    SR -->|no reply| SF[Send Follow-up] --> U[Update Lead]
+    SR -->|replied| U
 ```
 
 ## Tech
@@ -48,9 +51,9 @@ flowchart LR
 | Part | Used |
 |---|---|
 | Triggers | Webhook (POST, responds before the AI step), Schedule (09:00 daily) |
-| Logic | 4 JavaScript Code nodes; duplicate and flood counters in workflow static data |
+| Logic | 5 JavaScript Code nodes; duplicate and flood counters in workflow static data |
 | AI | Basic LLM Chain + Google Gemini (`gemini-2.5-flash`), JSON output checked in code |
-| Integrations | Gmail (replies and owner note), Google Sheets (lead log, status, follow-up count) |
+| Integrations | Gmail (replies, owner note, reply search), Google Sheets (lead log, status, follow-up count) |
 
 ## Setup
 
@@ -74,13 +77,13 @@ flowchart LR
    </form>
    ```
 
-6. **Test:** send one German and one English enquiry to your own address, then the same email again (no second reply), then one with the hidden field filled (nothing sent). For the follow-up branch, set `LastContact` of a test row two days back and run *Daily 09:00* manually.
+6. **Test:** send one German and one English enquiry to your own address, then the same email again (no second reply), then one with the hidden field filled (nothing sent). For the follow-up branch, set `LastContact` of a test row two days back and run *Daily 09:00* manually. Then answer that test email from the lead's address and run it again: the row turns `replied` and no follow-up is sent.
 
 > Duplicate and flood counters use workflow static data, which n8n only persists in production executions.
 
 ## Tests
 
-The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Six unit tests run them with a small mock of the n8n Code node (also in CI):
+The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Seven unit tests run them with a small mock of the n8n Code node (also in CI):
 
 ```bash
 node --test ai-lead-follow-up/src/nodes.test.js
@@ -96,7 +99,7 @@ node --test ai-lead-follow-up/src/nodes.test.js
 
 ## Deutsch
 
-**AI Lead Follow-up** beantwortet jede neue Website-Anfrage innerhalb einer Minute persönlich, auf Deutsch oder Englisch, und fasst am Tag 2 und Tag 5 freundlich nach, wenn keine Antwort kommt. Code prüft die Anfrage (Honeypot gegen Spam, Dubletten, max. 30 Anfragen pro Stunde) und auch die KI-Antwort (keine Preise, keine fremden Links, sinnvolle Länge; sonst geht eine sichere Vorlage raus). Jede erste Antwort weist darauf hin, dass sie mit KI erstellt wurde. Alle Leads stehen in Google Sheets; der Inhaber erhält eine kurze Zusammenfassung mit Bewertung (1–5). Status in der Tabelle auf `replied`, `won` oder `lost` setzen, dann stoppen die Nachfass-E-Mails.
+**AI Lead Follow-up** beantwortet jede neue Website-Anfrage innerhalb einer Minute persönlich, auf Deutsch oder Englisch, und fasst am Tag 2 und Tag 5 freundlich nach, wenn keine Antwort kommt. Code prüft die Anfrage (Honeypot gegen Spam, Dubletten, max. 30 Anfragen pro Stunde) und auch die KI-Antwort (keine Preise, keine fremden Links, sinnvolle Länge; sonst geht eine sichere Vorlage raus). Jede erste Antwort weist darauf hin, dass sie mit KI erstellt wurde. Alle Leads stehen in Google Sheets; der Inhaber erhält eine kurze Zusammenfassung mit Bewertung (1–5). Antwortet der Lead per E-Mail, findet eine Gmail-Suche das vor jeder Nachfass-E-Mail und setzt den Status automatisch auf `replied`. Oder Status in der Tabelle auf `won` oder `lost` setzen, dann stoppen die Nachfass-E-Mails.
 **Technik:** n8n, JavaScript, Google Gemini, Gmail, Google Sheets.
 
 [↑ English](#ai-lead-follow-up)

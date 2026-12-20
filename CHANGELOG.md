@@ -2,6 +2,14 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **ai-lead-follow-up:** follow-ups stop by themselves when the lead answers. One Gmail search per daily run (Find Replies → Skip Replied) sets Status to `replied`; 7 unit tests.
+- **website-contact-form:** optional *Log to Sheet* node (off by default) keeps every message as a row in Google Sheets; `sheet-header.csv`.
+- **website-contact-form:** *Check Message* code in `src/` with 5 unit tests in CI.
+
 ## [1.1.0] – 2026-12-19
 
 Three new workflows, unit tests in CI and easier imports.

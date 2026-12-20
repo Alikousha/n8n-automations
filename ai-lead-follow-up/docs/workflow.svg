@@ -19,6 +19,10 @@
 <path d="M986,524 C1036,524 978,524 1028,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M1228,524 C1278,524 1242,524 1292,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M1492,524 C1542,524 1484,524 1534,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1734,524 C1784,524 1726,524 1776,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1976,524 C2026,524 1968,460 2018,460" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1976,524 C2026,524 2210,524 2260,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M2218,460 C2268,460 2210,524 2260,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <rect x="60" y="156" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
 <rect x="60" y="156" width="8" height="64" rx="4" fill="#D4A84B"/>
 <text x="78" y="184" fill="#F2EFE8" font-size="15" font-weight="600">New Lead</text>
@@ -89,10 +93,22 @@
 <text x="1046" y="540" fill="#9a9a9a" font-size="12">code</text>
 <rect x="1292" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
 <rect x="1292" y="492" width="8" height="64" rx="4" fill="#6CC59A"/>
-<text x="1310" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Send Follow-up</text>
+<text x="1310" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Find Replies</text>
 <text x="1310" y="540" fill="#9a9a9a" font-size="12">gmail</text>
-<rect x="1534" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
-<rect x="1534" y="492" width="8" height="64" rx="4" fill="#6CC59A"/>
-<text x="1552" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Update Lead</text>
-<text x="1552" y="540" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="1534" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1534" y="492" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1552" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Skip Replied</text>
+<text x="1552" y="540" fill="#9a9a9a" font-size="12">code</text>
+<rect x="1776" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#7FA7D9" stroke-width="2"/>
+<rect x="1776" y="492" width="8" height="64" rx="4" fill="#7FA7D9"/>
+<text x="1794" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Replied?</text>
+<text x="1794" y="540" fill="#9a9a9a" font-size="12">switch</text>
+<rect x="2018" y="428" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2018" y="428" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2036" y="456" fill="#F2EFE8" font-size="15" font-weight="600">Send Follow-up</text>
+<text x="2036" y="476" fill="#9a9a9a" font-size="12">gmail</text>
+<rect x="2260" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2260" y="492" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2278" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Update Lead</text>
+<text x="2278" y="540" fill="#9a9a9a" font-size="12">googleSheets</text>
 </svg>

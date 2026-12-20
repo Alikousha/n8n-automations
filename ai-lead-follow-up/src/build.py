@@ -47,7 +47,7 @@ def link(a, b, out=0, kind="main"):
     branches[out].append({"node": b, "type": kind, "index": 0})
 
 node("Note", "n8n-nodes-base.stickyNote", 1, [-980, -420], {
-    "content": "## AI Lead Follow-up\nNew enquiry (website form, POST) → checks (honeypot, duplicates, flood guard) → AI scores it and writes a personal first reply in German or English → logged in Google Sheets → owner gets a short note.\n\nDaily 09:00: polite follow-ups on day 2 and day 5 for leads that are still `waiting`, then the lead is closed. Set Status to anything else (replied, won, lost) to stop.\n\n**Edit only the node `Settings`.**",
+    "content": "## AI Lead Follow-up\nNew enquiry (website form, POST) → checks (honeypot, duplicates, flood guard) → AI scores it and writes a personal first reply in German or English → logged in Google Sheets → owner gets a short note.\n\nDaily 09:00: polite follow-ups on day 2 and day 5 for leads that are still `waiting`, then the lead is closed. A lead who answers by email is found in Gmail and set to `replied` automatically; or set Status to anything else (won, lost) to stop.\n\n**Edit only the node `Settings`.**",
     "height": 300, "width": 520, "color": 6})
 node("New Lead", "n8n-nodes-base.webhook", 2, [-940, 0], {"httpMethod": "POST", "path": "YOUR_WEBHOOK_PATH", "responseMode": "responseNode", "options": {}})
 node("Daily 09:00", "n8n-nodes-base.scheduleTrigger", 1.2, [-940, 420], {"rule": {"interval": [{"triggerAtHour": 9}]}})
@@ -78,13 +78,18 @@ node("Notify Owner", "n8n-nodes-base.gmail", 2.1, [1320, -120], {
     "options": {"appendAttribution": False}}, credentials=GMAIL)
 node("Read Leads", "n8n-nodes-base.googleSheets", 4.5, [-280, 420], {"operation": "read", "documentId": SHEET_DOC, "sheetName": SHEET_TAB, "options": {}}, credentials=SHEETS)
 node("Due Follow-ups", "n8n-nodes-base.code", 2, [-60, 420], {"jsCode": code("due_follow_ups.js")})
-node("Send Follow-up", "n8n-nodes-base.gmail", 2.1, [180, 420], {
+node("Find Replies", "n8n-nodes-base.gmail", 2.1, [180, 420], {
+    "operation": "getAll", "returnAll": False, "limit": 100, "filters": {"q": "={{ $json.replyQuery }}"}},
+    credentials=GMAIL, executeOnce=True, alwaysOutputData=True, onError="continueRegularOutput")
+node("Skip Replied", "n8n-nodes-base.code", 2, [400, 420], {"jsCode": code("skip_replied.js")})
+node("Replied?", "n8n-nodes-base.switch", 3.2, [620, 420], {"mode": "expression", "numberOutputs": 2, "output": "={{ $json.route }}"})
+node("Send Follow-up", "n8n-nodes-base.gmail", 2.1, [840, 340], {
     "sendTo": "={{ $json.Email }}", "subject": "={{ $json.emailSubject }}", "emailType": "text", "message": "={{ $json.emailText }}",
     "options": {"appendAttribution": False, "senderName": "={{ $('Settings').first().json.settings.business }}"}}, credentials=GMAIL)
-node("Update Lead", "n8n-nodes-base.googleSheets", 4.5, [400, 420], {
+node("Update Lead", "n8n-nodes-base.googleSheets", 4.5, [1060, 420], {
     "operation": "update", "documentId": SHEET_DOC, "sheetName": SHEET_TAB,
     "columns": {"mappingMode": "defineBelow", "matchingColumns": ["ID"], "schema": [], "value": {
-        k: "={{ $('Due Follow-ups').item.json.%s }}" % k for k in ["ID", "FollowUps", "LastContact", "Status", "NextFollowUp"]}},
+        k: "={{ $('Skip Replied').item.json.%s }}" % k for k in ["ID", "FollowUps", "LastContact", "Status", "NextFollowUp"]}},
     "options": {"cellFormat": "RAW"}}, credentials=SHEETS)
 
 link("New Lead", "Settings"); link("Daily 09:00", "Settings"); link("Settings", "Which Trigger")
@@ -93,7 +98,8 @@ link("Check Lead", "Route")
 link("Route", "Respond OK", 0); link("Route", "Respond Ignored", 1); link("Route", "Respond Invalid", 2)
 link("Respond OK", "Qualify & Draft"); link("Gemini", "Qualify & Draft", kind="ai_languageModel")
 link("Qualify & Draft", "Parse AI"); link("Parse AI", "Reply to Lead"); link("Reply to Lead", "Log Lead"); link("Log Lead", "Notify Owner")
-link("Read Leads", "Due Follow-ups"); link("Due Follow-ups", "Send Follow-up"); link("Send Follow-up", "Update Lead")
+link("Read Leads", "Due Follow-ups"); link("Due Follow-ups", "Find Replies"); link("Find Replies", "Skip Replied"); link("Skip Replied", "Replied?")
+link("Replied?", "Send Follow-up", 0); link("Replied?", "Update Lead", 1); link("Send Follow-up", "Update Lead")
 
 wf = {"name": "AI Lead Follow-up", "nodes": nodes, "connections": conns, "settings": {"executionOrder": "v1"}, "pinData": {}}
 OUT.write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

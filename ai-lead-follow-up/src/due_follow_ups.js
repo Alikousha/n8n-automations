@@ -1,5 +1,6 @@
 // Daily: find leads that are still "waiting" and due for a follow-up. Returns nothing if no lead is due.
 // Stop follow-ups for a lead by setting its Status in the sheet to anything else (replied, won, lost ...).
+// Leads who answered by email are found automatically in the next nodes (Find Replies, Skip Replied).
 const s = $('Settings').first().json.settings;
 const today = new Date().toISOString().slice(0, 10);
 const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -27,7 +28,7 @@ for (const item of $input.all()) {
   const last = n === s.followUpDays.length - 1;
   const steps = text[lang];
   out.push({ json: {
-    ID: r.ID, Email: r.Email,
+    ID: r.ID, Email: String(r.Email).trim().toLowerCase(), SentBefore: String(r.LastContact).slice(0, 10),
     emailSubject: (lang === 'de' ? 'Re: Ihre Anfrage bei ' : 'Re: Your request to ') + s.business,
     emailText: steps[Math.min(n, steps.length - 1)](r) + sign[lang],
     FollowUps: n + 1,
@@ -35,5 +36,11 @@ for (const item of $input.all()) {
     Status: last ? 'closed (no reply)' : 'waiting',
     NextFollowUp: last ? '' : addDays(today, s.followUpDays[n + 1]),
   } });
+}
+// One Gmail search for all due leads: messages from any of them since the oldest last contact.
+if (out.length) {
+  const since = out.map(i => i.json.SentBefore).sort()[0];
+  const q = `from:(${out.map(i => i.json.Email).join(' OR ')}) after:${Math.floor(Date.parse(since + 'T00:00:00Z') / 1000)}`;
+  for (const i of out) i.json.replyQuery = q;
 }
 return out;
