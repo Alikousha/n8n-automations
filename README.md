@@ -2,6 +2,8 @@
 
 [![Validate workflows](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml/badge.svg)](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml)
 
+> **What's new in [v1.2.0](https://github.com/Alikousha/n8n-automations/releases/tag/v1.2.0):** lead follow-ups stop by themselves when the lead replies, an optional Google Sheets log and a ready-to-copy HTML form for the contact workflow. See the [changelog](CHANGELOG.md).
+
 Production n8n workflows built and run by **Ali Kousha**, Freelance Technical Specialist (Web & AI) at [elAIguide](https://elaiguide.com).
 Each open-source folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps. One folder is a showcase only (marked below).
 

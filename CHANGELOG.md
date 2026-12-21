@@ -4,12 +4,17 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+## [1.2.0] – 2026-12-21
+
+Smarter lead follow-up, a message log and a ready-made form for the contact workflow, and test counts in the README.
+
 ### Added
 
 - **ai-lead-follow-up:** follow-ups stop by themselves when the lead answers. One Gmail search per daily run (Find Replies → Skip Replied) sets Status to `replied`; 7 unit tests.
 - **website-contact-form:** optional *Log to Sheet* node (off by default) keeps every message as a row in Google Sheets; `sheet-header.csv`.
 - **website-contact-form:** *Check Message* code in `src/` with 5 unit tests in CI.
 - **website-contact-form:** ready-to-copy `example/contact.html` (honeypot, error box) and `example/thanks.html`.
+- **README:** *Tests* column shows the unit tests per workflow (23 in CI).
 
 ## [1.1.0] – 2026-12-19
 
@@ -61,5 +66,6 @@ Each folder's README has the full setup guide.
 - CI ([`validate.yml`](.github/workflows/validate.yml)) checks on every push that each workflow is valid JSON, every connection points to an existing node, and no secrets, credential IDs or real webhook URLs leaked.
 - All demo data is fictional (`example.com` addresses, `000` phone numbers).
 
+[1.2.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.0.0
