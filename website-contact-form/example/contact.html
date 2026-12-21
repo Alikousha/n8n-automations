@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Example Painting Co.</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .3rem; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+    textarea { min-height: 8rem; }
+    button { margin-top: 1.2rem; padding: .7rem 1.4rem; font: inherit; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .error { display: none; background: #fdecea; border: 1px solid #f5c2c0; padding: .7rem; border-radius: 6px; }
+    .error.show { display: block; }
+    /* Honeypot: hidden from people, bots still fill it in */
+    .hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <h1>Contact us</h1>
+  <p class="error" id="error">Please check your name, email address and message, then send again.</p>
+
+  <!-- Replace YOUR_N8N_DOMAIN and YOUR_WEBHOOK_PATH with the production URL of the Contact Form webhook node. -->
+  <form method="post" action="https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH">
+    <label for="name">Name *</label>
+    <input id="name" name="name" maxlength="100" autocomplete="name" required>
+
+    <label for="email">Email *</label>
+    <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required>
+
+    <label for="company">Company</label>
+    <input id="company" name="company" maxlength="150" autocomplete="organization">
+
+    <!-- The values must match the services list in the Check Message node. -->
+    <label for="service">Topic</label>
+    <select id="service" name="service">
+      <option value="quote">Request a quote</option>
+      <option value="booking">Booking / appointment</option>
+      <option value="support">Support question</option>
+      <option value="partnership">Partnership</option>
+      <option value="other">Something else</option>
+    </select>
+
+    <label for="message">Message *</label>
+    <textarea id="message" name="message" maxlength="4000" minlength="5" required></textarea>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit">Send message</button>
+  </form>
+
+  <script>
+    // Optional: show the error box when n8n redirects back with ?error=1. The form works without JavaScript.
+    if (new URLSearchParams(location.search).get('error') === '1') document.getElementById('error').classList.add('show');
+  </script>
+</body>
+</html>

@@ -75,6 +75,8 @@ flowchart LR
    </form>
    ```
 
+   Ready-to-copy pages: [`example/contact.html`](example/contact.html) (form with labels, honeypot and an error box for `?error=1`) and [`example/thanks.html`](example/thanks.html). Replace the webhook URL and upload both next to your site.
+
 6. **Optional message log:** create a Google Sheet with a tab named `Messages`, paste [`sheet-header.csv`](sheet-header.csv) into row 1, open *Log to Sheet*, paste the sheet URL over `PASTE_GOOGLE_SHEET_URL`, pick your Google Sheets credential and enable the node (right-click → *Activate*, or press `D`).
 7. **Test:** a normal message (email arrives, thank-you page), an invalid email such as `test@x` (back to the form with `?error=1`), and a message with the hidden field filled (thank-you page, no email).
 
