@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – Beispiel Malerbetrieb GmbH</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .3rem; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+    textarea { min-height: 8rem; }
+    button { margin-top: 1.2rem; padding: .7rem 1.4rem; font: inherit; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .error { display: none; background: #fdecea; border: 1px solid #f5c2c0; padding: .7rem; border-radius: 6px; }
+    .error.show { display: block; }
+    /* Honeypot: hidden from people, bots still fill it in */
+    .hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <h1>Kontakt</h1>
+  <p class="error" id="error">Bitte prüfen Sie Name, E-Mail-Adresse und Nachricht und senden Sie das Formular erneut.</p>
+
+  <!-- Replace YOUR_N8N_DOMAIN and YOUR_WEBHOOK_PATH with the production URL of the Contact Form webhook node.
+       In both redirect nodes use kontakt.html?error=1 and danke.html instead of the English pages. -->
+  <form method="post" action="https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH">
+    <label for="name">Name *</label>
+    <input id="name" name="name" maxlength="100" autocomplete="name" required>
+
+    <label for="email">E-Mail *</label>
+    <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required>
+
+    <label for="company">Firma</label>
+    <input id="company" name="company" maxlength="150" autocomplete="organization">
+
+    <!-- The values must match the services list in the Check Message node. -->
+    <label for="service">Anliegen</label>
+    <select id="service" name="service">
+      <option value="quote">Angebot anfragen</option>
+      <option value="booking">Termin vereinbaren</option>
+      <option value="support">Frage / Support</option>
+      <option value="partnership">Zusammenarbeit</option>
+      <option value="other">Sonstiges</option>
+    </select>
+
+    <label for="message">Nachricht *</label>
+    <textarea id="message" name="message" maxlength="4000" minlength="5" required></textarea>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Dieses Feld bitte leer lassen</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit">Nachricht senden</button>
+    <p><small>Mit dem Absenden willigen Sie ein, dass wir Ihre Angaben zur Beantwortung Ihrer Anfrage verwenden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</small></p>
+  </form>
+
+  <script>
+    // Optional: show the error box when n8n redirects back with ?error=1. The form works without JavaScript.
+    if (new URLSearchParams(location.search).get('error') === '1') document.getElementById('error').classList.add('show');
+  </script>
+</body>
+</html>
