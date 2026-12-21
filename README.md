@@ -8,16 +8,18 @@ Each open-source folder contains an importable, sanitized workflow JSON, a READM
 All of them run (or ran) in production on a self-hosted n8n instance. The design rule is the same everywhere:
 **use AI only where it is needed, and let deterministic code check everything the AI produces.**
 
-| Automation | Business problem | Result | Key tech |
-|---|---|---|---|
-| [E-Rechnung Autopilot](e-rechnung-autopilot/) | German supplier invoices (XRechnung, ZUGFeRD, PDF) are typed and checked by hand | Invoices read, checked (sums, VAT, IBAN, duplicates), archived and approved in Telegram; monthly DATEV-style CSV | n8n, custom XML/PDF parser in JS, Gemini (PDF fallback), Google Sheets/Drive, Telegram |
-| [Bewerbungs-Copilot](bewerbungs-copilot/) | Job search across many portals takes hours per day | Daily search, honest AI scoring, tailored cover letter + CV as PDF, human approval or opt-in auto-apply with a ✋ Stop window | n8n, Bundesagentur für Arbeit API, Gemini, Gotenberg, Telegram, Gmail |
-| [AI Receptionist (dental practice demo)](ai-receptionist-dental-practice/) | Practices miss calls and messages outside opening hours | 24/7 web chat in German and English that answers FAQs and books into Google Calendar, with booking rules enforced in code | n8n AI Agent, Gemini, Google Calendar, webhooks |
-| [Instagram Keyword Bot](instagram-keyword-bot/) | Comments asking for a resource need a manual reply + DM | Keyword comment → public reply + one private DM within seconds, deduplicated | n8n, Meta Graph API webhooks, JavaScript |
-| [Website Contact Form → Email](website-contact-form/) | Form plugins break, form services cost money, spam fills the inbox | Plain HTML form → checked in code (honeypot, rate limit, email format) → owner email with one-click reply | n8n webhook, JavaScript, Gmail |
-| [AI Lead Follow-up](ai-lead-follow-up/) *(new, unit-tested, not yet in production)* | Enquiries wait hours for an answer and nobody follows up | Personal first reply in German or English within a minute, AI checked in code, follow-ups on day 2 and 5, every lead scored and logged | n8n, Gemini, JavaScript, Gmail, Google Sheets |
-| [Jarvis voice assistant (Mac)](jarvis-voice-assistant/) | Owners check mail, calendar and stats in many apps every morning | Double clap or "Hey Jarvis" → spoken briefing, follow-up questions and apps opened by voice; all AI runs locally | Python, Ollama (local LLM), faster-whisper, Kokoro TTS, n8n webhooks, EventKit |
-| [Instagram AI Community Manager](instagram-ai-community-manager/) *(showcase, not open source)* | Many DMs and comments with the same questions; "link in bio" makes people search | AI DM answers grounded in official sources, comment replies, and a keyword that DMs the guide section matching each post's caption; followers only | n8n AI Agent, Gemini, search tool, Meta Graph API, JavaScript |
+*Tests* = unit tests for the Code nodes, run by [CI](.github/workflows/validate.yml) on every push.
+
+| Automation | Business problem | Result | Key tech | Tests |
+|---|---|---|---|---|
+| [E-Rechnung Autopilot](e-rechnung-autopilot/) | German supplier invoices (XRechnung, ZUGFeRD, PDF) are typed and checked by hand | Invoices read, checked (sums, VAT, IBAN, duplicates), archived and approved in Telegram; monthly DATEV-style CSV | n8n, custom XML/PDF parser in JS, Gemini (PDF fallback), Google Sheets/Drive, Telegram | ✅ 11 unit tests |
+| [Bewerbungs-Copilot](bewerbungs-copilot/) | Job search across many portals takes hours per day | Daily search, honest AI scoring, tailored cover letter + CV as PDF, human approval or opt-in auto-apply with a ✋ Stop window | n8n, Bundesagentur für Arbeit API, Gemini, Gotenberg, Telegram, Gmail | – |
+| [AI Receptionist (dental practice demo)](ai-receptionist-dental-practice/) | Practices miss calls and messages outside opening hours | 24/7 web chat in German and English that answers FAQs and books into Google Calendar, with booking rules enforced in code | n8n AI Agent, Gemini, Google Calendar, webhooks | – |
+| [Instagram Keyword Bot](instagram-keyword-bot/) | Comments asking for a resource need a manual reply + DM | Keyword comment → public reply + one private DM within seconds, deduplicated | n8n, Meta Graph API webhooks, JavaScript | – |
+| [Website Contact Form → Email](website-contact-form/) | Form plugins break, form services cost money, spam fills the inbox | Plain HTML form → checked in code (honeypot, rate limit, email format) → owner email with one-click reply | n8n webhook, JavaScript, Gmail | ✅ 5 unit tests |
+| [AI Lead Follow-up](ai-lead-follow-up/) *(new, unit-tested, not yet in production)* | Enquiries wait hours for an answer and nobody follows up | Personal first reply in German or English within a minute, AI checked in code, follow-ups on day 2 and 5, every lead scored and logged | n8n, Gemini, JavaScript, Gmail, Google Sheets | ✅ 7 unit tests |
+| [Jarvis voice assistant (Mac)](jarvis-voice-assistant/) | Owners check mail, calendar and stats in many apps every morning | Double clap or "Hey Jarvis" → spoken briefing, follow-up questions and apps opened by voice; all AI runs locally | Python, Ollama (local LLM), faster-whisper, Kokoro TTS, n8n webhooks, EventKit | – |
+| [Instagram AI Community Manager](instagram-ai-community-manager/) *(showcase, not open source)* | Many DMs and comments with the same questions; "link in bio" makes people search | AI DM answers grounded in official sources, comment replies, and a keyword that DMs the guide section matching each post's caption; followers only | n8n AI Agent, Gemini, search tool, Meta Graph API, JavaScript | – |
 
 ## Infrastructure
 
