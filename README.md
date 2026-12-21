@@ -23,6 +23,16 @@ All of them run (or ran) in production on a self-hosted n8n instance. The design
 | [Jarvis voice assistant (Mac)](jarvis-voice-assistant/) | Owners check mail, calendar and stats in many apps every morning | Double clap or "Hey Jarvis" → spoken briefing, follow-up questions and apps opened by voice; all AI runs locally | Python, Ollama (local LLM), faster-whisper, Kokoro TTS, n8n webhooks, EventKit | – |
 | [Instagram AI Community Manager](instagram-ai-community-manager/) *(showcase, not open source)* | Many DMs and comments with the same questions; "link in bio" makes people search | AI DM answers grounded in official sources, comment replies, and a keyword that DMs the guide section matching each post's caption; followers only | n8n AI Agent, Gemini, search tool, Meta Graph API, JavaScript | – |
 
+## Use cases by industry / Anwendungsfälle nach Branche
+
+| Industry (Branche) | Typical pain | Start with |
+|---|---|---|
+| **Trades** (Handwerk: Elektriker, Sanitär, Maler, Dachdecker) | Enquiries come in while the team is on site; supplier invoices pile up | [AI Lead Follow-up](ai-lead-follow-up/) (Anfragen automatisch beantworten), [E-Rechnung Autopilot](e-rechnung-autopilot/) (Eingangsrechnungen prüfen), [Website Contact Form](website-contact-form/) (Kontaktformular ohne Plugin) |
+| **Practices** (Praxis: Zahnarzt, Physiotherapie, Kanzlei) | Phone rings all day; patients ask the same questions after hours | [AI Receptionist](ai-receptionist-dental-practice/) (KI-Terminbuchung 24/7), [Website Contact Form](website-contact-form/), [E-Rechnung Autopilot](e-rechnung-autopilot/) |
+| **Agencies & service businesses** (Agentur, Beratung, Coaching) | Leads go cold; social comments ask for the same resource | [AI Lead Follow-up](ai-lead-follow-up/) (Lead-Nachverfolgung), [Instagram Keyword Bot](instagram-keyword-bot/) (Kommentar → DM), [Website Contact Form](website-contact-form/) |
+| **Any German business** (jedes Unternehmen in Deutschland) | E-Rechnung must be received since 2025 (XRechnung, ZUGFeRD) | [E-Rechnung Autopilot](e-rechnung-autopilot/) (E-Rechnung n8n, XRechnung/ZUGFeRD einlesen) |
+| **Job seekers** (Bewerber) | Hours per day on job portals | [Bewerbungs-Copilot](bewerbungs-copilot/) (Bewerbung automatisieren) |
+
 ## Infrastructure
 
 ```mermaid
