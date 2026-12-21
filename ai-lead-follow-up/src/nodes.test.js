@@ -129,6 +129,8 @@ test('Skip Replied: a lead who answered since our last email gets no follow-up',
   assert.equal(out[0].FollowUps, 0);
   assert.equal(out[0].LastContact, day(2));
   assert.equal(out[0].emailText, undefined);
+  assert.equal(out[0].ownerLine, 'Jana Becker (a@example.com) answered your email: no follow-up sent, Status set to replied.');
+  assert.equal(out[1].ownerLine, undefined);
   assert.match(out[1].emailText, /^Hi Tom,/);
 
   // Empty or failed Gmail search: everybody gets the follow-up

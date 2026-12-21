@@ -86,6 +86,12 @@ node("Replied?", "n8n-nodes-base.switch", 3.2, [620, 420], {"mode": "expression"
 node("Send Follow-up", "n8n-nodes-base.gmail", 2.1, [840, 340], {
     "sendTo": "={{ $json.Email }}", "subject": "={{ $json.emailSubject }}", "emailType": "text", "message": "={{ $json.emailText }}",
     "options": {"appendAttribution": False, "senderName": "={{ $('Settings').first().json.settings.business }}"}}, credentials=GMAIL)
+node("Notify Reply", "n8n-nodes-base.gmail", 2.1, [840, 520], {
+    "sendTo": "={{ $('Settings').first().json.settings.ownerEmail }}",
+    "subject": "=Lead replied: {{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.Name || i.json.Email).join(', ') }}",
+    "emailType": "text",
+    "message": "={{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.ownerLine).join('\\n') }}\n\nPlease answer them yourself. Sheet: {{ $('Settings').first().json.settings.sheetUrl }}",
+    "options": {"appendAttribution": False}}, credentials=GMAIL, executeOnce=True, onError="continueRegularOutput")
 node("Update Lead", "n8n-nodes-base.googleSheets", 4.5, [1060, 420], {
     "operation": "update", "documentId": SHEET_DOC, "sheetName": SHEET_TAB,
     "columns": {"mappingMode": "defineBelow", "matchingColumns": ["ID"], "schema": [], "value": {
@@ -99,7 +105,7 @@ link("Route", "Respond OK", 0); link("Route", "Respond Ignored", 1); link("Route
 link("Respond OK", "Qualify & Draft"); link("Gemini", "Qualify & Draft", kind="ai_languageModel")
 link("Qualify & Draft", "Parse AI"); link("Parse AI", "Reply to Lead"); link("Reply to Lead", "Log Lead"); link("Log Lead", "Notify Owner")
 link("Read Leads", "Due Follow-ups"); link("Due Follow-ups", "Find Replies"); link("Find Replies", "Skip Replied"); link("Skip Replied", "Replied?")
-link("Replied?", "Send Follow-up", 0); link("Replied?", "Update Lead", 1); link("Send Follow-up", "Update Lead")
+link("Replied?", "Send Follow-up", 0); link("Replied?", "Update Lead", 1); link("Replied?", "Notify Reply", 1); link("Send Follow-up", "Update Lead")
 
 wf = {"name": "AI Lead Follow-up", "nodes": nodes, "connections": conns, "settings": {"executionOrder": "v1"}, "pinData": {}}
 OUT.write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

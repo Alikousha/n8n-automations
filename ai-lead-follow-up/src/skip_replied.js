@@ -15,7 +15,8 @@ return due.map(lead => {
   });
   if (!replied) return { json: { ...lead, route: 0 } };
   return { json: {
-    ID: lead.ID, Email: lead.Email, route: 1,
+    ID: lead.ID, Name: lead.Name, Email: lead.Email, route: 1,
     Status: 'replied', FollowUps: lead.FollowUps - 1, LastContact: lead.SentBefore, NextFollowUp: '',
+    ownerLine: `${lead.Name || lead.Email} (${lead.Email}) answered your email: no follow-up sent, Status set to replied.`,
   } };
 });

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2806 616" width="2806" height="616" font-family="Inter,Helvetica,Arial,sans-serif">
-<rect width="2806" height="616" fill="#141414"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2806 696" width="2806" height="696" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="2806" height="696" fill="#141414"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a8a"/></marker></defs>
 <path d="M260,188 C310,188 252,348 302,348" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M260,524 C310,524 252,348 302,348" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
@@ -22,6 +22,7 @@
 <path d="M1734,524 C1784,524 1726,524 1776,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M1976,524 C2026,524 1968,460 2018,460" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M1976,524 C2026,524 2210,524 2260,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1976,524 C2026,524 1968,604 2018,604" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <path d="M2218,460 C2268,460 2210,524 2260,524" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#a)"/>
 <rect x="60" y="156" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#D4A84B" stroke-width="2"/>
 <rect x="60" y="156" width="8" height="64" rx="4" fill="#D4A84B"/>
@@ -107,6 +108,10 @@
 <rect x="2018" y="428" width="8" height="64" rx="4" fill="#6CC59A"/>
 <text x="2036" y="456" fill="#F2EFE8" font-size="15" font-weight="600">Send Follow-up</text>
 <text x="2036" y="476" fill="#9a9a9a" font-size="12">gmail</text>
+<rect x="2018" y="572" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
+<rect x="2018" y="572" width="8" height="64" rx="4" fill="#6CC59A"/>
+<text x="2036" y="600" fill="#F2EFE8" font-size="15" font-weight="600">Notify Reply</text>
+<text x="2036" y="620" fill="#9a9a9a" font-size="12">gmail</text>
 <rect x="2260" y="492" width="200" height="64" rx="10" fill="#1f1f1f" stroke="#6CC59A" stroke-width="2"/>
 <rect x="2260" y="492" width="8" height="64" rx="4" fill="#6CC59A"/>
 <text x="2278" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Update Lead</text>

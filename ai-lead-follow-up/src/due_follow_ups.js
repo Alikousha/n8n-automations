@@ -28,7 +28,7 @@ for (const item of $input.all()) {
   const last = n === s.followUpDays.length - 1;
   const steps = text[lang];
   out.push({ json: {
-    ID: r.ID, Email: String(r.Email).trim().toLowerCase(), SentBefore: String(r.LastContact).slice(0, 10),
+    ID: r.ID, Name: r.Name, Email: String(r.Email).trim().toLowerCase(), SentBefore: String(r.LastContact).slice(0, 10),
     emailSubject: (lang === 'de' ? 'Re: Ihre Anfrage bei ' : 'Re: Your request to ') + s.business,
     emailText: steps[Math.min(n, steps.length - 1)](r) + sign[lang],
     FollowUps: n + 1,

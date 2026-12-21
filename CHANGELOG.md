@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Added
+
+- **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
+
 ## [1.2.0] – 2026-12-21
 
 Smarter lead follow-up, a message log and a ready-made form for the contact workflow, and test counts in the README.

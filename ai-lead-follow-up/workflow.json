@@ -342,7 +342,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Daily: find leads that are still \"waiting\" and due for a follow-up. Returns nothing if no lead is due.\n// Stop follow-ups for a lead by setting its Status in the sheet to anything else (replied, won, lost ...).\n// Leads who answered by email are found automatically in the next nodes (Find Replies, Skip Replied).\nconst s = $('Settings').first().json.settings;\nconst today = new Date().toISOString().slice(0, 10);\nconst addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };\n\nconst text = {\n  de: [\n    (r) => `Hallo ${r.Name},\\n\\nich wollte kurz nachfragen, ob Sie unsere Nachricht zu Ihrer Anfrage erhalten haben. Gern kommen wir für eine kostenlose Besichtigung vorbei und erstellen Ihnen danach ein festes Angebot.\\n\\nTermin wählen: ${s.bookingUrl}\\nOder antworten Sie einfach auf diese E-Mail.`,\n    (r) => `Hallo ${r.Name},\\n\\nwir möchten Sie nicht mit E-Mails überhäufen, daher ist dies unsere letzte Nachricht zu Ihrer Anfrage. Wenn das Thema später wieder aktuell wird, antworten Sie einfach auf diese E-Mail. Wir helfen gern.`,\n  ],\n  en: [\n    (r) => `Hi ${r.Name.split(' ')[0]},\\n\\njust checking that you got our reply to your request. We are happy to come by for a free on-site visit and send you a fixed quote afterwards.\\n\\nBook a time: ${s.bookingUrl}\\nOr simply reply to this email.`,\n    (r) => `Hi ${r.Name.split(' ')[0]},\\n\\nwe don't want to fill your inbox, so this is our last message about your request. If it becomes relevant again later, just reply to this email. We are happy to help.`,\n  ],\n};\nconst sign = { de: `\\n\\nViele Grüße\\nIhr Team von ${s.business}`, en: `\\n\\nBest regards\\nThe ${s.business} team` };\n\nconst out = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (String(r.Status).trim().toLowerCase() !== 'waiting' || !r.Email || !r.LastContact) continue;\n  const n = Number(r.FollowUps) || 0;\n  if (n >= s.followUpDays.length) continue;\n  if (addDays(String(r.LastContact).slice(0, 10), s.followUpDays[n]) > today) continue;\n  const lang = r.Language === 'de' ? 'de' : 'en';\n  const last = n === s.followUpDays.length - 1;\n  const steps = text[lang];\n  out.push({ json: {\n    ID: r.ID, Email: String(r.Email).trim().toLowerCase(), SentBefore: String(r.LastContact).slice(0, 10),\n    emailSubject: (lang === 'de' ? 'Re: Ihre Anfrage bei ' : 'Re: Your request to ') + s.business,\n    emailText: steps[Math.min(n, steps.length - 1)](r) + sign[lang],\n    FollowUps: n + 1,\n    LastContact: today,\n    Status: last ? 'closed (no reply)' : 'waiting',\n    NextFollowUp: last ? '' : addDays(today, s.followUpDays[n + 1]),\n  } });\n}\n// One Gmail search for all due leads: messages from any of them since the oldest last contact.\nif (out.length) {\n  const since = out.map(i => i.json.SentBefore).sort()[0];\n  const q = `from:(${out.map(i => i.json.Email).join(' OR ')}) after:${Math.floor(Date.parse(since + 'T00:00:00Z') / 1000)}`;\n  for (const i of out) i.json.replyQuery = q;\n}\nreturn out;\n"
+        "jsCode": "// Daily: find leads that are still \"waiting\" and due for a follow-up. Returns nothing if no lead is due.\n// Stop follow-ups for a lead by setting its Status in the sheet to anything else (replied, won, lost ...).\n// Leads who answered by email are found automatically in the next nodes (Find Replies, Skip Replied).\nconst s = $('Settings').first().json.settings;\nconst today = new Date().toISOString().slice(0, 10);\nconst addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };\n\nconst text = {\n  de: [\n    (r) => `Hallo ${r.Name},\\n\\nich wollte kurz nachfragen, ob Sie unsere Nachricht zu Ihrer Anfrage erhalten haben. Gern kommen wir für eine kostenlose Besichtigung vorbei und erstellen Ihnen danach ein festes Angebot.\\n\\nTermin wählen: ${s.bookingUrl}\\nOder antworten Sie einfach auf diese E-Mail.`,\n    (r) => `Hallo ${r.Name},\\n\\nwir möchten Sie nicht mit E-Mails überhäufen, daher ist dies unsere letzte Nachricht zu Ihrer Anfrage. Wenn das Thema später wieder aktuell wird, antworten Sie einfach auf diese E-Mail. Wir helfen gern.`,\n  ],\n  en: [\n    (r) => `Hi ${r.Name.split(' ')[0]},\\n\\njust checking that you got our reply to your request. We are happy to come by for a free on-site visit and send you a fixed quote afterwards.\\n\\nBook a time: ${s.bookingUrl}\\nOr simply reply to this email.`,\n    (r) => `Hi ${r.Name.split(' ')[0]},\\n\\nwe don't want to fill your inbox, so this is our last message about your request. If it becomes relevant again later, just reply to this email. We are happy to help.`,\n  ],\n};\nconst sign = { de: `\\n\\nViele Grüße\\nIhr Team von ${s.business}`, en: `\\n\\nBest regards\\nThe ${s.business} team` };\n\nconst out = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (String(r.Status).trim().toLowerCase() !== 'waiting' || !r.Email || !r.LastContact) continue;\n  const n = Number(r.FollowUps) || 0;\n  if (n >= s.followUpDays.length) continue;\n  if (addDays(String(r.LastContact).slice(0, 10), s.followUpDays[n]) > today) continue;\n  const lang = r.Language === 'de' ? 'de' : 'en';\n  const last = n === s.followUpDays.length - 1;\n  const steps = text[lang];\n  out.push({ json: {\n    ID: r.ID, Name: r.Name, Email: String(r.Email).trim().toLowerCase(), SentBefore: String(r.LastContact).slice(0, 10),\n    emailSubject: (lang === 'de' ? 'Re: Ihre Anfrage bei ' : 'Re: Your request to ') + s.business,\n    emailText: steps[Math.min(n, steps.length - 1)](r) + sign[lang],\n    FollowUps: n + 1,\n    LastContact: today,\n    Status: last ? 'closed (no reply)' : 'waiting',\n    NextFollowUp: last ? '' : addDays(today, s.followUpDays[n + 1]),\n  } });\n}\n// One Gmail search for all due leads: messages from any of them since the oldest last contact.\nif (out.length) {\n  const since = out.map(i => i.json.SentBefore).sort()[0];\n  const q = `from:(${out.map(i => i.json.Email).join(' OR ')}) after:${Math.floor(Date.parse(since + 'T00:00:00Z') / 1000)}`;\n  for (const i of out) i.json.replyQuery = q;\n}\nreturn out;\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -382,7 +382,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Leads who answered our last email get no follow-up: their Status becomes \"replied\".\n// Input: the messages from Find Replies (Gmail search). Empty or failed search = nobody replied.\nconst due = $('Due Follow-ups').all().map(i => i.json);\nconst messages = $input.all().map(i => i.json).filter(m => m && !m.error && (m.id || m.From || m.from));\n\nconst sender = m => String(m.From ?? m.from?.text ?? m.from?.value?.[0]?.address ?? m.from ?? '').toLowerCase();\nconst sentAt = m => Number(m.internalDate) || Date.parse(m.date || m.Date || '') || 0;\n\nreturn due.map(lead => {\n  const after = Date.parse(lead.SentBefore + 'T00:00:00Z');\n  const replied = messages.some(m => {\n    if (!sender(m).includes(lead.Email)) return false;\n    const t = sentAt(m);\n    return !t || t >= after; // no date in the result: the Gmail query already limited it by date\n  });\n  if (!replied) return { json: { ...lead, route: 0 } };\n  return { json: {\n    ID: lead.ID, Email: lead.Email, route: 1,\n    Status: 'replied', FollowUps: lead.FollowUps - 1, LastContact: lead.SentBefore, NextFollowUp: '',\n  } };\n});\n"
+        "jsCode": "// Leads who answered our last email get no follow-up: their Status becomes \"replied\".\n// Input: the messages from Find Replies (Gmail search). Empty or failed search = nobody replied.\nconst due = $('Due Follow-ups').all().map(i => i.json);\nconst messages = $input.all().map(i => i.json).filter(m => m && !m.error && (m.id || m.From || m.from));\n\nconst sender = m => String(m.From ?? m.from?.text ?? m.from?.value?.[0]?.address ?? m.from ?? '').toLowerCase();\nconst sentAt = m => Number(m.internalDate) || Date.parse(m.date || m.Date || '') || 0;\n\nreturn due.map(lead => {\n  const after = Date.parse(lead.SentBefore + 'T00:00:00Z');\n  const replied = messages.some(m => {\n    if (!sender(m).includes(lead.Email)) return false;\n    const t = sentAt(m);\n    return !t || t >= after; // no date in the result: the Gmail query already limited it by date\n  });\n  if (!replied) return { json: { ...lead, route: 0 } };\n  return { json: {\n    ID: lead.ID, Name: lead.Name, Email: lead.Email, route: 1,\n    Status: 'replied', FollowUps: lead.FollowUps - 1, LastContact: lead.SentBefore, NextFollowUp: '',\n    ownerLine: `${lead.Name || lead.Email} (${lead.Email}) answered your email: no follow-up sent, Status set to replied.`,\n  } };\n});\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -433,6 +433,33 @@
           "name": "YOUR_GMAIL_CREDENTIAL"
         }
       }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Settings').first().json.settings.ownerEmail }}",
+        "subject": "=Lead replied: {{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.Name || i.json.Email).join(', ') }}",
+        "emailType": "text",
+        "message": "={{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.ownerLine).join('\\n') }}\n\nPlease answer them yourself. Sheet: {{ $('Settings').first().json.settings.sheetUrl }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        840,
+        520
+      ],
+      "id": "8c760ab9-0547-53ed-96d9-ab7f5323e3a2",
+      "name": "Notify Reply",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "YOUR_GMAIL_CREDENTIAL"
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -691,6 +718,11 @@
         [
           {
             "node": "Update Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Reply",
             "type": "main",
             "index": 0
           }
