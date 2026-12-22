@@ -7,6 +7,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Added
 
 - **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
+- **ai-lead-follow-up:** example first replies (German and English) as an image in the README, built from the real node code.
 
 ## [1.2.0] – 2026-12-21
 

@@ -27,6 +27,12 @@ This workflow:
 - **Follows up daily at 09:00:** leads still `waiting` get a friendly nudge on day 2 and a short closing message on day 5, then they are marked `closed (no reply)`. Change Status in the sheet to `replied`, `won` or `lost` and the follow-ups stop.
 - **Stops by itself when the lead answers:** before each follow-up, one Gmail search looks for an email from the lead since your last message. If there is one, no follow-up goes out, Status becomes `replied` and the owner gets one short email naming the lead, so the answer is not missed. If the search fails, follow-ups run as before.
 
+## Example replies
+
+![Two example first replies, one German and one English](docs/example-reply.png)
+
+*Fictional leads. The AI drafts are hand-written samples; the guards, subject, signature and AI notice come from the real node code ([`src/example_reply.js`](src/example_reply.js)).*
+
 ## Architecture
 
 ```mermaid
