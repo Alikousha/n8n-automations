@@ -13,6 +13,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Changed
 
+- **bewerbungs-copilot:** the bot interface is now English and German only.
 - **instagram-keyword-bot:** fuzzy matching and aliases now cover English and German only (new alias `LEITFADEN` → `GUIDE`).
 
 ### Fixed
