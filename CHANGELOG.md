@@ -8,6 +8,11 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
 - **ai-lead-follow-up:** example first replies (German and English) as an image in the README, built from the real node code.
+- **ai-receptionist-dental-practice:** booking code in `src/` with 12 unit tests in CI (opening hours, holidays, lead time, double booking, free slots, callbacks).
+
+### Fixed
+
+- **ai-receptionist-dental-practice:** *Check Availability* crashed when `maxSlotsPerDay` was set to 1.
 
 ## [1.2.0] – 2026-12-21
 

@@ -77,6 +77,15 @@ flowchart TD
 5. **Activate** the workflow and open the chat URL from the *Patient Chat* node.
 6. Test: opening hours question, FAQ, booking on a weekday, booking on a weekend or holiday (must be refused), double booking (must be refused), and a pain message (must create a callback note).
 
+## Tests
+
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Twelve unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots and callbacks.
+
+```bash
+npm install --no-save luxon@3
+node --test ai-receptionist-dental-practice/src/booking.test.js
+```
+
 ## Screenshots
 
 ![n8n workflow canvas](docs/workflow.svg)

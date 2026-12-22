@@ -1,0 +1,116 @@
+// =====================================================
+// SETTINGS: this is the only node you need to edit.
+// Everything here is FICTIONAL demo data (see PRACTICE.md).
+// =====================================================
+const settings = {
+  practice: {
+    name: 'Zahnarztpraxis Dr. Weber',
+    dentist: 'Dr. Anna Weber',
+    address: 'Musterstraße 12, 10115 Berlin',
+    phone: '030 0000000'
+  },
+  timezone: 'Europe/Berlin',
+
+  // Google Calendar for bookings. 'primary' = the main calendar of the demo Google account.
+  // For another calendar: Google Calendar → ⋮ next to the calendar → Settings and sharing → "Calendar ID".
+  calendarId: 'primary',
+
+  // The AI's booking tools call this workflow's own webhook. Keep both as they are.
+  toolUrl: 'https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH/tools',
+  toolSecret: 'CHANGE_ME_RANDOM_SECRET',
+
+  // Opening hours. 1 = Monday … 5 = Friday. Days not listed are closed. Gaps = lunch break.
+  openingHours: {
+    1: [['08:00', '13:00'], ['14:00', '18:00']],
+    2: [['08:00', '13:00'], ['14:00', '18:00']],
+    3: [['08:00', '13:00']],
+    4: [['08:00', '13:00'], ['14:00', '18:00']],
+    5: [['08:00', '14:00']]
+  },
+
+  // Closed days: Berlin public holidays + practice holiday.
+  closedDays: {
+    '2026-12-24': 'Praxisurlaub / practice holiday',
+    '2026-12-25': '1. Weihnachtstag / Christmas Day',
+    '2026-12-26': '2. Weihnachtstag / Boxing Day',
+    '2026-12-28': 'Praxisurlaub / practice holiday',
+    '2026-12-29': 'Praxisurlaub / practice holiday',
+    '2026-12-30': 'Praxisurlaub / practice holiday',
+    '2026-12-31': 'Praxisurlaub / practice holiday',
+    '2027-01-01': 'Neujahr / New Year',
+    '2027-03-08': 'Frauentag (Berlin) / Women\'s Day',
+    '2027-03-26': 'Karfreitag / Good Friday',
+    '2027-03-29': 'Ostermontag / Easter Monday',
+    '2027-05-01': 'Tag der Arbeit / Labour Day',
+    '2027-05-06': 'Christi Himmelfahrt / Ascension Day',
+    '2027-05-17': 'Pfingstmontag / Whit Monday'
+  },
+
+  // Appointments the AI may book.
+  appointmentTypes: [
+    { key: 'checkup',   de: 'Kontrolluntersuchung',               en: 'Check-up',               minutes: 30 },
+    { key: 'cleaning',  de: 'Professionelle Zahnreinigung (PZR)', en: 'Professional cleaning',  minutes: 60 },
+    { key: 'child',     de: 'Kinder-Kontrolle',                   en: 'Child check-up',         minutes: 30 },
+    { key: 'whitening', de: 'Beratung Bleaching',                 en: 'Whitening consultation', minutes: 30 }
+  ],
+  slotStepMinutes: 30,  // appointments start at :00 or :30
+  minLeadHours: 2,      // earliest booking: 2 hours from now
+  maxWeeksAhead: 8,     // latest booking: 8 weeks ahead
+  maxSlotsOffered: 6,
+  maxSlotsPerDay: 3,
+
+  // Protection for the public demo chat (stops strangers from burning the AI budget).
+  limits: { messagesPerChat: 30, messagesPerDay: 400, maxCharacters: 800 },
+
+  // Demo bookings are deleted automatically after this many hours (privacy).
+  deleteDemoBookingsAfterHours: 48,
+
+  faq: `- New patients: yes, statutory (gesetzlich) and private patients are welcome. Bring the insurance card (Versichertenkarte) and ID.
+- Prices: the ONLY price you may say is: Professional cleaning (PZR) 95 €. Usually not paid by statutory insurance; some insurers pay part, ask your insurer. Bleaching price: only in the consultation.
+- Getting there: street parking; U-Bahn "Musterplatz" (U6) is 3 minutes on foot.
+- Wheelchair access: yes, ground floor.
+- Anxious patients (Angstpatienten): welcome, Dr. Weber takes extra time. Mention it when booking (put it in notes).
+- Check-ups: usually every 6 months; statutory insurance covers a check-up twice a year (general info, not medical advice).`
+};
+
+const tz = settings.timezone;
+const now = DateTime.now().setZone(tz);
+const out = [];
+
+for (const item of $input.all()) {
+  const j = item.json;
+  const source = j.chatInput !== undefined ? 'chat' : (j.body && j.body.action ? 'tool' : 'cleanup');
+  const extra = {};
+
+  if (source === 'chat') {
+    // Date table for the AI: it must never calculate weekdays itself.
+    const hours = r => r.map(x => x.join('–')).join(' and ');
+    const rows = [];
+    for (let i = 0; i < 21; i++) {
+      const d = now.startOf('day').plus({ days: i });
+      const iso = d.toISODate();
+      const r = settings.openingHours[d.weekday];
+      const status = settings.closedDays[iso] ? `CLOSED (${settings.closedDays[iso]})` : r ? `open ${hours(r)}` : 'CLOSED (weekend)';
+      const tag = i === 0 ? ' [today]' : i === 1 ? ' [tomorrow]' : '';
+      rows.push(`${iso} ${d.setLocale('en').toFormat('ccc')} / ${d.setLocale('de').toFormat('ccc')}${tag}: ${status}`);
+    }
+    extra.dateTable = rows.join('\n');
+
+    const p = settings.practice;
+    const dayNames = { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri' };
+    extra.practiceText = [
+      `Practice: ${p.name}, dentist ${p.dentist}`,
+      `Address: ${p.address}`,
+      `Phone: ${p.phone}`,
+      `Opening hours: ${Object.entries(settings.openingHours).map(([d, r]) => `${dayNames[d]} ${hours(r)}`).join('; ')}; Sat + Sun closed. Closed on Berlin public holidays and 24 Dec – 1 Jan.`,
+      `Bookable appointments (internal tool key, never shown to patients: German / English, length): ${settings.appointmentTypes.map(t => `${t.key}: ${t.de} / ${t.en}, ${t.minutes} min`).join('; ')}`,
+      `Bookings: at least ${settings.minLeadHours} hours ahead, at most ${settings.maxWeeksAhead} weeks ahead.`,
+      'FAQ:',
+      settings.faq
+    ].join('\n');
+  }
+
+  out.push({ json: { ...j, settings, source, ...extra } });
+}
+
+return out;
