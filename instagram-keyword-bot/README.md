@@ -18,7 +18,7 @@ When a Reel asks viewers to comment a keyword to receive a resource, every comme
 This bot:
 
 - **Receives comment events** through a Meta webhook (with the GET verification handshake).
-- **Matches 14 keywords** plus aliases and plurals, and recognises fuzzy spellings of the main keyword (case, accents, stretched letters, leetspeak, typos via Levenshtein distance, other languages).
+- **Matches 14 keywords** plus aliases and plurals, and recognises fuzzy spellings of the main keyword (case, accents, stretched letters, leetspeak, typos via Levenshtein distance, German).
 - **Ignores** the account's own comments and its own replies, so it never loops.
 - **Deduplicates** per user and keyword: one DM per person and resource.
 - **Replies publicly**, waits a few seconds, then **sends one private reply DM** (Meta's comment-to-DM mechanism) with plain, link-free text.
@@ -57,6 +57,14 @@ flowchart LR
 6. **Activate** the workflow, then register `https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH/instagram` as the callback URL in the Meta app (same verify token) and subscribe to the `comments` field.
 7. Test with a comment from a second account (not from an account linked to the page).
 
+## Tests
+
+The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Eight unit tests run them with a small mock of the n8n Code node (also in CI): keywords, aliases, typos, loop protection, one DM per person and the webhook verification.
+
+```bash
+node --test instagram-keyword-bot/src/keyword.test.js
+```
+
 ## Screenshots
 
 ![n8n workflow canvas](docs/workflow.svg)
@@ -67,5 +75,5 @@ flowchart LR
 
 ## Deutsch
 
-Der **Instagram Keyword Bot** reagiert auf Kommentare mit einem Stichwort (z. B. `AUTOMATE`): öffentliche Antwort und eine private Nachricht über die offizielle Meta Graph API. Stichwörter werden auch bei Tippfehlern, Akzenten oder anderen Sprachen erkannt; jede Person erhält pro Stichwort nur eine Nachricht.
+Der **Instagram Keyword Bot** reagiert auf Kommentare mit einem Stichwort (z. B. `AUTOMATE`): öffentliche Antwort und eine private Nachricht über die offizielle Meta Graph API. Stichwörter werden auch bei Tippfehlern, Akzenten oder auf Deutsch erkannt; jede Person erhält pro Stichwort nur eine Nachricht.
 **Technik:** n8n, Meta Graph API (Webhooks), JavaScript (Fuzzy Matching, Deduplizierung), Docker, Caddy.

@@ -9,6 +9,11 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
 - **ai-lead-follow-up:** example first replies (German and English) as an image in the README, built from the real node code.
 - **ai-receptionist-dental-practice:** booking code in `src/` with 12 unit tests in CI (opening hours, holidays, lead time, double booking, free slots, callbacks).
+- **instagram-keyword-bot:** Code nodes in `src/` with 8 unit tests in CI (keywords, typos, loop protection, one DM per person, webhook verification).
+
+### Changed
+
+- **instagram-keyword-bot:** fuzzy matching and aliases now cover English and German only (new alias `LEITFADEN` → `GUIDE`).
 
 ### Fixed
 
