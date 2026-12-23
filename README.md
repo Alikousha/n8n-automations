@@ -33,6 +33,31 @@ All of them run (or ran) in production on a self-hosted n8n instance. The design
 | **Any German business** (jedes Unternehmen in Deutschland) | E-Rechnung must be received since 2025 (XRechnung, ZUGFeRD) | [E-Rechnung Autopilot](e-rechnung-autopilot/) (E-Rechnung n8n, XRechnung/ZUGFeRD einlesen) |
 | **Job seekers** (Bewerber) | Hours per day on job portals | [Bewerbungs-Copilot](bewerbungs-copilot/) (Bewerbung automatisieren) |
 
+## How the AI is checked
+
+A prompt is a request, not a guarantee. So AI output goes through plain code before it reaches a customer, a calendar or a spreadsheet:
+
+| Workflow | The AI does | Code decides |
+|---|---|---|
+| [AI Lead Follow-up](ai-lead-follow-up/) | Writes the first reply | No prices, no foreign links, sensible length; otherwise a safe template goes out |
+| [AI Receptionist](ai-receptionist-dental-practice/) | Talks to the patient | Opening hours, holidays, lead time and double bookings, on every booking request |
+| [E-Rechnung Autopilot](e-rechnung-autopilot/) | Reads PDFs that contain no XML | Sums, VAT, IBAN checksum and duplicates; a person approves in Telegram |
+| [Bewerbungs-Copilot](bewerbungs-copilot/) | Writes the cover letter and CV | Removes numbers, tools and job titles that are not in the confirmed CV |
+
+Example from [`parse_ai.js`](ai-lead-follow-up/src/parse_ai.js), the last step before an email goes to a customer:
+
+```js
+// Guards: no links except the booking link, no prices, sensible length.
+let reply = String(ai.reply || '').trim();
+const bare = url => url.replace(/[\/.,;:!?)\]>"'*]+$/, ''); // ignore punctuation after the link
+const links = reply.match(/(?:https?:\/\/|www\.)\S+/gi) || [];
+const badLink = links.some(l => bare(l) !== bare(s.bookingUrl));
+const price = /\d[.,\s]*[-–—]*\s?(?:€|euro?\b)|(?:€|\beuro?\b)\s?\d/i.test(reply);
+const usedAI = reply.length >= 80 && reply.length <= 1500 && !badLink && !price;
+```
+
+If `usedAI` is false (also when the AI is down or returns broken JSON), the customer gets a fixed template and the owner sees `template` in the log. [Unit tests](ai-lead-follow-up/src/nodes.test.js) feed the guard replies with prices, foreign links and broken JSON on every push. Pattern checks do not catch every wrong sentence, so each first reply also says that it was written with AI and that a person reads the enquiry.
+
 ## Infrastructure
 
 ```mermaid
