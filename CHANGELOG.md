@@ -10,11 +10,13 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-lead-follow-up:** example first replies (German and English) as an image in the README, built from the real node code.
 - **ai-receptionist-dental-practice:** booking code in `src/` with 12 unit tests in CI (opening hours, holidays, lead time, double booking, free slots, callbacks).
 - **instagram-keyword-bot:** Code nodes in `src/` with 8 unit tests in CI (keywords, typos, loop protection, one DM per person, webhook verification).
+- **website-contact-form:** `example/datenschutz-hinweis.md`, a German privacy template with a table of what the workflow stores and for how long.
 
 ### Changed
 
 - **bewerbungs-copilot:** the bot interface is now English and German only.
 - **instagram-keyword-bot:** fuzzy matching and aliases now cover English and German only (new alias `LEITFADEN` → `GUIDE`).
+- **website-contact-form:** `kontakt.html` now informs about data use instead of asking for consent, to match the privacy template.
 
 ### Fixed
 
