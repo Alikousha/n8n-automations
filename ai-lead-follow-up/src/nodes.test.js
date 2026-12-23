@@ -139,3 +139,31 @@ test('Skip Replied: a lead who answered since our last email gets no follow-up',
     assert.deepEqual(all, [0, 0]);
   }
 });
+
+test('Owner notes: English by default, German with ownerLanguage de', async () => {
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const rows = ['a', 'b'].map(x => ({ json: { ID: x, Name: x === 'a' ? 'Jana Becker' : 'Tom Hill', Email: `${x}@example.com`, Language: 'en', Status: 'waiting', FollowUps: 0, LastContact: day(2) } }));
+  const msgs = ['a', 'b'].map(x => ({ json: { id: x, From: `${x}@example.com`, internalDate: String(Date.now()) } }));
+  const notes = async ownerLanguage => {
+    const { r } = await intake(good);
+    r.outputs.Settings[0].json.settings.ownerLanguage = ownerLanguage;
+    const [p] = await r.run('Parse AI', 'parse_ai.js', [{ json: { text: JSON.stringify({ language: 'de', score: 4, category: 'quote', summary: 'Kurz.' }) } }]);
+    await r.run('Due Follow-ups', 'due_follow_ups.js', rows);
+    const replied = await r.run('Skip Replied', 'skip_replied.js', msgs);
+    return { lead: p.json, replied: replied[0].json };
+  };
+  for (const lang of ['en', undefined]) { // undefined: Settings from an older version of the workflow
+    const { lead, replied } = await notes(lang);
+    assert.equal(lead.ownerSubject, 'New lead (4/5): Jana Becker, quote');
+    assert.match(lead.ownerText, /^Kurz\.\n\nName: Jana Becker\nEmail: jana@example\.com\n[^]*First reply: sent \(template\)/);
+    assert.equal(replied.ownerSubject, 'Lead replied: Jana Becker, Tom Hill');
+    assert.match(replied.ownerText, /Tom Hill \(b@example\.com\) answered[^]*Please answer them yourself/);
+  }
+  const { lead, replied } = await notes('de');
+  assert.equal(lead.ownerSubject, 'Neue Anfrage (4/5): Jana Becker, Angebot');
+  assert.match(lead.ownerText, /Erste Antwort: gesendet \(Vorlage\)/);
+  assert.equal(lead.Category, 'quote'); // the sheet stays the same
+  assert.equal(replied.ownerSubject, 'Antwort erhalten: Jana Becker, Tom Hill');
+  assert.match(replied.ownerText, /hat auf Ihre E-Mail geantwortet[^]*Bitte antworten Sie selbst/);
+  assert.equal(replied.Status, 'replied');
+});

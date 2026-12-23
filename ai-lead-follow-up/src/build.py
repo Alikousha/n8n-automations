@@ -26,7 +26,7 @@ Message: {{ $('Check Lead').first().json.message }}
 ENQUIRY>>>
 
 Return ONLY a JSON object, no other text:
-{"language": "de" or "en" (the language of the message), "score": 1-5 (5 = clear job in our service area, 1 = spam or not our business), "category": one of "quote", "question", "booking", "complaint", "job application", "other", "summary": one sentence in English, "reply": the email body}
+{"language": "de" or "en" (the language of the message), "score": 1-5 (5 = clear job in our service area, 1 = spam or not our business), "category": one of "quote", "question", "booking", "complaint", "job application", "other", "summary": one sentence in {{ $('Settings').first().json.settings.ownerLanguage === 'de' ? 'German' : 'English' }}, "reply": the email body}
 
 Rules for "reply":
 - Same language as the message. German: use "Sie". Start with "Hallo <full name>," (German) or "Hi <first name>," (English).
@@ -72,9 +72,9 @@ node("Log Lead", "n8n-nodes-base.googleSheets", 4.5, [1100, -120], {
     "options": {"cellFormat": "RAW"}}, credentials=SHEETS)
 node("Notify Owner", "n8n-nodes-base.gmail", 2.1, [1320, -120], {
     "sendTo": "={{ $('Settings').first().json.settings.ownerEmail }}",
-    "subject": "=New lead ({{ $('Parse AI').first().json.Score }}/5): {{ $('Parse AI').first().json.Name }}, {{ $('Parse AI').first().json.Category }}",
+    "subject": "={{ $('Parse AI').first().json.ownerSubject }}",
     "emailType": "text",
-    "message": "={{ $('Parse AI').first().json.Summary }}\n\nName: {{ $('Parse AI').first().json.Name }}\nEmail: {{ $('Parse AI').first().json.Email }}\nPhone: {{ $('Parse AI').first().json.Phone || '-' }}\nSource: {{ $('Parse AI').first().json.Source }}\nFirst reply: sent ({{ $('Parse AI').first().json.ReplyBy }})\n\nMessage:\n{{ $('Parse AI').first().json.Message }}\n\nSheet: {{ $('Settings').first().json.settings.sheetUrl }}",
+    "message": "={{ $('Parse AI').first().json.ownerText }}",
     "options": {"appendAttribution": False}}, credentials=GMAIL)
 node("Read Leads", "n8n-nodes-base.googleSheets", 4.5, [-280, 420], {"operation": "read", "documentId": SHEET_DOC, "sheetName": SHEET_TAB, "options": {}}, credentials=SHEETS)
 node("Due Follow-ups", "n8n-nodes-base.code", 2, [-60, 420], {"jsCode": code("due_follow_ups.js")})
@@ -88,9 +88,9 @@ node("Send Follow-up", "n8n-nodes-base.gmail", 2.1, [840, 340], {
     "options": {"appendAttribution": False, "senderName": "={{ $('Settings').first().json.settings.business }}"}}, credentials=GMAIL)
 node("Notify Reply", "n8n-nodes-base.gmail", 2.1, [840, 520], {
     "sendTo": "={{ $('Settings').first().json.settings.ownerEmail }}",
-    "subject": "=Lead replied: {{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.Name || i.json.Email).join(', ') }}",
+    "subject": "={{ $json.ownerSubject }}",
     "emailType": "text",
-    "message": "={{ $('Skip Replied').all().filter(i => i.json.route === 1).map(i => i.json.ownerLine).join('\\n') }}\n\nPlease answer them yourself. Sheet: {{ $('Settings').first().json.settings.sheetUrl }}",
+    "message": "={{ $json.ownerText }}",
     "options": {"appendAttribution": False}}, credentials=GMAIL, executeOnce=True, onError="continueRegularOutput")
 node("Update Lead", "n8n-nodes-base.googleSheets", 4.5, [1060, 420], {
     "operation": "update", "documentId": SHEET_DOC, "sheetName": SHEET_TAB,

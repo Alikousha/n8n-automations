@@ -66,7 +66,7 @@ flowchart LR
 
 1. **Google Sheet:** create a tab named `Leads` and paste [`sheet-header.csv`](sheet-header.csv) into row 1.
 2. **Import** `workflow.json` and connect the three credentials.
-3. **Settings node:** business name, city, services, service area, hours, `bookingUrl`, `ownerEmail`, `sheetUrl`. Change `followUpDays` (default `[2, 5]`) if you want other steps.
+3. **Settings node:** business name, city, services, service area, hours, `bookingUrl`, `ownerEmail`, `ownerLanguage` (`'en'` or `'de'`, for the emails you get), `sheetUrl`. Change `followUpDays` (default `[2, 5]`) if you want other steps.
 4. **Activate** the workflow and copy the production URL of *New Lead*.
 5. **Website form** (or any tool that can POST JSON or form data):
 
@@ -90,7 +90,7 @@ flowchart LR
 
 ## Tests
 
-The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Seven unit tests run them with a small mock of the n8n Code node (also in CI):
+The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Eight unit tests run them with a small mock of the n8n Code node (also in CI):
 
 ```bash
 node --test ai-lead-follow-up/src/nodes.test.js
@@ -106,7 +106,7 @@ node --test ai-lead-follow-up/src/nodes.test.js
 
 ## Deutsch
 
-**AI Lead Follow-up** beantwortet jede neue Website-Anfrage innerhalb einer Minute persönlich, auf Deutsch oder Englisch, und fasst am Tag 2 und Tag 5 freundlich nach, wenn keine Antwort kommt. Code prüft die Anfrage (Honeypot gegen Spam, Dubletten, max. 30 Anfragen pro Stunde) und auch die KI-Antwort (keine Preise, keine fremden Links, sinnvolle Länge; sonst geht eine sichere Vorlage raus). Jede erste Antwort weist darauf hin, dass sie mit KI erstellt wurde. Alle Leads stehen in Google Sheets; der Inhaber erhält eine kurze Zusammenfassung mit Bewertung (1–5). Antwortet der Lead per E-Mail, findet eine Gmail-Suche das vor jeder Nachfass-E-Mail und setzt den Status automatisch auf `replied`; der Inhaber bekommt dazu eine kurze E-Mail. Oder Status in der Tabelle auf `won` oder `lost` setzen, dann stoppen die Nachfass-E-Mails.
+**AI Lead Follow-up** beantwortet jede neue Website-Anfrage innerhalb einer Minute persönlich, auf Deutsch oder Englisch, und fasst am Tag 2 und Tag 5 freundlich nach, wenn keine Antwort kommt. Code prüft die Anfrage (Honeypot gegen Spam, Dubletten, max. 30 Anfragen pro Stunde) und auch die KI-Antwort (keine Preise, keine fremden Links, sinnvolle Länge; sonst geht eine sichere Vorlage raus). Jede erste Antwort weist darauf hin, dass sie mit KI erstellt wurde. Alle Leads stehen in Google Sheets; der Inhaber erhält eine kurze Zusammenfassung mit Bewertung (1–5). Antwortet der Lead per E-Mail, findet eine Gmail-Suche das vor jeder Nachfass-E-Mail und setzt den Status automatisch auf `replied`; der Inhaber bekommt dazu eine kurze E-Mail. Oder Status in der Tabelle auf `won` oder `lost` setzen, dann stoppen die Nachfass-E-Mails. Mit `ownerLanguage: 'de'` im Settings-Knoten kommen die E-Mails an den Inhaber auf Deutsch.
 **Technik:** n8n, JavaScript, Google Gemini, Gmail, Google Sheets.
 
 [↑ English](#ai-lead-follow-up)

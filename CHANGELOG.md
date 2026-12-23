@@ -11,6 +11,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-receptionist-dental-practice:** booking code in `src/` with 12 unit tests in CI (opening hours, holidays, lead time, double booking, free slots, callbacks).
 - **instagram-keyword-bot:** Code nodes in `src/` with 8 unit tests in CI (keywords, typos, loop protection, one DM per person, webhook verification).
 - **website-contact-form:** `example/datenschutz-hinweis.md`, a German privacy template with a table of what the workflow stores and for how long.
+- **ai-lead-follow-up:** `ownerLanguage` setting (`'en'` or `'de'`) for the emails to the owner (new lead, lead replied) and the AI summary; 1 new test.
 
 ### Changed
 
