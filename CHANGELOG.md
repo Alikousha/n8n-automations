@@ -22,6 +22,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Fixed
 
 - **ai-receptionist-dental-practice:** *Check Availability* crashed when `maxSlotsPerDay` was set to 1.
+- **ai-lead-follow-up:** the *Parse AI* guards now also catch prices such as `900,- €` and `EUR 900`, links without `https://` (`www.…`) and links that only start like the booking link; 1 new test.
 
 ## [1.2.0] – 2026-12-21
 

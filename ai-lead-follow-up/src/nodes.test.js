@@ -167,3 +167,15 @@ test('Owner notes: English by default, German with ownerLanguage de', async () =
   assert.match(replied.ownerText, /hat auf Ihre E-Mail geantwortet[^]*Bitte antworten Sie selbst/);
   assert.equal(replied.Status, 'replied');
 });
+
+test('Parse AI guards: price formats and look-alike links are blocked, the booking link is not', async () => {
+  const base = 'Hallo Jana Becker, vielen Dank für Ihre Anfrage zu Ihrer Wohnung mit 3 Zimmern und 75 m². Wie viele Räume sind es genau? ';
+  const by = async extra => (await parse(JSON.stringify({ language: 'de', reply: base + extra }))).ReplyBy;
+  for (const ok of ['', 'Termin: https://YOUR_WEBSITE/termin.', '(https://YOUR_WEBSITE/termin)', 'Mehr dazu besprechen wir gern vor Ort.']) {
+    assert.equal(await by(ok), 'AI', ok);
+  }
+  for (const bad of ['Das kostet 900 €.', 'Das kostet 900,- €.', 'Das kostet 1.200,00 EUR.', 'Das kostet EUR 900.', 'Das kostet €900.', 'Etwa 900 Euro.',
+    'Siehe www.evil.example', 'Siehe HTTPS://evil.example/x', 'https://YOUR_WEBSITE/termin.evil.example/x']) {
+    assert.equal(await by(bad), 'template', bad);
+  }
+});

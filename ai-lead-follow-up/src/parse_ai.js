@@ -14,9 +14,10 @@ const summary = String(ai.summary || lead.message).replace(/\s+/g, ' ').slice(0,
 
 // Guards: no links except the booking link, no prices, sensible length.
 let reply = String(ai.reply || '').trim();
-const links = reply.match(/https?:\/\/\S+/g) || [];
-const badLink = links.some(l => !l.startsWith(s.bookingUrl));
-const price = /\d\s?(€|eur\b|euro\b)|€\s?\d/i.test(reply);
+const bare = url => url.replace(/[\/.,;:!?)\]>"'*]+$/, ''); // ignore punctuation after the link
+const links = reply.match(/(?:https?:\/\/|www\.)\S+/gi) || [];
+const badLink = links.some(l => bare(l) !== bare(s.bookingUrl));
+const price = /\d[.,\s]*[-–—]*\s?(?:€|euro?\b)|(?:€|\beuro?\b)\s?\d/i.test(reply);
 const usedAI = reply.length >= 80 && reply.length <= 1500 && !badLink && !price;
 
 const first = lead.name.split(' ')[0];

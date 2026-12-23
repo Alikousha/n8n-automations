@@ -90,7 +90,7 @@ flowchart LR
 
 ## Tests
 
-The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Eight unit tests run them with a small mock of the n8n Code node (also in CI):
+The Code nodes live in [`src/`](src/) and are built into `workflow.json` by `python3 src/build.py`. Nine unit tests run them with a small mock of the n8n Code node (also in CI):
 
 ```bash
 node --test ai-lead-follow-up/src/nodes.test.js
