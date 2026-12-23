@@ -35,7 +35,7 @@ All of them run (or ran) in production on a self-hosted n8n instance. The design
 
 ## How the AI is checked
 
-A prompt is a request, not a guarantee. So AI output goes through plain code before it reaches a customer, a calendar or a spreadsheet:
+A prompt is a request, not a guarantee. So plain code has the last word on the parts that must not go wrong:
 
 | Workflow | The AI does | Code decides |
 |---|---|---|
