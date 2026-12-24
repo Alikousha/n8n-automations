@@ -533,7 +533,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Daily privacy cleanup: find demo bookings made by the AI.\nconst now = DateTime.now().setZone($json.settings.timezone);\nreturn [{ json: { timeMin: now.minus({ days: 3 }).toISO(), timeMax: now.plus({ weeks: 9 }).toISO() } }];"
+        "jsCode": "// Daily privacy cleanup: find demo bookings made by the AI.\n// The window follows the Settings node: one week of reserve in case n8n was off for some nights.\nconst s = $json.settings;\nconst now = DateTime.now().setZone(s.timezone);\nreturn [{ json: {\n  timeMin: now.minus({ hours: s.deleteDemoBookingsAfterHours }).minus({ days: 7 }).toISO(),\n  timeMax: now.plus({ weeks: s.maxWeeksAhead + 1 }).toISO()\n} }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
