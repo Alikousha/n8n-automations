@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-24
+
+More tested code: 61 unit tests in CI, a check that the tested code is the code you import, and a German option for the lead follow-up.
+
 ### Added
 
 - **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
@@ -93,6 +97,7 @@ Each folder's README has the full setup guide.
 - CI ([`validate.yml`](.github/workflows/validate.yml)) checks on every push that each workflow is valid JSON, every connection points to an existing node, and no secrets, credential IDs or real webhook URLs leaked.
 - All demo data is fictional (`example.com` addresses, `000` phone numbers).
 
+[1.3.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.0.0
