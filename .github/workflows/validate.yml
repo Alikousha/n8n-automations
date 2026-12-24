@@ -14,6 +14,8 @@ jobs:
           python-version: "3.12"
       - name: Check workflow JSON, node connections and leaked secrets
         run: python3 scripts/validate_workflows.py
+      - name: Check that every workflow.json matches its src/ build
+        run: python3 scripts/check_builds.py
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

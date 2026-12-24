@@ -14,12 +14,14 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **instagram-keyword-bot:** Code nodes in `src/` with 8 unit tests in CI (keywords, typos, loop protection, one DM per person, webhook verification).
 - **website-contact-form:** `example/datenschutz-hinweis.md`, a German privacy template with a table of what the workflow stores and for how long.
 - **ai-lead-follow-up:** `ownerLanguage` setting (`'en'` or `'de'`) for the emails to the owner (new lead, lead replied) and the AI summary; 1 new test.
+- **CI:** [`scripts/check_builds.py`](scripts/check_builds.py) rebuilds every workflow that has a `src/build.py` and fails when the committed `workflow.json` is different, so the tested code is the code you import.
 - **README:** *How the AI is checked* section with the guard code from *Parse AI*.
 
 ### Changed
 
 - **bewerbungs-copilot:** the bot interface is now English and German only.
 - **instagram-keyword-bot:** fuzzy matching and aliases now cover English and German only (new alias `LEITFADEN` → `GUIDE`).
+- **e-rechnung-autopilot:** `src/build.py` now writes the same credential placeholders as the published `workflow.json`.
 - **website-contact-form:** `kontakt.html` now informs about data use instead of asking for consent, to match the privacy template.
 
 ### Fixed

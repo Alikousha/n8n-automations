@@ -5,12 +5,13 @@ Thanks for helping improve these workflows. Bug reports, questions and workflow 
 ## Pull requests
 
 1. Fork the repo and create a branch from `main`.
-2. Change one workflow per pull request. Export it from n8n (**⋯ → Download**) and replace that folder's `workflow.json`.
+2. Change one workflow per pull request. Export it from n8n (**⋯ → Download**) and replace that folder's `workflow.json`. If the folder has a `src/build.py`, change the files in `src/` and run the build instead.
 3. Sanitize before committing: no credential IDs, API keys, tokens, real webhook URLs, server domains or IPs, Sheet/Drive IDs, chat IDs or personal data. Use placeholders such as `YOUR_N8N_DOMAIN`, `PASTE_SHEET_ID`, `CHANGE_ME_SECRET`, and fictional data (`example.com`, `+49 000 0000000`).
-4. Run the validator. It must pass, and CI runs it again on your PR:
+4. Run both checks. They must pass, and CI runs them again on your PR:
 
    ```bash
    python3 scripts/validate_workflows.py
+   python3 scripts/check_builds.py
    ```
 
 5. Redraw the diagram (CI checks that every workflow folder has `docs/workflow.svg`):

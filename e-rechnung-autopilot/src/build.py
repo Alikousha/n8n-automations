@@ -1,4 +1,4 @@
-"""Builds e-rechnung-autopilot.json for n8n.  python3 build.py ../e-rechnung-autopilot.json"""
+"""Builds workflow.json for n8n.  python3 build.py ../workflow.json"""
 import json, os, sys, uuid
 
 OUT = sys.argv[1]
@@ -36,8 +36,8 @@ def if_yes(name, left, pos):
 
 DOC = {"__rl": True, "mode": "url", "value": "={{ " + S + ".sheetUrl }}"}
 TAB = {"__rl": True, "mode": "name", "value": "={{ " + S + ".sheetTab }}"}
-SHEET_CRED = {"googleSheetsOAuth2Api": {"id": "", "name": "Google Sheets account"}}
-TG_CRED = {"telegramApi": {"id": "", "name": "Telegram – E-Rechnung Bot"}}
+SHEET_CRED = {"googleSheetsOAuth2Api": {"id": "", "name": "YOUR_GOOGLE_SHEETS_CREDENTIAL"}}
+TG_CRED = {"telegramApi": {"id": "", "name": "YOUR_TELEGRAM_CREDENTIAL"}}
 
 def sheet(name, op, pos, match=None):
     p = {"operation": op, "documentId": DOC, "sheetName": TAB}
@@ -84,7 +84,7 @@ nodes = [
         "simple": False,
         "filters": {"q": "subject:(Rechnung OR Rechnungen) has:attachment (filename:pdf OR filename:xml)"},
         "options": {"downloadAttachments": True, "dataPropertyAttachmentsPrefixName": "attachment_"}},
-        [-900, 0], credentials={"gmailOAuth2": {"id": "", "name": "Gmail – Rechnungen"}}),
+        [-900, 0], credentials={"gmailOAuth2": {"id": "", "name": "YOUR_GMAIL_CREDENTIAL"}}),
     node("Upload-Formular", "n8n-nodes-base.formTrigger", 2.2, {
         "formTitle": "Rechnung hochladen",
         "formDescription": "PDF, ZUGFeRD oder XRechnung (XML). Das Ergebnis kommt per Telegram.",
@@ -116,7 +116,7 @@ nodes = [
         "authentication": "predefinedCredentialType", "nodeCredentialType": "googlePalmApi",
         "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.geminiBody) }}",
         "options": {"timeout": 120000}},
-        [460, -20], credentials={"googlePalmApi": {"id": "", "name": "Google Gemini(PaLM) Api account"}},
+        [460, -20], credentials={"googlePalmApi": {"id": "", "name": "YOUR_GEMINI_CREDENTIAL"}},
         retryOnFail=True, maxTries=3, waitBetweenTries=5000),
     code("KI-Antwort lesen", "parse_ai.js", [680, -20], with_core=True),
     code("Rechnung prüfen", "check_invoice.js", [900, 80], with_core=True),
@@ -125,7 +125,7 @@ nodes = [
         "driveId": {"__rl": True, "mode": "list", "value": "My Drive"},
         "folderId": {"__rl": True, "mode": "url", "value": "={{ " + S + ".driveFolderUrl }}"},
         "inputDataFieldName": "file", "options": {}},
-        [1120, 80], credentials={"googleDriveOAuth2Api": {"id": "", "name": "Google Drive account"}}),
+        [1120, 80], credentials={"googleDriveOAuth2Api": {"id": "", "name": "YOUR_GOOGLE_DRIVE_CREDENTIAL"}}),
     code("Zeile vorbereiten", "register_row.js", [1340, 80]),
     sheet("Ins Rechnungsbuch", "append", [1560, 80]),
     tg_text("Telegram: Freigabe anfragen", "={{ $('Rechnung prüfen').item.json.telegram.text }}", [1780, 80],
@@ -199,7 +199,6 @@ wf = {
     "nodes": nodes,
     "connections": connections,
     "settings": {"executionOrder": "v1", "timezone": "Europe/Berlin"},
-    "pinData": {},
     "meta": {"templateCredsSetupCompleted": False},
 }
 
