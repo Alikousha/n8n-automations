@@ -23,9 +23,9 @@ jobs:
         run: node --test ai-lead-follow-up/src/nodes.test.js
       - name: Unit tests for the Website Contact Form Code node
         run: node --test website-contact-form/src/check_message.test.js
-      - name: Unit tests for the AI Receptionist booking rules
+      - name: Unit tests for the AI Receptionist Code nodes
         run: |
           npm install --no-save luxon@3
-          node --test ai-receptionist-dental-practice/src/booking.test.js
+          node --test ai-receptionist-dental-practice/src/*.test.js
       - name: Unit tests for the Instagram Keyword Bot Code nodes
         run: node --test instagram-keyword-bot/src/keyword.test.js

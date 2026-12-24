@@ -9,6 +9,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-lead-follow-up:** *Notify Reply* sends the owner one short email when a lead is auto-marked `replied`, so the answer is not missed.
 - **ai-lead-follow-up:** example first replies (German and English) as an image in the README, built from the real node code.
 - **ai-receptionist-dental-practice:** booking code in `src/` with 12 unit tests in CI (opening hours, holidays, lead time, double booking, free slots, callbacks).
+- **ai-receptionist-dental-practice:** *Chat Limits* code in `src/` with 8 unit tests in CI (language detection, message length, limits per chat and per day).
 - **instagram-keyword-bot:** Code nodes in `src/` with 8 unit tests in CI (keywords, typos, loop protection, one DM per person, webhook verification).
 - **website-contact-form:** `example/datenschutz-hinweis.md`, a German privacy template with a table of what the workflow stores and for how long.
 - **ai-lead-follow-up:** `ownerLanguage` setting (`'en'` or `'de'`) for the emails to the owner (new lead, lead replied) and the AI summary; 1 new test.
@@ -22,6 +23,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- **ai-receptionist-dental-practice:** a message such as "I am Tom Miller" was detected as German, because "am" is also a German word.
 - **ai-receptionist-dental-practice:** *Check Availability* crashed when `maxSlotsPerDay` was set to 1.
 - **ai-lead-follow-up:** the *Parse AI* guards now also catch prices such as `900,- €` and `EUR 900`, links without `https://` (`www.…`) and links that only start like the booking link; 1 new test.
 

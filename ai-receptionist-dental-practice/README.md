@@ -79,11 +79,11 @@ flowchart TD
 
 ## Tests
 
-The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Twelve unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots and callbacks.
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Twelve unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots and callbacks. Eight more cover the public chat: language detection and the message limits per chat and per day.
 
 ```bash
 npm install --no-save luxon@3
-node --test ai-receptionist-dental-practice/src/booking.test.js
+node --test ai-receptionist-dental-practice/src/*.test.js
 ```
 
 ## Screenshots

@@ -5,7 +5,8 @@ import json, pathlib
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / "workflow.json"
-CODE = {"Settings": "settings.js", "Check Tool Request": "check_tool_request.js", "Booking Rules": "booking_rules.js"}
+CODE = {"Settings": "settings.js", "Check Tool Request": "check_tool_request.js", "Booking Rules": "booking_rules.js",
+        "Chat Limits": "chat_limits.js"}
 
 wf = json.loads(OUT.read_text(encoding="utf-8"))
 for n in wf["nodes"]:
