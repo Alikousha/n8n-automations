@@ -9,13 +9,13 @@
 | Ort | Daten | Wie lange |
 |---|---|---|
 | Gmail-Postfach des Inhabers | Name, E-Mail, Firma, Anliegen, Nachricht | Bis Sie die E-Mail löschen |
-| n8n-Ausführungsprotokoll | Alle Formularfelder und die HTTP-Kopfzeilen der Anfrage (je nach Reverse Proxy auch die IP-Adresse, dazu der Browsertyp) | n8n-Standard: 14 Tage (`EXECUTIONS_DATA_MAX_AGE=336` Stunden) |
+| n8n-Ausführungsprotokoll (nur fehlgeschlagene Ausführungen) | Alle Formularfelder und die HTTP-Kopfzeilen der Anfrage (je nach Reverse Proxy auch die IP-Adresse, dazu der Browsertyp) | n8n-Standard: 14 Tage (`EXECUTIONS_DATA_MAX_AGE=336` Stunden) |
 | Google Sheets (nur wenn *Log to Sheet* aktiv ist) | Eingangszeit, Name, E-Mail, Firma, Anliegen, Nachricht | Bis Sie die Zeile löschen |
 | Zähler im Workflow (max. 30 pro Stunde) | Nur Stunde und Anzahl, keine Personendaten | Wird beim ersten Eintrag einer neuen Stunde überschrieben |
 
-Auch Spam und ungültige Eingaben stehen im Ausführungsprotokoll, obwohl keine E-Mail gesendet wird. Zusätzlich können Webserver und Reverse Proxy eigene Logs führen.
+Erfolgreiche Ausführungen, auch bei Spam und ungültigen Eingaben, bewahrt n8n nicht auf. Zusätzlich können Webserver und Reverse Proxy eigene Logs führen.
 
-**Weniger speichern:** Im Workflow unter *Settings* die Option *Save successful production executions* auf *Do not save* stellen. Fehlgeschlagene Ausführungen bleiben dann zur Fehlersuche weiterhin gespeichert, bis n8n sie löscht.
+**Voreinstellung im Workflow:** Unter *Settings* steht *Save successful production executions* auf *Do not save*. Wer das auf *Save* ändert oder den Workflow vor dieser Änderung importiert hat, speichert auch alle erfolgreichen Anfragen im Protokoll. Fehlgeschlagene Ausführungen bleiben zur Fehlersuche gespeichert, bis n8n sie löscht.
 
 ## Textvorlage für `datenschutz.html`
 

@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Changed
+
+- **website-contact-form:** successful runs are no longer kept in the n8n execution log (`saveDataSuccessExecution: none`), so less personal data is stored. Failed runs are still kept. README and privacy template updated.
+
 ## [1.3.0] – 2026-12-24
 
 More tested code: 61 unit tests in CI, a check that the tested code is the code you import, and a German option for the lead follow-up.

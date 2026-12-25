@@ -23,6 +23,7 @@ This workflow:
 - **Limits floods** to 30 messages per hour.
 - **Emails the owner** with name, company, topic and message; *Reply* answers the customer directly.
 - **Logs every message (optional):** enable the *Log to Sheet* node and each message becomes a row in Google Sheets (date, name, email, company, topic, message). It is off by default and never blocks the thank-you page if Sheets is down.
+- **Stores less personal data:** successful runs are not kept in the n8n execution log (workflow setting *Save successful production executions* = *Do not save*). Failed runs are kept, so a message is not lost when Gmail is down.
 - **Redirects** the visitor to a thank-you page, or back to the form with `?error=1` if the input is invalid.
 
 ## Architecture
@@ -77,10 +78,12 @@ flowchart LR
 
    Ready-to-copy pages: [`example/contact.html`](example/contact.html) (form with labels, honeypot and an error box for `?error=1`) and [`example/thanks.html`](example/thanks.html). Replace the webhook URL and upload both next to your site.
    German version for DACH sites: [`example/kontakt.html`](example/kontakt.html) + [`example/danke.html`](example/danke.html) (with a privacy line linking to `datenschutz.html`); point the redirect nodes to `kontakt.html?error=1` and `danke.html`.
-   Privacy page: [`example/datenschutz-hinweis.md`](example/datenschutz-hinweis.md) lists what the workflow stores and where (including the n8n execution log) and has a German template text to adapt. Not legal advice.
+   Privacy page: [`example/datenschutz-hinweis.md`](example/datenschutz-hinweis.md) lists what the workflow stores and where (including failed runs in the n8n execution log) and has a German template text to adapt. Not legal advice.
 
 6. **Optional message log:** create a Google Sheet with a tab named `Messages`, paste [`sheet-header.csv`](sheet-header.csv) into row 1, open *Log to Sheet*, paste the sheet URL over `PASTE_GOOGLE_SHEET_URL`, pick your Google Sheets credential and enable the node (right-click → *Activate*, or press `D`).
 7. **Test:** a normal message (email arrives, thank-you page), an invalid email such as `test@x` (back to the form with `?error=1`), and a message with the hidden field filled (thank-you page, no email).
+
+> Successful production runs do not appear under *Executions*. That is on purpose. To debug, use a test run in the editor, or switch *Workflow settings → Save successful production executions* back to *Save* for a short time.
 
 > The hourly counter uses workflow static data, which n8n only persists in production executions.
 
