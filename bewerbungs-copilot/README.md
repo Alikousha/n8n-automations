@@ -71,7 +71,7 @@ flowchart TD
 | AI | Google Gemini: flash-lite for scoring, flash for writing, structured JSON output (response schema) |
 | Guardrails | Deterministic JavaScript fact checker against the confirmed CV facts |
 | Documents | Gotenberg (Docker, internal network only) for HTML → PDF |
-| Interaction | Telegram bot (EN / DE / TR interface), Gmail |
+| Interaction | Telegram bot (EN / DE interface), Gmail |
 | Storage | Google Sheets, n8n workflow static data (per-user state) |
 
 ## Repository contents
@@ -80,6 +80,7 @@ flowchart TD
 |---|---|
 | `workflow.json` | Importable n8n workflow (sanitized). The **demo build**: the CV in the Settings node belongs to a fictional candidate. |
 | `sheet-header-jobs.csv` | Header row for the `Jobs` tab |
+| `src/honesty_guard.js` | The honesty guard (part of the node *Entwurf prüfen*), with tests and `build.py` |
 
 ## Setup
 
@@ -91,6 +92,16 @@ flowchart TD
 6. **Activate** the workflow, then send `/start` to the bot, choose a language and upload a CV.
 
 > The Jobbörse API uses its publicly documented client ID (`X-API-Key: jobboerse-jobsuche`); it is not a secret. Check the API terms before commercial use.
+
+## Tests
+
+The honesty guard lives in [`src/honesty_guard.js`](src/honesty_guard.js) and is copied into `workflow.json` by `python3 src/build.py`. Nine unit tests (also in CI) feed it invented numbers, tools and job titles, honest gap sentences and everyday words; one of them runs the whole node and checks that invented claims never reach the letter or the CV:
+
+```bash
+node --test bewerbungs-copilot/src/honesty_guard.test.js
+```
+
+The guard is a pattern check for numbers, known tools and job titles. It does not catch every wrong sentence, so read each draft before you approve it.
 
 ## Screenshots
 
