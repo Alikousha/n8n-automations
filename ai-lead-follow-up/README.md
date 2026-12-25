@@ -86,6 +86,8 @@ flowchart LR
 
 6. **Test:** send one German and one English enquiry to your own address, then the same email again (no second reply), then one with the hidden field filled (nothing sent). For the follow-up branch, set `LastContact` of a test row two days back and run *Daily 09:00* manually. Then answer that test email from the lead's address and run it again: the row turns `replied`, no follow-up is sent and the owner gets a "Lead replied" email.
 
+7. **Privacy page:** [`datenschutz-hinweis.md`](datenschutz-hinweis.md) lists what the workflow stores and sends to Gemini, Sheets and Gmail, how to store less, and has a German template text to adapt. Not legal advice.
+
 > Duplicate and flood counters use workflow static data, which n8n only persists in production executions.
 
 ## Tests

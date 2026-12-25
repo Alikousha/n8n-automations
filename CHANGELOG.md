@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Added
+
+- **ai-lead-follow-up:** `datenschutz-hinweis.md`, a German privacy template with a table of what goes to Gemini, Google Sheets, Gmail and the n8n log, and how to store less.
+
 ### Changed
 
 - **website-contact-form:** successful runs are no longer kept in the n8n execution log (`saveDataSuccessExecution: none`), so less personal data is stored. Failed runs are still kept. README and privacy template updated.
