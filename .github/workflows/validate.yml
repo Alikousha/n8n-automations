@@ -19,8 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Unit tests for the XRechnung / ZUGFeRD parser
-        run: node --test e-rechnung-autopilot/src/core.test.js
+      - name: Unit tests for the XRechnung / ZUGFeRD parser and Code nodes
+        run: node --test e-rechnung-autopilot/src/*.test.js
       - name: Unit tests for the AI Lead Follow-up Code nodes
         run: node --test ai-lead-follow-up/src/nodes.test.js
       - name: Unit tests for the Website Contact Form Code node

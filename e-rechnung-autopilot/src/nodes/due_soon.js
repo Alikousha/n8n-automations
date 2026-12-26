@@ -12,11 +12,12 @@ const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const skonto = [], due = [], waiting = [];
 for (const { json: r } of $input.all()) {
   const st = r['Status'];
-  if (st === 'Freigegeben' && r['Skonto bis'] && r['Skonto bis'] >= today && r['Skonto bis'] <= limit) {
+  const toPay = st === 'Freigegeben' && !/Gutschrift/.test(r['Format'] || ''); // a credit note is not paid
+  if (toPay && r['Skonto bis'] && r['Skonto bis'] >= today && r['Skonto bis'] <= limit) {
     const save = toNum(r['Brutto']) * toNum(r['Skonto %']) / 100;
     skonto.push(`💰 ${esc(r['Lieferant'])}: bis ${deDate(r['Skonto bis'])} zahlen → ${deMoney(save)} sparen`);
   }
-  if (st === 'Freigegeben' && r['Fällig am'] && r['Fällig am'] <= limit) {
+  if (toPay && r['Fällig am'] && r['Fällig am'] <= limit) {
     due.push(`${r['Fällig am'] < today ? '🔴 überfällig' : '📅'} ${esc(r['Lieferant'])} · ${deMoney(r['Brutto'])} · fällig ${deDate(r['Fällig am'])}`);
   }
   if ((st === 'Wartet auf Freigabe' || st === 'Prüfen') && r['Eingang'] && r['Eingang'] <= addDays(today, -2)) {

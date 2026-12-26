@@ -14,7 +14,7 @@ All of them run (or ran) in production on a self-hosted n8n instance. The design
 
 | Automation | Business problem | Result | Key tech | Tests |
 |---|---|---|---|---|
-| [E-Rechnung Autopilot](e-rechnung-autopilot/) | German supplier invoices (XRechnung, ZUGFeRD, PDF) are typed and checked by hand | Invoices read, checked (sums, VAT, IBAN, duplicates), archived and approved in Telegram; monthly DATEV-style CSV | n8n, custom XML/PDF parser in JS, Gemini (PDF fallback), Google Sheets/Drive, Telegram | ✅ 11 unit tests |
+| [E-Rechnung Autopilot](e-rechnung-autopilot/) | German supplier invoices (XRechnung, ZUGFeRD, PDF) are typed and checked by hand | Invoices read, checked (sums, VAT, IBAN, duplicates), archived and approved in Telegram; monthly DATEV-style CSV | n8n, custom XML/PDF parser in JS, Gemini (PDF fallback), Google Sheets/Drive, Telegram | ✅ 21 unit tests |
 | [Bewerbungs-Copilot](bewerbungs-copilot/) | Job search across many portals takes hours per day | Daily search, honest AI scoring, tailored cover letter + CV as PDF, human approval or opt-in auto-apply with a ✋ Stop window | n8n, Bundesagentur für Arbeit API, Gemini, Gotenberg, Telegram, Gmail | ✅ 9 unit tests |
 | [AI Receptionist (dental practice demo)](ai-receptionist-dental-practice/) | Practices miss calls and messages outside opening hours | 24/7 web chat in German and English that answers FAQs and books into Google Calendar, with booking rules enforced in code | n8n AI Agent, Gemini, Google Calendar, webhooks | ✅ 28 unit tests |
 | [Instagram Keyword Bot](instagram-keyword-bot/) | Comments asking for a resource need a manual reply + DM | Keyword comment → public reply + one private DM within seconds, deduplicated | n8n, Meta Graph API webhooks, JavaScript | ✅ 8 unit tests |

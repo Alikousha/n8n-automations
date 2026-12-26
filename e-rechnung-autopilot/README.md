@@ -24,7 +24,7 @@ The E-Rechnung Autopilot does this automatically:
 - **Checks every invoice:** line items vs. net total, VAT calculation, IBAN checksum, VAT ID format, invoice addressed to the right company, plausible dates, and duplicates.
 - **Archives the unchanged original** in Google Drive (retention requirement) and writes one row per invoice into a Google Sheet ("Rechnungseingangsbuch").
 - **Asks for approval in Telegram** with one-time, token-protected approve/reject links.
-- **Reminds daily** about Skonto deadlines and due dates, and **exports a DATEV-style booking CSV** every month.
+- **Reminds daily** about Skonto deadlines and due dates, and **exports a DATEV-style booking CSV** every month. Credit notes (type 381) are booked the other way round (`H`) and never reminded as payments.
 
 Result: invoice processing goes from minutes of manual typing per invoice to a single tap in Telegram, with every check documented in the sheet.
 
@@ -78,7 +78,8 @@ flowchart TD
 Run the tests locally:
 
 ```bash
-node --test src/core.test.js         # 11 unit tests (parser + checks), also run in CI
+node --test src/core.test.js         # 12 unit tests (parser + checks), also run in CI
+node --test src/nodes.test.js        # 9 unit tests (approval, reminders, export), also run in CI
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices
@@ -131,6 +132,6 @@ python3 build.py ../workflow.json   # rebuild the workflow from source
 
 ### Was geprüft wird
 
-Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 11 Unit-Tests abgedeckt (`node --test src/core.test.js`, läuft auch in der CI).
+Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 12 Unit-Tests abgedeckt (`node --test src/core.test.js`), Freigabe, Erinnerungen und Export mit 9 weiteren (`src/nodes.test.js`). Beide laufen auch in der CI. Gutschriften (Typ 381) werden im Export mit `H` gebucht.
 
 [↑ English](#e-rechnung-autopilot)

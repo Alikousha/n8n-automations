@@ -111,3 +111,19 @@ test('checkInvoice: AI-read PDF and credit note get warnings', () => {
     seller: { name: 'X', taxNumber: '123/456/78901' }, gross: 10, iban: 'DE89370400440532013000' });
   assert.deepEqual(c.sort(), ['AI_READ', 'CREDIT_NOTE', 'NO_EINVOICE']);
 });
+
+test('XRechnung UBL credit note: type, lines and due date are read', () => {
+  // Built from the UBL test invoice: a credit note uses other element names for the same data.
+  const xml = read('01_XRechnung-UBL_Buerobedarf-Schneider_RE-2026-1147.xml').toString('utf8')
+    .replace(/ubl:Invoice\b/g, 'ubl:CreditNote').replace('schema:xsd:Invoice-2', 'schema:xsd:CreditNote-2')
+    .replace(/<cbc:InvoiceTypeCode>380<\/cbc:InvoiceTypeCode>/, '<cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>')
+    .replace(/InvoiceLine>/g, 'CreditNoteLine>').replace(/InvoicedQuantity/g, 'CreditedQuantity')
+    .replace(/<cbc:DueDate>.*?<\/cbc:DueDate>/, '')
+    .replace('</cbc:PaymentMeansCode>', '</cbc:PaymentMeansCode><cbc:PaymentDueDate>2026-12-03</cbc:PaymentDueDate>');
+  const inv = core.readXmlInvoice(xml);
+  assert.equal(inv.typeCode, '381');
+  assert.equal(inv.dueDate, '2026-12-03');
+  assert.equal(inv.lines.length, 3);
+  assert.ok(inv.lines.every(l => l.qty > 0));
+  assert.deepEqual(codes(inv), ['CREDIT_NOTE']);
+});

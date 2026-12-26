@@ -58,7 +58,7 @@ for (let i = 0; i < items.length; i++) {
     'IBAN': inv?.iban || '',
     'Skonto %': sk ? sk.percent : '',
     'Skonto bis': sk ? sk.until : '',
-    'Format': inv?.format || (it.fileType === 'xml' ? 'XML (unbekannt)' : 'PDF'),
+    'Format': (inv?.format || (it.fileType === 'xml' ? 'XML (unbekannt)' : 'PDF')) + (inv?.typeCode === '381' ? ' · Gutschrift' : ''), // the export and the reminders look for this word
     'Gelesen von': it.readBy || '',
     'Prüfung': checks.length ? checks.map(c => (c.level === 'error' ? '❌ ' : '⚠️ ') + c.text).join('\n') : '✓ alles korrekt',
     'Positionen': (inv?.lines || []).map(l => `${l.qty ?? ''} × ${l.name}`).join('; ').slice(0, 500),

@@ -90,9 +90,9 @@ function mapUbl(inv) {
     format: 'XRechnung (UBL)',
     profile: t(inv, 'CustomizationID'),
     invoiceNumber: t(inv, 'ID'),
-    typeCode: t(inv, 'InvoiceTypeCode'),
+    typeCode: t(inv, 'InvoiceTypeCode') || t(inv, 'CreditNoteTypeCode'),
     issueDate,
-    dueDate: t(inv, 'DueDate'),
+    dueDate: t(inv, 'DueDate') || t(inv, 'PaymentMeans/PaymentDueDate'), // credit notes use the second one
     currency: t(inv, 'DocumentCurrencyCode') || 'EUR',
     buyerReference: t(inv, 'BuyerReference'),
     seller: {
@@ -114,8 +114,8 @@ function mapUbl(inv) {
     vatBreakdown: xs(inv, 'TaxTotal/TaxSubtotal').map(s => ({
       rate: num(t(s, 'TaxCategory/Percent')), base: num(t(s, 'TaxableAmount')), amount: num(t(s, 'TaxAmount')),
     })),
-    lines: xs(inv, 'InvoiceLine').map(l => ({
-      name: t(l, 'Item/Name'), qty: num(t(l, 'InvoicedQuantity')), unitPrice: num(t(l, 'Price/PriceAmount')),
+    lines: [...xs(inv, 'InvoiceLine'), ...xs(inv, 'CreditNoteLine')].map(l => ({
+      name: t(l, 'Item/Name'), qty: num(t(l, 'InvoicedQuantity') || t(l, 'CreditedQuantity')), unitPrice: num(t(l, 'Price/PriceAmount')),
       net: num(t(l, 'LineExtensionAmount')), vatRate: num(t(l, 'Item/ClassifiedTaxCategory/Percent')),
     })),
   };
