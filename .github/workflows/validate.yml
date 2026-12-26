@@ -33,3 +33,5 @@ jobs:
         run: node --test instagram-keyword-bot/src/keyword.test.js
       - name: Unit tests for the Bewerbungs-Copilot honesty guard
         run: node --test bewerbungs-copilot/src/honesty_guard.test.js
+      - name: Check the test numbers in the README table
+        run: python3 scripts/check_test_counts.py

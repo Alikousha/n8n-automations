@@ -12,6 +12,7 @@ Thanks for helping improve these workflows. Bug reports, questions and workflow 
    ```bash
    python3 scripts/validate_workflows.py
    python3 scripts/check_builds.py
+   python3 scripts/check_test_counts.py
    ```
 
 5. Redraw the diagram (CI checks that every workflow folder has `docs/workflow.svg`):

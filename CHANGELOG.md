@@ -9,6 +9,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-lead-follow-up:** `datenschutz-hinweis.md`, a German privacy template with a table of what goes to Gemini, Google Sheets, Gmail and the n8n log, and how to store less.
 - **bewerbungs-copilot:** honesty guard in `src/` with 9 unit tests in CI (invented numbers, tools and job titles, honest gap sentences, one run of the full node).
 - **e-rechnung-autopilot:** 10 more unit tests in CI (approval link, reminders, accounting export, credit notes).
+- **CI:** [`scripts/check_test_counts.py`](scripts/check_test_counts.py) fails when the *Tests* column in the README does not match the real number of unit tests.
 
 ### Changed
 
