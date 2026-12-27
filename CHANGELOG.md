@@ -11,6 +11,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **e-rechnung-autopilot:** 10 more unit tests in CI (approval link, reminders, accounting export, credit notes).
 - **CI:** [`scripts/check_test_counts.py`](scripts/check_test_counts.py) fails when the *Tests* column in the README does not match the real number of unit tests.
 - **ai-receptionist-dental-practice:** *Other cities* section in the README with the extra public holidays of all 16 German states for 2027, and 1 new unit test.
+- **ai-receptionist-dental-practice:** example chats (German and English) as an image in the README, with times and bookings from the real node code.
 
 ### Changed
 

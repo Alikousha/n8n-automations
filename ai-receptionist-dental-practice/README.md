@@ -27,6 +27,12 @@ This receptionist:
 
 Result: patients get an answer or a booked appointment in seconds, at any hour, and the team only handles real callbacks.
 
+## Example chats
+
+![Two example chats, one German and one English, each ending with a booked appointment](docs/example-chat.png)
+
+*Fictional patients. The wording of the messages is a hand-written sample; the free times, the closed day and the calendar entries come from the real node code ([`src/example_chat.js`](src/example_chat.js)).*
+
 ## Architecture
 
 ```mermaid
