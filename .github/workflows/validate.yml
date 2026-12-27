@@ -8,17 +8,17 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check workflow JSON, node connections and leaked secrets
         run: python3 scripts/validate_workflows.py
       - name: Check that every workflow.json matches its src/ build
         run: python3 scripts/check_builds.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "26"
       - name: Unit tests for the XRechnung / ZUGFeRD parser and Code nodes
         run: node --test e-rechnung-autopilot/src/*.test.js
       - name: Unit tests for the AI Lead Follow-up Code nodes
