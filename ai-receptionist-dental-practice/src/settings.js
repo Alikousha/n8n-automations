@@ -29,6 +29,7 @@ const settings = {
   },
 
   // Closed days: Berlin public holidays + practice holiday.
+  // Other city? Remove 8 March and add the holidays of your state, one line per day (list for 2027: README → "Other cities").
   closedDays: {
     '2026-12-24': 'Praxisurlaub / practice holiday',
     '2026-12-25': '1. Weihnachtstag / Christmas Day',
@@ -96,13 +97,17 @@ for (const item of $input.all()) {
     }
     extra.dateTable = rows.join('\n');
 
+    // Closed days within the booking horizon, so the AI also knows holidays after the date table ends.
+    const today = now.toISODate(), last = now.plus({ weeks: settings.maxWeeksAhead }).toISODate();
+    const closedSoon = Object.entries(settings.closedDays).filter(([iso]) => iso >= today && iso <= last).map(([iso, why]) => `${iso} (${why})`);
+
     const p = settings.practice;
     const dayNames = { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri' };
     extra.practiceText = [
       `Practice: ${p.name}, dentist ${p.dentist}`,
       `Address: ${p.address}`,
       `Phone: ${p.phone}`,
-      `Opening hours: ${Object.entries(settings.openingHours).map(([d, r]) => `${dayNames[d]} ${hours(r)}`).join('; ')}; Sat + Sun closed. Closed on Berlin public holidays and 24 Dec – 1 Jan.`,
+      `Opening hours: ${Object.entries(settings.openingHours).map(([d, r]) => `${dayNames[d]} ${hours(r)}`).join('; ')}; Sat + Sun closed. Holidays in the next ${settings.maxWeeksAhead} weeks: ${closedSoon.join(', ') || 'none'}.`,
       `Bookable appointments (internal tool key, never shown to patients: German / English, length): ${settings.appointmentTypes.map(t => `${t.key}: ${t.de} / ${t.en}, ${t.minutes} min`).join('; ')}`,
       `Bookings: at least ${settings.minLeadHours} hours ahead, at most ${settings.maxWeeksAhead} weeks ahead.`,
       'FAQ:',

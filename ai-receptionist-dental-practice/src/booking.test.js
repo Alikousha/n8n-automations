@@ -127,3 +127,18 @@ test('callback: needs name and phone, marks urgent ones, knows if the practice i
   setNow('2027-01-11T20:00');
   assert.equal(call(cb).result.practiceOpenNow, false);
 });
+
+test('other cities: a holiday added in Settings is refused and listed for the AI only inside the booking horizon', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'settings.js'), 'utf8');
+  const cologne = source.replace(/\n    '2027-03-08':.*/, "\n    '2027-05-27': 'Fronleichnam / Corpus Christi',");
+  assert.notEqual(cologne, source);
+  const chat = code => new Function('$input', 'DateTime', code)({ all: () => [{ json: { chatInput: 'Hallo' } }] }, DateTime)[0].json;
+  setNow('2027-04-12T09:00');
+  const { practiceText, settings } = chat(cologne);
+  assert.match(practiceText, /2027-05-27 \(Fronleichnam/);
+  assert.doesNotMatch(practiceText, /Berlin public holidays|2027-03-29/);
+  refused(book('2027-05-27T10:00', { change: { closedDays: settings.closedDays } }), /Fronleichnam/);
+  setNow('2027-01-11T09:10');
+  assert.match(chat(cologne).practiceText, /Holidays in the next 8 weeks: none/);
+  assert.match(chat(source).practiceText, /2027-03-08 \(Frauentag/); // last day of the 8 weeks
+});

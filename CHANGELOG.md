@@ -10,6 +10,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **bewerbungs-copilot:** honesty guard in `src/` with 9 unit tests in CI (invented numbers, tools and job titles, honest gap sentences, one run of the full node).
 - **e-rechnung-autopilot:** 10 more unit tests in CI (approval link, reminders, accounting export, credit notes).
 - **CI:** [`scripts/check_test_counts.py`](scripts/check_test_counts.py) fails when the *Tests* column in the README does not match the real number of unit tests.
+- **ai-receptionist-dental-practice:** *Other cities* section in the README with the extra public holidays of all 16 German states for 2027, and 1 new unit test.
 
 ### Changed
 
@@ -18,6 +19,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- **ai-receptionist-dental-practice:** the AI was always told "closed on Berlin public holidays", also after `closedDays` was changed. It now gets the real closed days of the whole booking horizon from the Settings node.
 - **bewerbungs-copilot:** the honesty guard removed honest sentences with everyday words that are also product names, such as "I ran the network" (RAN) or "I work well with teams" (Teams). These names now need the exact spelling.
 - **e-rechnung-autopilot:** credit notes were exported like normal expenses. They are now booked as `H` (credit) and left out of payment reminders. UBL credit notes are also recognised (type, lines, due date), which they were not before. Credit notes already in your sheet: add `· Gutschrift` to their *Format* cell.
 

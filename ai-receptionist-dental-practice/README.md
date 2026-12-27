@@ -75,11 +75,41 @@ flowchart TD
 3. **Settings node:** set `toolUrl` to `https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH/tools`, set `toolSecret` to a long random string, and adjust the practice data, opening hours, holidays and appointment types.
 4. **Webhook node** *Booking Tools*: set the same path as in `toolUrl`.
 5. **Activate** the workflow and open the chat URL from the *Patient Chat* node.
-6. Test: opening hours question, FAQ, booking on a weekday, booking on a weekend or holiday (must be refused), double booking (must be refused), and a pain message (must create a callback note).
+6. Outside Berlin, change the public holidays and two prompt lines: see [Other cities](#other-cities).
+7. Test: opening hours question, FAQ, booking on a weekday, booking on a weekend or holiday (must be refused), double booking (must be refused), and a pain message (must create a callback note).
+
+## Other cities
+
+The demo practice is in Berlin. For another German city:
+
+1. **Settings node → `closedDays`:** remove `2027-03-08` (Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern) and add the days of your state from the table. One line per day, for example `'2027-05-27': 'Fronleichnam / Corpus Christi',`. The booking code refuses these days and tells the patient the reason.
+2. **AI Receptionist node → system message:** change "a dental practice in Berlin" and the Berlin dental emergency service under *EMERGENCY / PAIN*.
+3. **Every year:** add the new dates. A date that is not in the list counts as a normal working day.
+
+These nine days are holidays in every state and most are already in the list: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. Extra days in 2027:
+
+| State | Extra public holidays 2027 |
+|---|---|
+| Baden-Württemberg | 6 Jan, 27 May, 1 Nov |
+| Bayern | 6 Jan, 27 May, 15 Aug ¹, 1 Nov |
+| Berlin | 8 Mar |
+| Brandenburg | 31 Oct ² |
+| Bremen, Hamburg, Niedersachsen, Schleswig-Holstein | 31 Oct |
+| Hessen | 27 May |
+| Mecklenburg-Vorpommern | 8 Mar, 31 Oct |
+| Nordrhein-Westfalen, Rheinland-Pfalz | 27 May, 1 Nov |
+| Saarland | 27 May, 15 Aug, 1 Nov |
+| Sachsen | 31 Oct, 17 Nov ³ |
+| Sachsen-Anhalt | 6 Jan, 31 Oct |
+| Thüringen | 20 Sep, 31 Oct ³ |
+
+¹ Only in towns with a Catholic majority. Augsburg also has 8 Aug. ² Easter Sunday and Whit Sunday are holidays too, but the practice is closed on Sundays anyway. ³ Corpus Christi (27 May) is also a holiday in some Catholic towns.
+
+In 2027, 15 Aug, 3 Oct, 31 Oct and 26 Dec are Sundays and 1 May and 25 Dec are Saturdays, so they only matter if you open at weekends.
 
 ## Tests
 
-The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Twelve unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots and callbacks. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Thirteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks and the holiday list the AI sees. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
 
 ```bash
 npm install --no-save luxon@3
