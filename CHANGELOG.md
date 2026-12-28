@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+## [1.4.0] – 2026-12-28
+
+Invoices, job scores and privacy: credit notes are booked the right way, 90 unit tests in CI, and less personal data in the n8n log.
+
 ### Added
 
 - **ai-lead-follow-up:** `datenschutz-hinweis.md`, a German privacy template with a table of what goes to Gemini, Google Sheets, Gmail and the n8n log, and how to store less.
