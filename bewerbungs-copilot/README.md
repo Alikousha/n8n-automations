@@ -81,6 +81,7 @@ flowchart TD
 | `workflow.json` | Importable n8n workflow (sanitized). The **demo build**: the CV in the Settings node belongs to a fictional candidate. |
 | `sheet-header-jobs.csv` | Header row for the `Jobs` tab |
 | `src/honesty_guard.js` | The honesty guard (part of the node *Entwurf prüfen*), with tests and `build.py` |
+| `src/score_rules.test.js` | Tests for the hard score rules in the node *Bewertung lesen* |
 
 ## Setup
 
@@ -99,7 +100,10 @@ The honesty guard lives in [`src/honesty_guard.js`](src/honesty_guard.js) and is
 
 ```bash
 node --test bewerbungs-copilot/src/honesty_guard.test.js
+node --test bewerbungs-copilot/src/score_rules.test.js
 ```
+
+Eight more tests check the hard score rules in the node *Bewertung lesen*: German level, security clearance and citizenship, region, years of experience, and that an email address invented by the AI is never used.
 
 The guard is a pattern check for numbers, known tools and job titles. It does not catch every wrong sentence, so read each draft before you approve it.
 
