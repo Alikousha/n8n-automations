@@ -10,12 +10,16 @@ const money = n => toNum(n).toFixed(2).replace('.', ',');
 const isCredit = r => /Gutschrift/.test(r['Format'] || '') || toNum(r['Brutto']) < 0;
 const ddmm = iso => (iso ? iso.slice(8, 10) + iso.slice(5, 7) : '');
 const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+// Supplier texts come from outside: a leading ' stops Excel from running them as a formula (=, +, -, @).
+const text = v => String(v ?? '').replace(/^(?=\s*[=+\-@])/, "'");
+// Short codes and dates stay without quotes; anything else is treated as text.
+const plain = v => (/^(\w[\w.-]*)?$/.test(v ?? '') ? v ?? '' : q(text(v)));
 const head = ['Umsatz (ohne Soll/Haben-Kz)', 'Soll/Haben-Kennzeichen', 'WKZ Umsatz', 'Konto', 'Gegenkonto (ohne BU-Schlüssel)',
   'BU-Schlüssel', 'Belegdatum', 'Belegfeld 1', 'Buchungstext', 'Fälligkeit', 'Beleglink'];
 const lines = rows.map(r => [
-  money(Math.abs(toNum(r['Brutto']))), isCredit(r) ? 'H' : 'S', r['Währung'] || 'EUR', s.datev.expenseAccount, s.datev.creditorAccount,
-  s.datev.buKey[toNum(r['USt-Satz'])] ?? '', ddmm(r['Rechnungsdatum']), q(String(r['Rechnungsnr.']).slice(0, 36)),
-  q(String(r['Lieferant']).slice(0, 60)), r['Fällig am'] || '', q(r['Archiv-Link']),
+  money(Math.abs(toNum(r['Brutto']))), isCredit(r) ? 'H' : 'S', plain(r['Währung'] || 'EUR'), s.datev.expenseAccount, s.datev.creditorAccount,
+  s.datev.buKey[toNum(r['USt-Satz'])] ?? '', ddmm(r['Rechnungsdatum']), q(text(r['Rechnungsnr.']).slice(0, 36)),
+  q(text(r['Lieferant']).slice(0, 60)), plain(r['Fällig am']), q(text(r['Archiv-Link'])),
 ].join(';'));
 const csv = '﻿' + [head.map(q).join(';'), ...lines].join('\r\n') + '\r\n';
 const fileName = `Buchungsstapel_${today}.csv`;

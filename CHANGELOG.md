@@ -26,6 +26,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **bewerbungs-copilot:** the honesty guard removed honest sentences with everyday words that are also product names, such as "I ran the network" (RAN) or "I work well with teams" (Teams). These names now need the exact spelling.
 - **e-rechnung-autopilot:** credit notes were exported like normal expenses. They are now booked as `H` (credit) and left out of payment reminders. UBL credit notes are also recognised (type, lines, due date), which they were not before. Credit notes already in your sheet: add `· Gutschrift` to their *Format* cell.
 - **bewerbungs-copilot:** a CV that says "German (fluent)" or "verhandlungssicher" without a level such as C1 counted as no German at all, so jobs that ask for B2 were capped at 30 points. These words are now read the same way as in the job ads.
+- **e-rechnung-autopilot:** a supplier name or invoice number that starts with `=`, `+`, `-` or `@` could run as a formula when the export CSV is opened in Excel. It now gets a leading `'`. A currency or due date with unexpected characters can no longer shift the columns. 1 new test.
 
 ## [1.3.0] – 2026-12-24
 

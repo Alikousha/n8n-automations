@@ -14,8 +14,8 @@
         -960,
         -320
       ],
-      "id": "1fae5096-1b6e-438a-8765-6d8079b685ca",
-      "name": "cfb17059"
+      "id": "c2963459-0ce9-495c-beed-580ca2fca7a6",
+      "name": "d530065c"
     },
     {
       "parameters": {
@@ -30,8 +30,8 @@
         -240,
         -120
       ],
-      "id": "d47d8580-17f7-42bb-8c50-9f1b24478380",
-      "name": "ed9d0005"
+      "id": "c361681c-2c4d-421b-b5f0-e04531e289ae",
+      "name": "73db6dfc"
     },
     {
       "parameters": {
@@ -46,8 +46,8 @@
         -240,
         300
       ],
-      "id": "559894d0-fda4-4635-adad-45b8c57f9fdf",
-      "name": "04711ecc"
+      "id": "981bbd85-b609-4d0d-9701-1ae3d63857c5",
+      "name": "c085f2b8"
     },
     {
       "parameters": {
@@ -62,8 +62,8 @@
         -240,
         680
       ],
-      "id": "a547b2a7-c6d8-4c17-86d0-26155c06b588",
-      "name": "b1531772"
+      "id": "ec648684-45d6-4458-9298-f490900d1817",
+      "name": "ad452ab9"
     },
     {
       "parameters": {
@@ -78,8 +78,8 @@
         -240,
         900
       ],
-      "id": "c9781db5-4aef-4b76-b778-1f287bc0fda6",
-      "name": "36451f43"
+      "id": "dcdece32-f2e2-488e-ba65-73f00508d908",
+      "name": "536867cf"
     },
     {
       "parameters": {
@@ -145,7 +145,7 @@
       ],
       "id": "4ef7f78d-f2e6-4c9a-afe2-aa3026c80098",
       "name": "Upload-Formular",
-      "webhookId": "357d3c45-f632-4bcc-befb-0ca7bf02facb"
+      "webhookId": "8837751c-f270-4173-8188-b4c067d4047d"
     },
     {
       "parameters": {
@@ -166,7 +166,7 @@
       ],
       "id": "0528833c-2fcf-4868-8198-ff611c27c55f",
       "name": "Freigabe-Link",
-      "webhookId": "2cfbb9e0-3c22-44ed-8396-79703b3ababb"
+      "webhookId": "159abc23-333d-4320-b402-de623e674af8"
     },
     {
       "parameters": {
@@ -284,7 +284,7 @@
           },
           "conditions": [
             {
-              "id": "2f2433e4-7084-4832-9212-95f13ab76f0d",
+              "id": "7d5b8467-2dd3-4979-ab40-4de0920c2786",
               "leftValue": "={{ $json.needsAI }}",
               "rightValue": "yes",
               "operator": {
@@ -517,7 +517,7 @@
           },
           "conditions": [
             {
-              "id": "e5239f2c-a1ca-4241-99c2-5b386f0b1d0a",
+              "id": "ef47bb69-6934-4485-afc7-57539e660523",
               "leftValue": "={{ $json.ID ? 'yes' : 'no' }}",
               "rightValue": "yes",
               "operator": {
@@ -705,7 +705,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Approved and not yet exported invoices → DATEV-style booking CSV (simplified; check the format with your tax advisor).\nconst s = $('Settings').first().json.settings;\nconst today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });\nconst rows = $input.all().map(i => i.json).filter(r => r['Status'] === 'Freigegeben' && !r['Exportiert']);\nif (!rows.length) return [];\n\nconst toNum = v => (typeof v === 'number' ? v : String(v ?? '').includes(',') ? Number(String(v).replace(/\\./g, '').replace(',', '.')) : Number(v));\nconst money = n => toNum(n).toFixed(2).replace('.', ',');\n// Credit notes are booked the other way round (H) and the amount is always positive.\nconst isCredit = r => /Gutschrift/.test(r['Format'] || '') || toNum(r['Brutto']) < 0;\nconst ddmm = iso => (iso ? iso.slice(8, 10) + iso.slice(5, 7) : '');\nconst q = v => `\"${String(v ?? '').replace(/\"/g, '\"\"')}\"`;\nconst head = ['Umsatz (ohne Soll/Haben-Kz)', 'Soll/Haben-Kennzeichen', 'WKZ Umsatz', 'Konto', 'Gegenkonto (ohne BU-Schlüssel)',\n  'BU-Schlüssel', 'Belegdatum', 'Belegfeld 1', 'Buchungstext', 'Fälligkeit', 'Beleglink'];\nconst lines = rows.map(r => [\n  money(Math.abs(toNum(r['Brutto']))), isCredit(r) ? 'H' : 'S', r['Währung'] || 'EUR', s.datev.expenseAccount, s.datev.creditorAccount,\n  s.datev.buKey[toNum(r['USt-Satz'])] ?? '', ddmm(r['Rechnungsdatum']), q(String(r['Rechnungsnr.']).slice(0, 36)),\n  q(String(r['Lieferant']).slice(0, 60)), r['Fällig am'] || '', q(r['Archiv-Link']),\n].join(';'));\nconst csv = '﻿' + [head.map(q).join(';'), ...lines].join('\\r\\n') + '\\r\\n';\nconst fileName = `Buchungsstapel_${today}.csv`;\nconst buf = Buffer.from(csv, 'utf8');\nlet data;\ntry { data = await this.helpers.prepareBinaryData(buf, fileName, 'text/csv'); }\ncatch (e) { data = { data: buf.toString('base64'), mimeType: 'text/csv', fileName, fileExtension: 'csv' }; }\nconst sum = rows.reduce((a, r) => a + (Math.abs(toNum(r['Brutto'])) || 0) * (isCredit(r) ? -1 : 1), 0);\nreturn [{\n  json: {\n    ids: rows.map(r => r['ID']),\n    caption: `📤 Buchungsexport: ${rows.length} Rechnung(en), Summe ${sum.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`,\n  },\n  binary: { data },\n}];\n"
+        "jsCode": "// Approved and not yet exported invoices → DATEV-style booking CSV (simplified; check the format with your tax advisor).\nconst s = $('Settings').first().json.settings;\nconst today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });\nconst rows = $input.all().map(i => i.json).filter(r => r['Status'] === 'Freigegeben' && !r['Exportiert']);\nif (!rows.length) return [];\n\nconst toNum = v => (typeof v === 'number' ? v : String(v ?? '').includes(',') ? Number(String(v).replace(/\\./g, '').replace(',', '.')) : Number(v));\nconst money = n => toNum(n).toFixed(2).replace('.', ',');\n// Credit notes are booked the other way round (H) and the amount is always positive.\nconst isCredit = r => /Gutschrift/.test(r['Format'] || '') || toNum(r['Brutto']) < 0;\nconst ddmm = iso => (iso ? iso.slice(8, 10) + iso.slice(5, 7) : '');\nconst q = v => `\"${String(v ?? '').replace(/\"/g, '\"\"')}\"`;\n// Supplier texts come from outside: a leading ' stops Excel from running them as a formula (=, +, -, @).\nconst text = v => String(v ?? '').replace(/^(?=\\s*[=+\\-@])/, \"'\");\n// Short codes and dates stay without quotes; anything else is treated as text.\nconst plain = v => (/^(\\w[\\w.-]*)?$/.test(v ?? '') ? v ?? '' : q(text(v)));\nconst head = ['Umsatz (ohne Soll/Haben-Kz)', 'Soll/Haben-Kennzeichen', 'WKZ Umsatz', 'Konto', 'Gegenkonto (ohne BU-Schlüssel)',\n  'BU-Schlüssel', 'Belegdatum', 'Belegfeld 1', 'Buchungstext', 'Fälligkeit', 'Beleglink'];\nconst lines = rows.map(r => [\n  money(Math.abs(toNum(r['Brutto']))), isCredit(r) ? 'H' : 'S', plain(r['Währung'] || 'EUR'), s.datev.expenseAccount, s.datev.creditorAccount,\n  s.datev.buKey[toNum(r['USt-Satz'])] ?? '', ddmm(r['Rechnungsdatum']), q(text(r['Rechnungsnr.']).slice(0, 36)),\n  q(text(r['Lieferant']).slice(0, 60)), plain(r['Fällig am']), q(text(r['Archiv-Link'])),\n].join(';'));\nconst csv = '﻿' + [head.map(q).join(';'), ...lines].join('\\r\\n') + '\\r\\n';\nconst fileName = `Buchungsstapel_${today}.csv`;\nconst buf = Buffer.from(csv, 'utf8');\nlet data;\ntry { data = await this.helpers.prepareBinaryData(buf, fileName, 'text/csv'); }\ncatch (e) { data = { data: buf.toString('base64'), mimeType: 'text/csv', fileName, fileExtension: 'csv' }; }\nconst sum = rows.reduce((a, r) => a + (Math.abs(toNum(r['Brutto'])) || 0) * (isCredit(r) ? -1 : 1), 0);\nreturn [{\n  json: {\n    ids: rows.map(r => r['ID']),\n    caption: `📤 Buchungsexport: ${rows.length} Rechnung(en), Summe ${sum.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`,\n  },\n  binary: { data },\n}];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,

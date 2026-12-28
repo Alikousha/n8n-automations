@@ -94,6 +94,20 @@ test('export: credit notes are booked as H with a positive amount', async () => 
   assert.match(out[0].json.caption, /Summe 120,00 €/);
 });
 
+test('export: supplier texts cannot run as formulas or add columns', async () => {
+  const out = await run('build_export.js', [
+    row({ Lieferant: '=HYPERLINK("https://example.com";"Rechnung")', 'Rechnungsnr.': '@SUM(1)', 'Währung': 'EUR;=1+1' }),
+    row({ ID: 'ER-2', Lieferant: ' +49 Handel GmbH', 'Rechnungsnr.': -5 }),
+    row({ ID: 'ER-3', Lieferant: 'Müller-Lüdenscheidt = Söhne', 'Rechnungsnr.': 'RE-2026-1' }),
+  ]);
+  const lines = csvOf(out).trim().split('\r\n').slice(1);
+  assert.ok(lines[0].includes(`"'=HYPERLINK(""https://example.com"";""Rechnung"")"`));
+  assert.ok(lines[0].includes(`;"'@SUM(1)";`));
+  assert.ok(lines[0].startsWith('119,00;S;"EUR;=1+1";4900;'), 'a broken currency stays in its own column');
+  assert.ok(lines[1].includes(`"'-5";"' +49 Handel GmbH"`));
+  assert.ok(lines[2].includes('"RE-2026-1";"Müller-Lüdenscheidt = Söhne"'), 'normal names are not changed');
+});
+
 test('mark exported: one row per exported invoice with today\'s date', async () => {
   const out = await run('mark_exported.js', [], { nodes: { 'Export-CSV bauen': [{ json: { ids: ['ER-1', 'ER-2'] } }] } });
   assert.deepEqual(out.map(i => i.json), [{ ID: 'ER-1', Exportiert: '2026-11-09' }, { ID: 'ER-2', Exportiert: '2026-11-09' }]);
