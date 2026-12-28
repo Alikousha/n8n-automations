@@ -12,15 +12,15 @@
 | Google Sheets (Tabelle *Leads*) | Alle Formularfelder, Sprache, Bewertung (1–5), Kategorie, Zusammenfassung, Status und Termine der Nachfass-E-Mails | Bis Sie die Zeile löschen |
 | Gmail | Erste Antwort und Nachfass-E-Mails an den Kunden, dazu die Notiz an den Inhaber mit Kontaktdaten und Nachricht | Bis Sie die E-Mails löschen |
 | Dubletten-Schutz im Workflow | E-Mail-Adresse und Zeitpunkt der Anfrage | `dedupeDays` (Standard: 30 Tage); gelöscht wird bei der nächsten Anfrage nach Ablauf |
-| n8n-Ausführungsprotokoll | Alle Formularfelder und die HTTP-Kopfzeilen der Anfrage (je nach Reverse Proxy auch die IP-Adresse), dazu die KI-Antwort; beim täglichen Lauf auch die gelesenen Tabellenzeilen und gefundene E-Mails | n8n-Standard: 14 Tage (`EXECUTIONS_DATA_MAX_AGE=336` Stunden) |
+| n8n-Ausführungsprotokoll, nur bei fehlgeschlagenen Ausführungen (erfolgreiche werden nicht gespeichert) | Alle Formularfelder und die HTTP-Kopfzeilen der Anfrage (je nach Reverse Proxy auch die IP-Adresse), dazu die KI-Antwort; beim täglichen Lauf auch die gelesenen Tabellenzeilen und gefundene E-Mails | n8n-Standard: 14 Tage (`EXECUTIONS_DATA_MAX_AGE=336` Stunden) |
 
-Spam (Honeypot), Dubletten und ungültige Anfragen gehen nicht an die KI, nicht in die Tabelle und lösen keine E-Mail aus. Sie stehen aber im Ausführungsprotokoll.
+Spam (Honeypot), Dubletten und ungültige Anfragen gehen nicht an die KI, nicht in die Tabelle und lösen keine E-Mail aus. Auch im Ausführungsprotokoll stehen sie nur, wenn die Ausführung fehlschlägt.
 
 **Was die KI nicht entscheidet:** Jede gültige neue Anfrage bekommt eine Antwort, unabhängig von der Bewertung. Die Bewertung ist nur ein Hinweis für den Inhaber.
 
 ## Weniger speichern
 
-- *Workflow settings → Save successful production executions* auf *Do not save* stellen. Fehlgeschlagene Ausführungen bleiben zur Fehlersuche gespeichert.
+- *Workflow settings → Save successful production executions* auf *Do not save* lassen (so ist der Workflow voreingestellt). Fehlgeschlagene Ausführungen bleiben zur Fehlersuche gespeichert.
 - Abgeschlossene Zeilen (`won`, `lost`, `closed (no reply)`) regelmäßig aus der Tabelle löschen.
 - `dedupeDays` im Knoten *Settings* verkleinern.
 - Im Formular nur Felder abfragen, die Sie wirklich brauchen. Telefon und Firma sind optional.

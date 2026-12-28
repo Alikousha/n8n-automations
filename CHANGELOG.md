@@ -16,6 +16,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Changed
 
 - **website-contact-form:** successful runs are no longer kept in the n8n execution log (`saveDataSuccessExecution: none`), so less personal data is stored. Failed runs are still kept. README and privacy template updated.
+- **ai-lead-follow-up:** the same: successful runs, with the lead's data and the AI answer, are no longer kept in the n8n execution log. README and privacy template updated.
 - **CI:** current major versions of the GitHub actions (`checkout`, `setup-node`, `setup-python` v7) and Node 26 LTS instead of Node 20, which is end of life.
 
 ### Fixed

@@ -107,6 +107,6 @@ link("Qualify & Draft", "Parse AI"); link("Parse AI", "Reply to Lead"); link("Re
 link("Read Leads", "Due Follow-ups"); link("Due Follow-ups", "Find Replies"); link("Find Replies", "Skip Replied"); link("Skip Replied", "Replied?")
 link("Replied?", "Send Follow-up", 0); link("Replied?", "Update Lead", 1); link("Replied?", "Notify Reply", 1); link("Send Follow-up", "Update Lead")
 
-wf = {"name": "AI Lead Follow-up", "nodes": nodes, "connections": conns, "settings": {"executionOrder": "v1"}, "pinData": {}}
+wf = {"name": "AI Lead Follow-up", "nodes": nodes, "connections": conns, "settings": {"executionOrder": "v1", "saveDataSuccessExecution": "none"}, "pinData": {}}
 OUT.write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"wrote {OUT} ({len(nodes)} nodes)")

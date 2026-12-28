@@ -26,6 +26,7 @@ This workflow:
 - **Logs every lead** in Google Sheets and sends the owner a short note: score, category, one-sentence summary, contact data.
 - **Follows up daily at 09:00:** leads still `waiting` get a friendly nudge on day 2 and a short closing message on day 5, then they are marked `closed (no reply)`. Change Status in the sheet to `replied`, `won` or `lost` and the follow-ups stop.
 - **Stops by itself when the lead answers:** before each follow-up, one Gmail search looks for an email from the lead since your last message. If there is one, no follow-up goes out, Status becomes `replied` and the owner gets one short email naming the lead, so the answer is not missed. If the search fails, follow-ups run as before.
+- **Stores less personal data:** successful runs are not kept in the n8n execution log (workflow setting *Save successful production executions* = *Do not save*). Failed runs are kept for debugging.
 
 ## Example replies
 
@@ -87,6 +88,8 @@ flowchart LR
 6. **Test:** send one German and one English enquiry to your own address, then the same email again (no second reply), then one with the hidden field filled (nothing sent). For the follow-up branch, set `LastContact` of a test row two days back and run *Daily 09:00* manually. Then answer that test email from the lead's address and run it again: the row turns `replied`, no follow-up is sent and the owner gets a "Lead replied" email.
 
 7. **Privacy page:** [`datenschutz-hinweis.md`](datenschutz-hinweis.md) lists what the workflow stores and sends to Gemini, Sheets and Gmail, how to store less, and has a German template text to adapt. Not legal advice.
+
+> Successful production runs do not appear under *Executions*. That is on purpose. To debug, use a test run in the editor, or switch *Workflow settings → Save successful production executions* back to *Save* for a short time.
 
 > Duplicate and flood counters use workflow static data, which n8n only persists in production executions.
 
