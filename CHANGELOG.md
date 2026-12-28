@@ -125,6 +125,7 @@ Each folder's README has the full setup guide.
 - CI ([`validate.yml`](.github/workflows/validate.yml)) checks on every push that each workflow is valid JSON, every connection points to an existing node, and no secrets, credential IDs or real webhook URLs leaked.
 - All demo data is fictional (`example.com` addresses, `000` phone numbers).
 
+[1.4.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.1.0
