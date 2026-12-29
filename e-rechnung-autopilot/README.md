@@ -83,7 +83,7 @@ node --test src/nodes.test.js        # 10 unit tests (approval, reminders, expor
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices
-python3 build.py ../workflow.json   # rebuild the workflow from source
+python3 build.py                    # rebuild ../workflow.json from source
 ```
 
 ## Setup

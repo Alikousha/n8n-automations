@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Changed
+
+- **e-rechnung-autopilot:** `src/build.py` gives every node the same id on every build, so a rebuild only shows real changes in git. The output path is now optional.
+
 ## [1.4.0] – 2026-12-28
 
 Invoices, job scores and privacy: credit notes are booked the right way, 90 unit tests in CI, and less personal data in the n8n log.

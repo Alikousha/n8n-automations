@@ -1,11 +1,12 @@
-"""Builds workflow.json for n8n.  python3 build.py ../workflow.json"""
+"""Builds workflow.json for n8n.  python3 build.py [output file, default ../workflow.json]"""
 import json, os, sys, uuid
 
-OUT = sys.argv[1]
 SRC = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, '..', 'workflow.json')
 
-def nid():
-    return str(uuid.uuid4())
+def nid(key):
+    """The same key always gives the same id, so a rebuild only changes what really changed."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, 'e-rechnung-autopilot/' + key))
 
 def js(name, with_core=False):
     code = open(os.path.join(SRC, 'nodes', name), encoding='utf-8').read()
@@ -18,7 +19,7 @@ def js(name, with_core=False):
 S = "$('Settings').first().json.settings"
 
 def node(name, type_, ver, params, pos, **extra):
-    n = {"parameters": params, "type": type_, "typeVersion": ver, "position": pos, "id": nid(), "name": name}
+    n = {"parameters": params, "type": type_, "typeVersion": ver, "position": pos, "id": nid(name), "name": name}
     n.update(extra)
     return n
 
@@ -29,7 +30,7 @@ def if_yes(name, left, pos):
     return node(name, "n8n-nodes-base.if", 2.2, {
         "conditions": {
             "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 2},
-            "conditions": [{"id": nid(), "leftValue": left, "rightValue": "yes",
+            "conditions": [{"id": nid(name + "/condition"), "leftValue": left, "rightValue": "yes",
                             "operator": {"type": "string", "operation": "equals"}}],
             "combinator": "and"},
         "options": {}}, pos)
@@ -70,7 +71,7 @@ def page(name, js_html, pos):
         + js_html + "\nreturn [{ json: { html: PAGE + inner + '</div></body></html>' } }];"}, pos)
 
 def sticky(content, pos, w, h, color):
-    return node(nid()[:8], "n8n-nodes-base.stickyNote", 1, {"content": content, "height": h, "width": w, "color": color}, pos)
+    return node(f"Note {pos[0]}_{pos[1]}", "n8n-nodes-base.stickyNote", 1, {"content": content, "height": h, "width": w, "color": color}, pos)
 
 nodes = [
     sticky("## E-Rechnung Autopilot\nSupplier invoices by email or upload → read (XRechnung UBL/CII + ZUGFeRD by code, plain PDF by AI) → hard checks → archive original → register in Google Sheets → approve in Telegram.\n\nDaily 08:00: Skonto and due-date reminders. 1st of the month: DATEV-style booking CSV.\n\n**Edit only the node `Settings`.** Setup: SETUP.md", [-960, -320], 520, 260, 6),
@@ -91,11 +92,11 @@ nodes = [
         "formFields": {"values": [{"fieldLabel": "Rechnung", "fieldType": "file", "multipleFiles": True,
                                    "acceptFileTypes": ".pdf,.xml", "requiredField": True}]},
         "options": {"respondWithOptions": {"values": {"formSubmittedText": "Danke! Die Rechnung wird geprüft – das Ergebnis kommt per Telegram."}}}},
-        [-900, 180], webhookId=nid()),
+        [-900, 180], webhookId=nid("Upload-Formular/webhook")),
     node("Freigabe-Link", "n8n-nodes-base.webhook", 2, {
         "httpMethod": "GET", "path": "YOUR_WEBHOOK_PATH-approval", "responseMode": "lastNode", "responseData": "firstEntryJson",
         "options": {"responsePropertyName": "html", "responseContentType": "text/html; charset=utf-8"}},
-        [-900, 480], webhookId=nid()),
+        [-900, 480], webhookId=nid("Freigabe-Link/webhook")),
     node("Täglich 08:00", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"triggerAtHour": 8}]}}, [-900, 720]),
     node("Monatlicher Export", "n8n-nodes-base.scheduleTrigger", 1.2,
          {"rule": {"interval": [{"field": "months", "triggerAtDayOfMonth": 1, "triggerAtHour": 7}]}}, [-900, 900]),

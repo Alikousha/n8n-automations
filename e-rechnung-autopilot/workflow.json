@@ -14,8 +14,8 @@
         -960,
         -320
       ],
-      "id": "c2963459-0ce9-495c-beed-580ca2fca7a6",
-      "name": "d530065c"
+      "id": "16f124c7-11ee-5494-b8d0-753852d6623a",
+      "name": "Note -960_-320"
     },
     {
       "parameters": {
@@ -30,8 +30,8 @@
         -240,
         -120
       ],
-      "id": "c361681c-2c4d-421b-b5f0-e04531e289ae",
-      "name": "73db6dfc"
+      "id": "87d42f32-3ef9-5a29-8b42-de450af76ba7",
+      "name": "Note -240_-120"
     },
     {
       "parameters": {
@@ -46,8 +46,8 @@
         -240,
         300
       ],
-      "id": "981bbd85-b609-4d0d-9701-1ae3d63857c5",
-      "name": "c085f2b8"
+      "id": "ce70b7eb-c27e-5f86-9bad-e7b51a4a49e5",
+      "name": "Note -240_300"
     },
     {
       "parameters": {
@@ -62,8 +62,8 @@
         -240,
         680
       ],
-      "id": "ec648684-45d6-4458-9298-f490900d1817",
-      "name": "ad452ab9"
+      "id": "30433af8-798f-5d2c-9eb0-20129bb92659",
+      "name": "Note -240_680"
     },
     {
       "parameters": {
@@ -78,8 +78,8 @@
         -240,
         900
       ],
-      "id": "dcdece32-f2e2-488e-ba65-73f00508d908",
-      "name": "536867cf"
+      "id": "99e3fc55-29c5-520c-a17e-e6185aa817fc",
+      "name": "Note -240_900"
     },
     {
       "parameters": {
@@ -105,7 +105,7 @@
         -900,
         0
       ],
-      "id": "7902b7e3-1fd6-446f-b706-55c41cf6e337",
+      "id": "13dc7cb6-b7fe-586e-bc21-ecac83d13dc8",
       "name": "Gmail: Neue Rechnung",
       "credentials": {
         "gmailOAuth2": {
@@ -143,9 +143,9 @@
         -900,
         180
       ],
-      "id": "4ef7f78d-f2e6-4c9a-afe2-aa3026c80098",
+      "id": "0322875b-ed60-594d-b05d-f29fd92b9bab",
       "name": "Upload-Formular",
-      "webhookId": "8837751c-f270-4173-8188-b4c067d4047d"
+      "webhookId": "962d733d-b2b1-5c08-b162-4e6ee9c3efd8"
     },
     {
       "parameters": {
@@ -164,9 +164,9 @@
         -900,
         480
       ],
-      "id": "0528833c-2fcf-4868-8198-ff611c27c55f",
+      "id": "82bd9c5f-1e2d-51ff-87c4-0ffd06b3eedf",
       "name": "Freigabe-Link",
-      "webhookId": "159abc23-333d-4320-b402-de623e674af8"
+      "webhookId": "e01ff0b7-de84-5a04-8470-0921b6a83e2b"
     },
     {
       "parameters": {
@@ -184,7 +184,7 @@
         -900,
         720
       ],
-      "id": "867b7a37-784e-4449-9908-f32f17c31182",
+      "id": "a77da3a3-818c-56f1-9fd4-8eac708eec70",
       "name": "Täglich 08:00"
     },
     {
@@ -205,7 +205,7 @@
         -900,
         900
       ],
-      "id": "d186b852-30e5-4880-b102-18a3fce4dbe5",
+      "id": "9d0646c2-d497-5b61-aa6b-02b7cbe776e1",
       "name": "Monatlicher Export"
     },
     {
@@ -216,7 +216,7 @@
         -900,
         1060
       ],
-      "id": "07b8ddc7-abf6-4b14-a806-b3228b525cbc",
+      "id": "97466324-5356-518e-8f00-ee13b6f11355",
       "name": "Export jetzt starten"
     },
     {
@@ -229,7 +229,7 @@
         -660,
         520
       ],
-      "id": "e6a600e7-b0c3-4467-9d15-7f7e8e267694",
+      "id": "34e1d640-776b-54ed-8ea2-c8591d23181a",
       "name": "Settings"
     },
     {
@@ -244,7 +244,7 @@
         -440,
         520
       ],
-      "id": "27200216-59ba-4bc4-91a3-4aa219f5ca43",
+      "id": "e82fa092-88a9-5527-adc8-b2c6ed75cd09",
       "name": "Route"
     },
     {
@@ -257,7 +257,7 @@
         -200,
         80
       ],
-      "id": "602d13ae-12e9-411a-87ef-7277c1674b4e",
+      "id": "186f04f3-07b7-5361-b25d-a2fb99a0b276",
       "name": "Dateien aufteilen"
     },
     {
@@ -270,7 +270,7 @@
         20,
         80
       ],
-      "id": "642e569d-c6e1-4f1a-a7a0-8334e978fc9b",
+      "id": "cdc6ded2-a308-539f-bd10-0ee425ebe8ad",
       "name": "Rechnung lesen"
     },
     {
@@ -284,7 +284,7 @@
           },
           "conditions": [
             {
-              "id": "7d5b8467-2dd3-4979-ab40-4de0920c2786",
+              "id": "8d24f8b7-d0b8-5f13-a97a-db53cae679d5",
               "leftValue": "={{ $json.needsAI }}",
               "rightValue": "yes",
               "operator": {
@@ -303,7 +303,7 @@
         240,
         80
       ],
-      "id": "172ecadf-0f25-434c-97e4-74981c338868",
+      "id": "c7696313-5a80-53c8-a46f-428dbf49f45d",
       "name": "KI nötig?"
     },
     {
@@ -325,7 +325,7 @@
         460,
         -20
       ],
-      "id": "81021b09-3414-4fd3-a6db-7ae6fa8a010e",
+      "id": "4d651c00-d448-573b-b7f2-cfe750c40740",
       "name": "KI liest PDF",
       "credentials": {
         "googlePalmApi": {
@@ -347,7 +347,7 @@
         680,
         -20
       ],
-      "id": "680c1fd7-0620-4468-88c5-64da85e54e01",
+      "id": "67578923-6e66-5b0a-88d8-56db9023bc59",
       "name": "KI-Antwort lesen"
     },
     {
@@ -360,7 +360,7 @@
         900,
         80
       ],
-      "id": "5184a8a3-e7a8-477e-89f1-c661eac43c42",
+      "id": "11248b1e-537d-5f2b-9f6d-fb050026bd76",
       "name": "Rechnung prüfen"
     },
     {
@@ -385,7 +385,7 @@
         1120,
         80
       ],
-      "id": "8845ec0f-f798-4d3c-80a7-2b652aa4fb81",
+      "id": "2d36ef9d-57f0-5c0c-ae05-1e69ff767a1e",
       "name": "Original archivieren",
       "credentials": {
         "googleDriveOAuth2Api": {
@@ -404,7 +404,7 @@
         1340,
         80
       ],
-      "id": "3e0274e5-666d-48b2-ae70-4ee90c456d2f",
+      "id": "1255592a-6142-5121-bcca-e17c5498740e",
       "name": "Zeile vorbereiten"
     },
     {
@@ -436,7 +436,7 @@
         1560,
         80
       ],
-      "id": "840a93b9-f050-42c3-bf72-826985a8e6bb",
+      "id": "a1aa8a0c-35c9-5c8b-993d-4f6f64d6b0ce",
       "name": "Ins Rechnungsbuch",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -484,7 +484,7 @@
         1780,
         80
       ],
-      "id": "b5f40c28-24f0-4b4a-b8b7-840559d4463a",
+      "id": "cb353647-d012-5f90-a5e6-1f910a6e8e82",
       "name": "Telegram: Freigabe anfragen",
       "credentials": {
         "telegramApi": {
@@ -503,7 +503,7 @@
         -200,
         480
       ],
-      "id": "ade5dd0c-1f9d-4af6-9192-2765f462c0f5",
+      "id": "b9ad9426-77c5-5f44-9d4e-28cae6bbf29c",
       "name": "Freigabe prüfen"
     },
     {
@@ -517,7 +517,7 @@
           },
           "conditions": [
             {
-              "id": "ef47bb69-6934-4485-afc7-57539e660523",
+              "id": "75662721-ae98-5ae7-ba29-298a09495006",
               "leftValue": "={{ $json.ID ? 'yes' : 'no' }}",
               "rightValue": "yes",
               "operator": {
@@ -536,7 +536,7 @@
         20,
         480
       ],
-      "id": "ab349936-5fa0-4b44-831c-a283e8072918",
+      "id": "3debab16-4b68-5bf6-aaf0-81850517a96a",
       "name": "Gültig?"
     },
     {
@@ -570,7 +570,7 @@
         240,
         400
       ],
-      "id": "bae578f3-abc2-4d67-8b9d-22ade7685d34",
+      "id": "822308dc-4c84-53a0-8da6-5d5a02c2535d",
       "name": "Status eintragen",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -589,7 +589,7 @@
         460,
         400
       ],
-      "id": "f4956fa6-17e6-4e6f-b8d7-855c798cc1f5",
+      "id": "70a06857-6a77-5580-acf5-d6b0fc5ac653",
       "name": "Seite: Erledigt"
     },
     {
@@ -602,7 +602,7 @@
         240,
         560
       ],
-      "id": "9d50ed11-277b-4d47-b503-02412f87a55d",
+      "id": "b65f3d84-66ae-5438-adbd-d94b2cfe95f3",
       "name": "Seite: Ungültig"
     },
     {
@@ -626,7 +626,7 @@
         -200,
         760
       ],
-      "id": "3db1efbf-0065-4a78-8f6f-6c8807b6a81c",
+      "id": "3ad01522-8af2-5f05-b5da-e7c3b61322a4",
       "name": "Rechnungsbuch lesen",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -645,7 +645,7 @@
         20,
         760
       ],
-      "id": "4197e0b3-6b71-477f-b0f3-f75202f1ee94",
+      "id": "f2b02904-08e0-5519-a347-5fdfc2844676",
       "name": "Fällige finden"
     },
     {
@@ -664,7 +664,7 @@
         240,
         760
       ],
-      "id": "98472759-f948-464d-bb0a-fbb818a02a35",
+      "id": "5bc63374-18ca-5f50-8250-fa76cb9d4125",
       "name": "Telegram: Erinnerung",
       "credentials": {
         "telegramApi": {
@@ -694,7 +694,7 @@
         -200,
         980
       ],
-      "id": "912b727b-8943-46d8-8aee-22423ad6a64c",
+      "id": "abb10fb3-37e4-51c6-b166-b0d12ced5127",
       "name": "Rechnungsbuch lesen (Export)",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -713,7 +713,7 @@
         20,
         980
       ],
-      "id": "00ed5f01-3a54-4c31-9252-771c382cc0f0",
+      "id": "63cdcce6-9b7b-5841-acda-d708970fb848",
       "name": "Export-CSV bauen"
     },
     {
@@ -732,7 +732,7 @@
         240,
         980
       ],
-      "id": "2d2b642c-8124-4efc-863c-f44a72f0d33f",
+      "id": "61387c22-dde2-5f5a-aee9-f54a5cafa5d1",
       "name": "Telegram: CSV senden",
       "credentials": {
         "telegramApi": {
@@ -751,7 +751,7 @@
         460,
         980
       ],
-      "id": "5ece4330-a367-4527-b78a-41c02c7d0d13",
+      "id": "c1451d5b-7e63-5bca-a80b-313fbfe7f542",
       "name": "Als exportiert markieren"
     },
     {
@@ -785,7 +785,7 @@
         680,
         980
       ],
-      "id": "3ccf5b0b-ed5b-42a8-82d1-c4ec3d46be9a",
+      "id": "0e88c07d-c9f1-580d-ae50-504a412e0c81",
       "name": "Exportiert eintragen",
       "credentials": {
         "googleSheetsOAuth2Api": {
