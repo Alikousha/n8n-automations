@@ -142,3 +142,13 @@ test('other cities: a holiday added in Settings is refused and listed for the AI
   assert.match(chat(cologne).practiceText, /Holidays in the next 8 weeks: none/);
   assert.match(chat(source).practiceText, /2027-03-08 \(Frauentag/); // last day of the 8 weeks
 });
+
+test('other cities: the system message has no fixed city, every practice value comes from Settings', () => {
+  const { nodes } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'workflow.json'), 'utf8'));
+  const { systemMessage } = nodes.find(n => n.name === 'AI Receptionist').parameters.options;
+  assert.doesNotMatch(systemMessage.replaceAll('Europe/Berlin', ''), /Berlin/);
+  const { practice } = settingsNode({ all: () => [{ json: { chatInput: 'Hallo' } }] }, DateTime)[0].json.settings;
+  const used = [...systemMessage.matchAll(/settings\.practice\.(\w+)/g)].map(m => m[1]);
+  assert.ok(used.includes('city') && used.includes('emergencyService'));
+  for (const key of used) assert.ok(practice[key], `Settings has practice.${key}`);
+});

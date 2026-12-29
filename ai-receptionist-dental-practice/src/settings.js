@@ -7,7 +7,10 @@ const settings = {
     name: 'Zahnarztpraxis Dr. Weber',
     dentist: 'Dr. Anna Weber',
     address: 'Musterstraße 12, 10115 Berlin',
-    phone: '030 0000000'
+    phone: '030 0000000',
+    city: 'Berlin',
+    // Who helps in the evening, at night, on weekends and holidays. The AI says this to patients in pain.
+    emergencyService: 'the Berlin dental emergency service (zahnärztlicher Notdienst Berlin)'
   },
   timezone: 'Europe/Berlin',
 

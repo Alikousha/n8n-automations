@@ -11,6 +11,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Changed
 
+- **ai-receptionist-dental-practice:** city and dental emergency service are now in the Settings node (`practice.city`, `practice.emergencyService`) instead of the AI prompt, so another city needs only one node. 1 new unit test.
 - **e-rechnung-autopilot:** `src/build.py` gives every node the same id on every build, so a rebuild only shows real changes in git. The output path is now optional.
 
 ### Fixed

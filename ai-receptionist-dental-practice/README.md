@@ -81,15 +81,15 @@ flowchart TD
 3. **Settings node:** set `toolUrl` to `https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH/tools`, set `toolSecret` to a long random string, and adjust the practice data, opening hours, holidays and appointment types.
 4. **Webhook node** *Booking Tools*: set the same path as in `toolUrl`.
 5. **Activate** the workflow and open the chat URL from the *Patient Chat* node.
-6. Outside Berlin, change the public holidays and two prompt lines: see [Other cities](#other-cities).
+6. Outside Berlin, change the city, the emergency service and the public holidays in the Settings node: see [Other cities](#other-cities).
 7. Test: opening hours question, FAQ, booking on a weekday, booking on a weekend or holiday (must be refused), double booking (must be refused), and a pain message (must create a callback note).
 
 ## Other cities
 
-The demo practice is in Berlin. For another German city:
+The demo practice is in Berlin. For another German city, edit only the **Settings node**:
 
-1. **Settings node → `closedDays`:** remove `2027-03-08` (Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern) and add the days of your state from the table. One line per day, for example `'2027-05-27': 'Fronleichnam / Corpus Christi',`. The booking code refuses these days and tells the patient the reason.
-2. **AI Receptionist node → system message:** change "a dental practice in Berlin" and the Berlin dental emergency service under *EMERGENCY / PAIN*.
+1. **`closedDays`:** remove `2027-03-08` (Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern) and add the days of your state from the table. One line per day, for example `'2027-05-27': 'Fronleichnam / Corpus Christi',`. The booking code refuses these days and tells the patient the reason.
+2. **`practice`:** set `address`, `phone`, `city` and `emergencyService` (who helps patients in pain when the practice is closed). The AI prompt reads all of them from here.
 3. **Every year:** add the new dates. A date that is not in the list counts as a normal working day.
 
 These nine days are holidays in every state and most are already in the list: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. Extra days in 2027:
@@ -115,7 +115,7 @@ In 2027, 15 Aug, 3 Oct, 31 Oct and 26 Dec are Sundays and 1 May and 25 Dec are S
 
 ## Tests
 
-The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Thirteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks and the holiday list the AI sees. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Fourteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks, the holiday list the AI sees, and a prompt without a fixed city. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
 
 ```bash
 npm install --no-save luxon@3
