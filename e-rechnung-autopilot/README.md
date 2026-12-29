@@ -25,6 +25,7 @@ The E-Rechnung Autopilot does this automatically:
 - **Archives the unchanged original** in Google Drive (retention requirement) and writes one row per invoice into a Google Sheet ("Rechnungseingangsbuch").
 - **Asks for approval in Telegram** with one-time, token-protected approve/reject links.
 - **Reminds daily** about Skonto deadlines and due dates, and **exports a DATEV-style booking CSV** every month. Credit notes (type 381) are booked the other way round (`H`) and never reminded as payments. Supplier texts that look like spreadsheet formulas are made harmless in the CSV.
+- **Knows paid invoices:** after paying, change the *Status* in the sheet from `Freigegeben` to `Bezahlt`. The reminders stop, and the invoice is still in the next export.
 
 Result: invoice processing goes from minutes of manual typing per invoice to a single tap in Telegram, with every check documented in the sheet.
 
@@ -79,7 +80,7 @@ Run the tests locally:
 
 ```bash
 node --test src/core.test.js         # 12 unit tests (parser + checks), also run in CI
-node --test src/nodes.test.js        # 10 unit tests (approval, reminders, export), also run in CI
+node --test src/nodes.test.js        # 11 unit tests (approval, reminders, export), also run in CI
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices
@@ -132,6 +133,6 @@ python3 build.py                    # rebuild ../workflow.json from source
 
 ### Was geprüft wird
 
-Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 12 Unit-Tests abgedeckt (`node --test src/core.test.js`), Freigabe, Erinnerungen und Export mit 10 weiteren (`src/nodes.test.js`). Beide laufen auch in der CI. Gutschriften (Typ 381) werden im Export mit `H` gebucht.
+Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 12 Unit-Tests abgedeckt (`node --test src/core.test.js`), Freigabe, Erinnerungen und Export mit 11 weiteren (`src/nodes.test.js`). Beide laufen auch in der CI. Gutschriften (Typ 381) werden im Export mit `H` gebucht. Nach der Zahlung den *Status* im Sheet von `Freigegeben` auf `Bezahlt` ändern: Die Erinnerungen enden, exportiert wird die Rechnung trotzdem.
 
 [↑ English](#e-rechnung-autopilot)

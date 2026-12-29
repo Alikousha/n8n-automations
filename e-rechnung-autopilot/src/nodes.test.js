@@ -84,6 +84,13 @@ test('export: only approved invoices that were not exported before', async () =>
   assert.deepEqual(await run('build_export.js', rest), []);
 });
 
+test('paid invoices: no reminder any more, but still exported once', async () => {
+  const paid = ['Bezahlt', 'bezahlt '].map((Status, i) => row({ ID: `ER-${i + 1}`, Status, 'Fällig am': '2026-11-01', 'Skonto %': 2, 'Skonto bis': '2026-11-10' }));
+  assert.deepEqual(await run('due_soon.js', paid), []);
+  assert.deepEqual((await run('build_export.js', paid))[0].json.ids, ['ER-1', 'ER-2']);
+  assert.deepEqual(await run('build_export.js', paid.map(r => ({ ...r, Exportiert: '2026-11-01' }))), []);
+});
+
 test('export: credit notes are booked as H with a positive amount', async () => {
   const out = await run('build_export.js', [
     row({ Brutto: 200 }),

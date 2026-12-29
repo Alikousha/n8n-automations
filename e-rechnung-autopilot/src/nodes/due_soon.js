@@ -12,7 +12,7 @@ const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const skonto = [], due = [], waiting = [];
 for (const { json: r } of $input.all()) {
   const st = r['Status'];
-  const toPay = st === 'Freigegeben' && !/Gutschrift/.test(r['Format'] || ''); // a credit note is not paid
+  const toPay = st === 'Freigegeben' && !/Gutschrift/.test(r['Format'] || ''); // a credit note is not paid; status "Bezahlt" = already paid
   if (toPay && r['Skonto bis'] && r['Skonto bis'] >= today && r['Skonto bis'] <= limit) {
     const save = toNum(r['Brutto']) * toNum(r['Skonto %']) / 100;
     skonto.push(`💰 ${esc(r['Lieferant'])}: bis ${deDate(r['Skonto bis'])} zahlen → ${deMoney(save)} sparen`);

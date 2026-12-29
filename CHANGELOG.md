@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Added
+
+- **e-rechnung-autopilot:** status `Bezahlt` in the Google Sheet. Paid invoices get no more due-date reminders but are still exported, with 1 new unit test.
+
 ### Changed
 
 - **e-rechnung-autopilot:** `src/build.py` gives every node the same id on every build, so a rebuild only shows real changes in git. The output path is now optional.

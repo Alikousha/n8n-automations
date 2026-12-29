@@ -1,7 +1,9 @@
-// Approved and not yet exported invoices → DATEV-style booking CSV (simplified; check the format with your tax advisor).
+// Approved or paid, not yet exported invoices → DATEV-style booking CSV (simplified; check the format with your tax advisor).
 const s = $('Settings').first().json.settings;
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-const rows = $input.all().map(i => i.json).filter(r => r['Status'] === 'Freigegeben' && !r['Exportiert']);
+// "Bezahlt" is typed into the sheet by hand after paying, so spaces and capitals do not matter.
+const isBooked = st => ['freigegeben', 'bezahlt'].includes(String(st ?? '').trim().toLowerCase());
+const rows = $input.all().map(i => i.json).filter(r => isBooked(r['Status']) && !r['Exportiert']);
 if (!rows.length) return [];
 
 const toNum = v => (typeof v === 'number' ? v : String(v ?? '').includes(',') ? Number(String(v).replace(/\./g, '').replace(',', '.')) : Number(v));
