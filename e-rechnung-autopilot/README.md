@@ -74,13 +74,13 @@ flowchart TD
 | `workflow.json` | Importable n8n workflow (sanitized) |
 | `sheet-header.csv` | Header row for the Google Sheet (25 columns) |
 | `src/` | Source of all Code nodes, the build script that generates `workflow.json`, and local tests |
-| `test-invoices/` | 5 fictional invoices: XRechnung UBL, XRechnung CII with a sum error, ZUGFeRD, plain PDF, duplicate |
+| `test-invoices/` | 7 fictional files: XRechnung UBL, XRechnung CII with a sum error, ZUGFeRD, plain PDF, duplicate, and two credit notes (UBL and CII) |
 
 Run the tests locally:
 
 ```bash
-node --test src/core.test.js         # 12 unit tests (parser + checks), also run in CI
-node --test src/nodes.test.js        # 11 unit tests (approval, reminders, export), also run in CI
+node --test src/core.test.js         # 13 unit tests (parser + checks), also run in CI
+node --test src/nodes.test.js        # 12 unit tests (approval, reminders, export), also run in CI
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices
@@ -133,6 +133,6 @@ python3 build.py                    # rebuild ../workflow.json from source
 
 ### Was geprüft wird
 
-Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 12 Unit-Tests abgedeckt (`node --test src/core.test.js`), Freigabe, Erinnerungen und Export mit 11 weiteren (`src/nodes.test.js`). Beide laufen auch in der CI. Gutschriften (Typ 381) werden im Export mit `H` gebucht. Nach der Zahlung den *Status* im Sheet von `Freigegeben` auf `Bezahlt` ändern: Die Erinnerungen enden, exportiert wird die Rechnung trotzdem.
+Positionen gegen Nettosumme, Netto + USt = Brutto, USt-Berechnung je Steuersatz, ungewöhnliche Steuersätze, IBAN-Prüfziffer, Format der USt-IdNr., Pflichtangaben (Rechnungsnummer, Datum, Lieferant, Steuernummer/USt-IdNr., Bruttobetrag), richtiger Rechnungsempfänger, Datum in der Zukunft, Fälligkeit, Gutschriften und Dubletten. Alle Prüfungen sind mit 13 Unit-Tests abgedeckt (`node --test src/core.test.js`), Freigabe, Erinnerungen und Export mit 12 weiteren (`src/nodes.test.js`). Beide laufen auch in der CI. Gutschriften (Typ 381) werden im Export mit `H` gebucht. Nach der Zahlung den *Status* im Sheet von `Freigegeben` auf `Bezahlt` ändern: Die Erinnerungen enden, exportiert wird die Rechnung trotzdem.
 
 [↑ English](#e-rechnung-autopilot)

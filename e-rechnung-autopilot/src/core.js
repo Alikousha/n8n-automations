@@ -259,14 +259,15 @@ function checkInvoice(inv, opts) {
     if (b.rate != null && ![0, 7, 19].includes(b.rate)) add('warning', 'VAT_RATE', `Ungewöhnlicher Steuersatz ${b.rate} % (DE: 19 % / 7 % / 0 %).`);
   });
   if (inv.seller?.vatId && !vatIdValid(inv.seller.vatId)) add('error', 'VAT_ID', `USt-IdNr. „${inv.seller.vatId}“ hat ein ungültiges Format.`);
-  if (!inv.iban) add('warning', 'NO_IBAN', 'Keine IBAN angegeben.');
+  const credit = inv.typeCode === '381'; // the supplier pays us, so no IBAN and no due date are needed
+  if (!inv.iban) credit || add('warning', 'NO_IBAN', 'Keine IBAN angegeben.');
   else if (!ibanValid(inv.iban)) add('error', 'IBAN', `IBAN ${inv.iban} ist ungültig (Prüfziffer falsch).`);
   if (opts.buyerName && inv.buyer?.name && !inv.buyer.name.toLowerCase().includes(opts.buyerName.toLowerCase().split(' ')[0]))
     add('warning', 'BUYER', `Rechnungsempfänger „${inv.buyer.name}“ ist nicht ${opts.buyerName}.`);
   if (today) {
     if (inv.issueDate && inv.issueDate > today) add('warning', 'FUTURE', 'Rechnungsdatum liegt in der Zukunft.');
-    if (!inv.dueDate) add('warning', 'NO_DUE', 'Kein Fälligkeitsdatum angegeben.');
-    else if (inv.dueDate < today) add('warning', 'OVERDUE', `Bereits fällig seit ${inv.dueDate}.`);
+    if (!inv.dueDate) credit || add('warning', 'NO_DUE', 'Kein Fälligkeitsdatum angegeben.');
+    else if (inv.dueDate < today && !credit) add('warning', 'OVERDUE', `Bereits fällig seit ${inv.dueDate}.`);
   }
   return out;
 }

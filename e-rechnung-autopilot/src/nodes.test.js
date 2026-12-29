@@ -143,3 +143,14 @@ test('check: credit note is marked in the register, the same invoice twice is st
   assert.equal(second.row.Status, 'Prüfen');
   assert.match(second.row['Prüfung'], /Doppelt/);
 });
+
+test('credit note files: from the XML to the register to the export as H', async () => {
+  const dir = path.join(__dirname, '..', 'test-invoices');
+  const { readXmlInvoice } = require('./core.js');
+  const items = fs.readdirSync(dir).filter(f => f.includes('CREDIT-NOTE')).sort().map(fileName => (
+    { settings, invoice: readXmlInvoice(fs.readFileSync(path.join(dir, fileName), 'utf8')), fileName, fileType: 'xml', readBy: 'Code (exakt)' }));
+  const rows = (await run('check_invoice.js', items, { withCore: true })).map(i => i.json.row);
+  assert.deepEqual(rows.map(r => r.Status), ['Wartet auf Freigabe', 'Wartet auf Freigabe']);
+  const out = await run('build_export.js', rows.map(r => ({ ...r, Status: 'Freigegeben' })));
+  assert.deepEqual(csvRows(out).map(r => r.slice(0, 2)), [['106,51', 'H'], ['53,55', 'H']]);
+});

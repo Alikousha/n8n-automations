@@ -72,32 +72,46 @@ const INVOICES = {
   },
 };
 
+// Credit notes (type 381) for a part of the invoices above: positive amounts, no IBAN and no due date.
+INVOICES.schneiderCredit = {
+  ...INVOICES.schneider, number: 'GS-2026-0031', issue: '2026-11-06', due: '', credits: INVOICES.schneider,
+  terms: 'Rückgabe 1 Toner. Der Betrag wird mit der nächsten Rechnung verrechnet.', skontoCode: '',
+  lines: [{ name: 'Toner HP 59A schwarz (Rückgabe)', qty: 1, unit: 'H87', price: 89.5 }],
+};
+INVOICES.weberCredit = {
+  ...INVOICES.weber, number: 'DW-G-1042', issue: '2026-11-08', due: '', credits: INVOICES.weber,
+  terms: 'Fehldruck Visitenkarten. Der Betrag wird mit der nächsten Rechnung verrechnet.', skontoCode: '',
+  lines: [{ name: 'Visitenkarten, 350 g, matt (Fehldruck)', qty: 500, unit: 'H87', price: 0.09 }],
+};
+
 // ------------------------------------------------------------------ XRechnung UBL
 function ubl(inv) {
   const t = totals(inv);
+  const doc = inv.credits ? 'CreditNote' : 'Invoice', qty = inv.credits ? 'CreditedQuantity' : 'InvoicedQuantity';
   const lines = t.lines.map((l, i) => `
-  <cac:InvoiceLine>
+  <cac:${doc}Line>
     <cbc:ID>${i + 1}</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="${l.unit}">${l.qty}</cbc:InvoicedQuantity>
+    <cbc:${qty} unitCode="${l.unit}">${l.qty}</cbc:${qty}>
     <cbc:LineExtensionAmount currencyID="EUR">${f2(l.net)}</cbc:LineExtensionAmount>
     <cac:Item>
       <cbc:Name>${l.name}</cbc:Name>
       <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${inv.rate}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
     </cac:Item>
     <cac:Price><cbc:PriceAmount currencyID="EUR">${l.price}</cbc:PriceAmount></cac:Price>
-  </cac:InvoiceLine>`).join('');
+  </cac:${doc}Line>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+<ubl:${doc} xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:${doc}-2"
   xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
   xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
   <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
   <cbc:ID>${inv.number}</cbc:ID>
-  <cbc:IssueDate>${inv.issue}</cbc:IssueDate>
-  <cbc:DueDate>${inv.due}</cbc:DueDate>
-  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:IssueDate>${inv.issue}</cbc:IssueDate>${inv.due ? `
+  <cbc:DueDate>${inv.due}</cbc:DueDate>` : ''}
+  <cbc:${doc}TypeCode>${inv.credits ? 381 : 380}</cbc:${doc}TypeCode>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
-  <cbc:BuyerReference>${BUYER.ref}</cbc:BuyerReference>
+  <cbc:BuyerReference>${BUYER.ref}</cbc:BuyerReference>${inv.credits ? `
+  <cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>${inv.credits.number}</cbc:ID><cbc:IssueDate>${inv.credits.issue}</cbc:IssueDate></cac:InvoiceDocumentReference></cac:BillingReference>` : ''}
   <cac:AccountingSupplierParty><cac:Party>
     <cac:PostalAddress><cbc:StreetName>${inv.seller.street}</cbc:StreetName><cbc:CityName>${inv.seller.city}</cbc:CityName><cbc:PostalZone>${inv.seller.postcode}</cbc:PostalZone><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
     <cac:PartyTaxScheme><cbc:CompanyID>${inv.seller.vatId}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
@@ -107,7 +121,7 @@ function ubl(inv) {
     <cac:PostalAddress><cbc:StreetName>${BUYER.street}</cbc:StreetName><cbc:CityName>${BUYER.city}</cbc:CityName><cbc:PostalZone>${BUYER.postcode}</cbc:PostalZone><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
     <cac:PartyLegalEntity><cbc:RegistrationName>${BUYER.name}</cbc:RegistrationName></cac:PartyLegalEntity>
   </cac:Party></cac:AccountingCustomerParty>
-  <cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>${inv.iban}</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>
+  <cac:PaymentMeans>${inv.credits ? '<cbc:PaymentMeansCode>97</cbc:PaymentMeansCode>' : `<cbc:PaymentMeansCode>58</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>${inv.iban}</cbc:ID></cac:PayeeFinancialAccount>`}</cac:PaymentMeans>
   <cac:PaymentTerms><cbc:Note>${inv.skontoCode ? inv.skontoCode + '\n' : ''}${inv.terms}</cbc:Note></cac:PaymentTerms>
   <cac:TaxTotal>
     <cbc:TaxAmount currencyID="EUR">${f2(t.vat)}</cbc:TaxAmount>
@@ -120,7 +134,7 @@ function ubl(inv) {
     <cbc:TaxInclusiveAmount currencyID="EUR">${f2(t.gross)}</cbc:TaxInclusiveAmount>
     <cbc:PayableAmount currencyID="EUR">${f2(t.gross)}</cbc:PayableAmount>
   </cac:LegalMonetaryTotal>${lines}
-</ubl:Invoice>
+</ubl:${doc}>
 `;
 }
 
@@ -151,7 +165,7 @@ function cii(inv, profile) {
   </rsm:ExchangedDocumentContext>
   <rsm:ExchangedDocument>
     <ram:ID>${inv.number}</ram:ID>
-    <ram:TypeCode>380</ram:TypeCode>
+    <ram:TypeCode>${inv.credits ? 381 : 380}</ram:TypeCode>
     <ram:IssueDateTime><udt:DateTimeString format="102">${d102(inv.issue)}</udt:DateTimeString></ram:IssueDateTime>
   </rsm:ExchangedDocument>
   <rsm:SupplyChainTradeTransaction>${lines}
@@ -170,11 +184,11 @@ function cii(inv, profile) {
     <ram:ApplicableHeaderTradeDelivery/>
     <ram:ApplicableHeaderTradeSettlement>
       <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
-      <ram:SpecifiedTradeSettlementPaymentMeans><ram:TypeCode>58</ram:TypeCode><ram:PayeePartyCreditorFinancialAccount><ram:IBANID>${inv.iban}</ram:IBANID></ram:PayeePartyCreditorFinancialAccount></ram:SpecifiedTradeSettlementPaymentMeans>
+      <ram:SpecifiedTradeSettlementPaymentMeans>${inv.credits ? '<ram:TypeCode>97</ram:TypeCode>' : `<ram:TypeCode>58</ram:TypeCode><ram:PayeePartyCreditorFinancialAccount><ram:IBANID>${inv.iban}</ram:IBANID></ram:PayeePartyCreditorFinancialAccount>`}</ram:SpecifiedTradeSettlementPaymentMeans>
       <ram:ApplicableTradeTax><ram:CalculatedAmount>${f2(vat)}</ram:CalculatedAmount><ram:TypeCode>VAT</ram:TypeCode><ram:BasisAmount>${f2(net)}</ram:BasisAmount><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>${inv.rate}</ram:RateApplicablePercent></ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>${inv.skontoCode ? inv.skontoCode + '\n' : ''}${inv.terms}</ram:Description>
-        <ram:DueDateDateTime><udt:DateTimeString format="102">${d102(inv.due)}</udt:DateTimeString></ram:DueDateDateTime>
+        <ram:Description>${inv.skontoCode ? inv.skontoCode + '\n' : ''}${inv.terms}</ram:Description>${inv.due ? `
+        <ram:DueDateDateTime><udt:DateTimeString format="102">${d102(inv.due)}</udt:DateTimeString></ram:DueDateDateTime>` : ''}
       </ram:SpecifiedTradePaymentTerms>
       <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
         <ram:LineTotalAmount>${f2(net)}</ram:LineTotalAmount>
@@ -182,7 +196,8 @@ function cii(inv, profile) {
         <ram:TaxTotalAmount currencyID="EUR">${f2(vat)}</ram:TaxTotalAmount>
         <ram:GrandTotalAmount>${f2(gross)}</ram:GrandTotalAmount>
         <ram:DuePayableAmount>${f2(gross)}</ram:DuePayableAmount>
-      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>${inv.credits ? `
+      <ram:InvoiceReferencedDocument><ram:IssuerAssignedID>${inv.credits.number}</ram:IssuerAssignedID></ram:InvoiceReferencedDocument>` : ''}
     </ram:ApplicableHeaderTradeSettlement>
   </rsm:SupplyChainTradeTransaction>
 </rsm:CrossIndustryInvoice>
@@ -250,5 +265,7 @@ async function pdf(inv, xml) {
   w('03_ZUGFeRD_Druckerei-Weber_DW-55213.pdf', await pdf(INVOICES.weber, cii(INVOICES.weber, 'urn:cen.eu:en16931:2017')));
   w('04_PDF-only_Cafe-Lindner_2026-311.pdf', await pdf(INVOICES.lindner, null));
   w('05_DUPLICATE_Buerobedarf-Schneider_RE-2026-1147.xml', ubl(INVOICES.schneider));
+  w('06_CREDIT-NOTE-UBL_Buerobedarf-Schneider_GS-2026-0031.xml', ubl(INVOICES.schneiderCredit));
+  w('07_CREDIT-NOTE-CII_Druckerei-Weber_DW-G-1042.xml', cii(INVOICES.weberCredit, 'urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0'));
   console.log('ok');
 })();

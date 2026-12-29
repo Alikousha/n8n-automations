@@ -7,10 +7,15 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Added
 
 - **e-rechnung-autopilot:** status `Bezahlt` in the Google Sheet. Paid invoices get no more due-date reminders but are still exported, with 1 new unit test.
+- **e-rechnung-autopilot:** two fictional credit notes (UBL and CII) in `test-invoices/`, used by 2 new unit tests from the XML to the export.
 
 ### Changed
 
 - **e-rechnung-autopilot:** `src/build.py` gives every node the same id on every build, so a rebuild only shows real changes in git. The output path is now optional.
+
+### Fixed
+
+- **e-rechnung-autopilot:** credit notes got warnings about a missing IBAN and due date, although the supplier is the one who pays. Both warnings now only appear for invoices.
 
 ## [1.4.0] – 2026-12-28
 

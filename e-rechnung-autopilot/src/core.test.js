@@ -127,3 +127,16 @@ test('XRechnung UBL credit note: type, lines and due date are read', () => {
   assert.ok(inv.lines.every(l => l.qty > 0));
   assert.deepEqual(codes(inv), ['CREDIT_NOTE']);
 });
+
+test('credit note files (UBL and CII): read completely, no warning about a missing IBAN or due date', () => {
+  const ubl = core.readXmlInvoice(read('06_CREDIT-NOTE-UBL_Buerobedarf-Schneider_GS-2026-0031.xml').toString('utf8'));
+  const cii = core.readXmlInvoice(read('07_CREDIT-NOTE-CII_Druckerei-Weber_DW-G-1042.xml').toString('utf8'));
+  assert.deepEqual([ubl.format, ubl.invoiceNumber, ubl.net, ubl.vat, ubl.gross], ['XRechnung (UBL)', 'GS-2026-0031', 89.5, 17.01, 106.51]);
+  assert.deepEqual([cii.format, cii.invoiceNumber, cii.net, cii.vat, cii.gross], ['XRechnung (CII)', 'DW-G-1042', 45, 8.55, 53.55]);
+  for (const inv of [ubl, cii]) {
+    assert.equal(inv.typeCode, '381');
+    assert.equal(inv.lines.length, 1);
+    assert.deepEqual(codes(inv), ['CREDIT_NOTE']);
+    assert.deepEqual(codes({ ...inv, typeCode: '380' }), ['NO_IBAN', 'NO_DUE'], 'a normal invoice still gets both warnings');
+  }
+});
