@@ -8,6 +8,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - **e-rechnung-autopilot:** status `Bezahlt` in the Google Sheet. Paid invoices get no more due-date reminders but are still exported, with 1 new unit test.
 - **e-rechnung-autopilot:** two fictional credit notes (UBL and CII) in `test-invoices/`, used by 2 new unit tests from the XML to the export.
+- **bewerbungs-copilot:** 8 unit tests in CI for the job filter before the AI (title, region, duplicates, limits per company and per run).
 
 ### Changed
 
@@ -17,6 +18,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- **bewerbungs-copilot:** the job filter deleted every bracket that starts with m, w, d, f or x, not only "(m/w/d)". "Remote (Deutschland)" and "Office (Düsseldorf)" were dropped as outside the region, and "IT Administrator (Windows)" and "(M365)" at one company counted as the same job. Only real gender notes are ignored now.
 - **e-rechnung-autopilot:** credit notes got warnings about a missing IBAN and due date, although the supplier is the one who pays. Both warnings now only appear for invoices.
 
 ## [1.4.0] – 2026-12-28

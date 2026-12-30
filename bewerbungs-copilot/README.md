@@ -82,6 +82,7 @@ flowchart TD
 | `sheet-header-jobs.csv` | Header row for the `Jobs` tab |
 | `src/honesty_guard.js` | The honesty guard (part of the node *Entwurf prüfen*), with tests and `build.py` |
 | `src/score_rules.test.js` | Tests for the hard score rules in the node *Bewertung lesen* |
+| `src/job_filter.test.js` | Tests for the filter before the AI in the node *Jobs filtern* |
 
 ## Setup
 
@@ -101,9 +102,12 @@ The honesty guard lives in [`src/honesty_guard.js`](src/honesty_guard.js) and is
 ```bash
 node --test bewerbungs-copilot/src/honesty_guard.test.js
 node --test bewerbungs-copilot/src/score_rules.test.js
+node --test bewerbungs-copilot/src/job_filter.test.js
 ```
 
 Eight more tests check the hard score rules in the node *Bewertung lesen*: German level, security clearance and citizenship, region, years of experience, and that an email address invented by the AI is never used.
+
+Another eight run the node *Jobs filtern*, which decides what the AI sees at all: title words, region and remote jobs, excluded companies, old ads, duplicates from several portals, the limits per company and per run, and links you send yourself.
 
 The guard is a pattern check for numbers, known tools and job titles. It does not catch every wrong sentence, so read each draft before you approve it.
 
