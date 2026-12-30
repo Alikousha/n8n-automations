@@ -31,23 +31,18 @@ const settings = {
     5: [['08:00', '14:00']]
   },
 
-  // Closed days: Berlin public holidays + practice holiday.
-  // Other city? Remove 8 March and add the holidays of your state, one line per day (list for 2027: README → "Other cities").
+  // Closed days: practice holiday + the extra holiday of Berlin. The nine public holidays that all German
+  // states share are calculated below for every year, so they are not in this list.
+  // Other city? Remove 8 March and add the extra holidays of your state, one line per day (list for 2027: README → "Other cities").
+  // Open on a shared holiday? Add the date with false, for example '2027-10-03': false.
   closedDays: {
     '2026-12-24': 'Praxisurlaub / practice holiday',
-    '2026-12-25': '1. Weihnachtstag / Christmas Day',
-    '2026-12-26': '2. Weihnachtstag / Boxing Day',
     '2026-12-28': 'Praxisurlaub / practice holiday',
     '2026-12-29': 'Praxisurlaub / practice holiday',
     '2026-12-30': 'Praxisurlaub / practice holiday',
     '2026-12-31': 'Praxisurlaub / practice holiday',
-    '2027-01-01': 'Neujahr / New Year',
     '2027-03-08': 'Frauentag (Berlin) / Women\'s Day',
-    '2027-03-26': 'Karfreitag / Good Friday',
-    '2027-03-29': 'Ostermontag / Easter Monday',
-    '2027-05-01': 'Tag der Arbeit / Labour Day',
-    '2027-05-06': 'Christi Himmelfahrt / Ascension Day',
-    '2027-05-17': 'Pfingstmontag / Whit Monday'
+    '2028-03-08': 'Frauentag (Berlin) / Women\'s Day'
   },
 
   // Appointments the AI may book.
@@ -79,6 +74,28 @@ const settings = {
 
 const tz = settings.timezone;
 const now = DateTime.now().setZone(tz);
+
+// The nine public holidays of all German states. Five of them move with Easter (Gregorian calendar).
+function sharedHolidays(year) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const easter = DateTime.fromObject({ year, month: Math.floor(n / 31), day: (n % 31) + 1 }, { zone: tz });
+  const fromEaster = days => easter.plus({ days }).toISODate();
+  return {
+    [`${year}-01-01`]: 'Neujahr / New Year',
+    [fromEaster(-2)]: 'Karfreitag / Good Friday',
+    [fromEaster(1)]: 'Ostermontag / Easter Monday',
+    [`${year}-05-01`]: 'Tag der Arbeit / Labour Day',
+    [fromEaster(39)]: 'Christi Himmelfahrt / Ascension Day',
+    [fromEaster(50)]: 'Pfingstmontag / Whit Monday',
+    [`${year}-10-03`]: 'Tag der Deutschen Einheit / Day of German Unity',
+    [`${year}-12-25`]: '1. Weihnachtstag / Christmas Day',
+    [`${year}-12-26`]: '2. Weihnachtstag / Boxing Day'
+  };
+}
+settings.closedDays = { ...sharedHolidays(now.year), ...sharedHolidays(now.year + 1), ...settings.closedDays }; // your own list wins
 const out = [];
 
 for (const item of $input.all()) {
@@ -102,7 +119,7 @@ for (const item of $input.all()) {
 
     // Closed days within the booking horizon, so the AI also knows holidays after the date table ends.
     const today = now.toISODate(), last = now.plus({ weeks: settings.maxWeeksAhead }).toISODate();
-    const closedSoon = Object.entries(settings.closedDays).filter(([iso]) => iso >= today && iso <= last).map(([iso, why]) => `${iso} (${why})`);
+    const closedSoon = Object.entries(settings.closedDays).filter(([iso, why]) => why && iso >= today && iso <= last).sort().map(([iso, why]) => `${iso} (${why})`);
 
     const p = settings.practice;
     const dayNames = { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri' };

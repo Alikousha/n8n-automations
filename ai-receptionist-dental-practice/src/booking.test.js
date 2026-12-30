@@ -152,3 +152,25 @@ test('other cities: the system message has no fixed city, every practice value c
   assert.ok(used.includes('city') && used.includes('emergencyService'));
   for (const key of used) assert.ok(practice[key], `Settings has practice.${key}`);
 });
+
+test('shared holidays are calculated for every year, the list in Settings wins', () => {
+  const settingsAt = iso => { setNow(iso); return settingsNode({ all: () => [{ json: { chatInput: 'Hallo' } }] }, DateTime)[0].json; };
+  const { closedDays } = settingsAt('2027-06-01T09:00').settings;
+  const official = { // Good Friday, Easter Monday, Ascension Day, Whit Monday
+    2027: ['2027-03-26', '2027-03-29', '2027-05-06', '2027-05-17'],
+    2028: ['2028-04-14', '2028-04-17', '2028-05-25', '2028-06-05'],
+  };
+  for (const [year, moving] of Object.entries(official)) {
+    for (const day of [`${year}-01-01`, ...moving, `${year}-05-01`, `${year}-10-03`, `${year}-12-25`, `${year}-12-26`]) assert.ok(closedDays[day], day);
+  }
+  // After the last date of the list: Whit Monday 2028 is refused and the AI knows it.
+  const later = settingsAt('2028-05-02T09:00');
+  assert.match(later.practiceText, /2028-05-25 \(Christi Himmelfahrt.*2028-06-05 \(Pfingstmontag/);
+  refused(book('2028-06-05T10:00'), /Pfingstmontag/);
+  assert.equal(book('2028-06-06T10:00').next, 'book');
+  // A shared holiday set to false is a normal working day, for the booking code and for the AI.
+  const open = { ...later.settings.closedDays, '2028-06-05': false };
+  assert.equal(book('2028-06-05T10:00', { change: { closedDays: open } }).next, 'book');
+  const source = fs.readFileSync(path.join(__dirname, 'settings.js'), 'utf8').replace('closedDays: {', "closedDays: { '2028-06-05': false,");
+  assert.doesNotMatch(new Function('$input', 'DateTime', source)({ all: () => [{ json: { chatInput: 'Hallo' } }] }, DateTime)[0].json.practiceText, /2028-06-05/);
+});

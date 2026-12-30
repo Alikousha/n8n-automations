@@ -90,9 +90,9 @@ The demo practice is in Berlin. For another German city, edit only the **Setting
 
 1. **`closedDays`:** remove `2027-03-08` (Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern) and add the days of your state from the table. One line per day, for example `'2027-05-27': 'Fronleichnam / Corpus Christi',`. The booking code refuses these days and tells the patient the reason.
 2. **`practice`:** set `address`, `phone`, `city` and `emergencyService` (who helps patients in pain when the practice is closed). The AI prompt reads all of them from here.
-3. **Every year:** add the new dates. A date that is not in the list counts as a normal working day.
+3. **Every year:** add your practice holiday and the extra days of your state. An extra day that is not in the list counts as a normal working day.
 
-These nine days are holidays in every state and most are already in the list: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. Extra days in 2027:
+Nine days are holidays in every state: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. The code calculates them for every year (Easter included), so they need no entry. Open on one of them? Add the date with `false`, for example `'2027-10-03': false,`. Extra days in 2027:
 
 | State | Extra public holidays 2027 |
 |---|---|
@@ -115,7 +115,7 @@ In 2027, 15 Aug, 3 Oct, 31 Oct and 26 Dec are Sundays and 1 May and 25 Dec are S
 
 ## Tests
 
-The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Fourteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks, the holiday list the AI sees, and a prompt without a fixed city. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Fifteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks, the calculated holidays of 2027 and 2028, the holiday list the AI sees, and a prompt without a fixed city. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
 
 ```bash
 npm install --no-save luxon@3
