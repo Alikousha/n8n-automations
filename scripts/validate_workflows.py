@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks every workflow.json: valid JSON, n8n structure, connections point to real nodes,
-and no credentials, API keys or phone numbers leaked into the export."""
+Google Sheets nodes write plain text (no formulas), and no credentials, API keys or phone numbers leaked into the export."""
 import json, re, sys, pathlib
 
 SECRET_PATTERNS = {
@@ -32,6 +32,12 @@ def check(path):
             for link in branch or []:
                 if link.get("node") not in names:
                     errors.append(f"'{src}' connects to unknown node '{link.get('node')}'")
+    for n in nodes:
+        params = n.get("parameters", {})
+        writes = str(params.get("operation", "")).lower() in ("append", "update", "appendorupdate")
+        if n.get("type") == "n8n-nodes-base.googleSheets" and writes and params.get("options", {}).get("cellFormat") != "RAW":
+            # The default lets Google Sheets run a value such as =IMPORTXML(...) from a form or an invoice as a formula.
+            errors.append(f"'{n.get('name')}' writes to Google Sheets without cellFormat RAW")
     for label, pat in SECRET_PATTERNS.items():
         for m in re.finditer(pat, text):
             if label == "Phone number" and set(m.group(0)[3:]) <= set("0 "):

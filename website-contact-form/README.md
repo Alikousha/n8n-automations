@@ -23,6 +23,7 @@ This workflow:
 - **Limits floods** to 30 messages per hour.
 - **Emails the owner** with name, company, topic and message; *Reply* answers the customer directly.
 - **Logs every message (optional):** enable the *Log to Sheet* node and each message becomes a row in Google Sheets (date, name, email, company, topic, message). It is off by default and never blocks the thank-you page if Sheets is down.
+- **Safe against formulas in the form:** a value such as `=IMPORTXML(...)` is written to the sheet as plain text (`cellFormat: RAW`, checked in CI), so Google Sheets never runs it. If you export the sheet as CSV and open it in Excel, that protection is gone: look at the file in a text editor first.
 - **Stores less personal data:** successful runs are not kept in the n8n execution log (workflow setting *Save successful production executions* = *Do not save*). Failed runs are kept, so a message is not lost when Gmail is down.
 - **Redirects** the visitor to a thank-you page, or back to the form with `?error=1` if the input is invalid.
 

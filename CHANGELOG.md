@@ -9,6 +9,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **e-rechnung-autopilot:** status `Bezahlt` in the Google Sheet. Paid invoices get no more due-date reminders but are still exported, with 1 new unit test.
 - **e-rechnung-autopilot:** two fictional credit notes (UBL and CII) in `test-invoices/`, used by 2 new unit tests from the XML to the export.
 - **bewerbungs-copilot:** 8 unit tests in CI for the job filter before the AI (title, region, duplicates, limits per company and per run).
+- **CI:** `validate_workflows.py` fails when a Google Sheets node writes without `cellFormat: RAW`, because a form field such as `=IMPORTXML(...)` would then run as a formula. All nine writing nodes already had it. README notes in **website-contact-form** and **ai-lead-follow-up**.
 
 ### Changed
 

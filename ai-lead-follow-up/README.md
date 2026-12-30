@@ -26,6 +26,7 @@ This workflow:
 - **Logs every lead** in Google Sheets and sends the owner a short note: score, category, one-sentence summary, contact data.
 - **Follows up daily at 09:00:** leads still `waiting` get a friendly nudge on day 2 and a short closing message on day 5, then they are marked `closed (no reply)`. Change Status in the sheet to `replied`, `won` or `lost` and the follow-ups stop.
 - **Stops by itself when the lead answers:** before each follow-up, one Gmail search looks for an email from the lead since your last message. If there is one, no follow-up goes out, Status becomes `replied` and the owner gets one short email naming the lead, so the answer is not missed. If the search fails, follow-ups run as before.
+- **Safe against formulas in the form:** a value such as `=IMPORTXML(...)` is written to the sheet as plain text (`cellFormat: RAW`, checked in CI), so Google Sheets never runs it. If you export the sheet as CSV and open it in Excel, that protection is gone: look at the file in a text editor first.
 - **Stores less personal data:** successful runs are not kept in the n8n execution log (workflow setting *Save successful production executions* = *Do not save*). Failed runs are kept for debugging.
 
 ## Example replies

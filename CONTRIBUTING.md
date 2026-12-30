@@ -15,6 +15,8 @@ Thanks for helping improve these workflows. Bug reports, questions and workflow 
    python3 scripts/check_test_counts.py
    ```
 
+   Google Sheets nodes that write must use *Cell Format* = *Let n8n format* (`cellFormat: RAW`), so text from a form or an invoice never runs as a formula.
+
 5. Redraw the diagram (CI checks that every workflow folder has `docs/workflow.svg`):
 
    ```bash
