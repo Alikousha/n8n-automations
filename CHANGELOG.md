@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+## [1.5.0] – 2026-12-31
+
+Ready for 2027: public holidays calculated for every year, paid invoices and credit notes handled properly, and 104 unit tests in CI.
+
 ### Added
 
 - **e-rechnung-autopilot:** status `Bezahlt` in the Google Sheet. Paid invoices get no more due-date reminders but are still exported, with 1 new unit test.
@@ -145,6 +149,7 @@ Each folder's README has the full setup guide.
 - CI ([`validate.yml`](.github/workflows/validate.yml)) checks on every push that each workflow is valid JSON, every connection points to an existing node, and no secrets, credential IDs or real webhook URLs leaked.
 - All demo data is fictional (`example.com` addresses, `000` phone numbers).
 
+[1.5.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Alikousha/n8n-automations/releases/tag/v1.2.0

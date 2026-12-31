@@ -2,7 +2,7 @@
 
 [![Validate workflows](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml/badge.svg)](https://github.com/Alikousha/n8n-automations/actions/workflows/validate.yml)
 
-> **What's new in [v1.4.0](https://github.com/Alikousha/n8n-automations/releases/tag/v1.4.0):** 90 unit tests in CI, credit notes in the E-Rechnung export, a CSV export that is safe to open in Excel, public holidays for all 16 German states in the AI receptionist, and less personal data in the n8n log. See the [changelog](CHANGELOG.md).
+> **What's new in [v1.5.0](https://github.com/Alikousha/n8n-automations/releases/tag/v1.5.0):** 104 unit tests in CI, public holidays of all German states calculated for every year in the AI receptionist, a `Bezahlt` status and proper credit notes in the E-Rechnung Autopilot, and a job filter that no longer loses jobs in "Remote (Deutschland)". See the [changelog](CHANGELOG.md).
 
 Production n8n workflows built and run by **Ali Kousha**, Freelance Technical Specialist (Web & AI) at [elAIguide](https://elaiguide.com).
 Each open-source folder contains an importable, sanitized workflow JSON, a README with the architecture, and setup steps. One folder is a showcase only (marked below).
