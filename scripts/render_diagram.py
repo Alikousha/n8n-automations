@@ -11,11 +11,13 @@ W, H, PAD, SX, SY = 200, 64, 60, 1.1, 0.8
 GOLD, PURPLE, BLUE, GREEN, GREY = "#D4A84B", "#B784F7", "#7FA7D9", "#6CC59A", "#8a8a8a"
 LOGIC = ("code", "switch", "if", "set", "merge", "filter", "splitInBatches", "splitOut", "wait", "noOp", "aggregate", "sort", "limit")
 
-def color(t):
+def color(node):
+    t = node["type"]
     short = t.split(".")[-1]
     if "trigger" in short.lower() or short == "webhook":
         return GOLD
-    if t.startswith("@n8n/n8n-nodes-langchain"):
+    # also plain HTTP requests to Gemini
+    if t.startswith("@n8n/n8n-nodes-langchain") or node["parameters"].get("nodeCredentialType") == "googlePalmApi":
         return PURPLE
     return BLUE if short in LOGIC else GREEN
 
@@ -45,12 +47,18 @@ def render(wf):
                         out.append(f'<path d="M{x1:.0f},{y1:.0f} L{x2:.0f},{y2:.0f}" fill="none" stroke="{PURPLE}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>')
     for n in nodes:
         x, y = pos[n["name"]]
-        c = color(n["type"])
-        name = n["name"] if len(n["name"]) <= 22 else n["name"][:21] + "…"
+        c = color(n)
+        name = n["name"] if len(n["name"]) <= 21 else n["name"][:19].rstrip() + "…"
         out += [f'<rect x="{x:.0f}" y="{y:.0f}" width="{W}" height="{H}" rx="10" fill="#1f1f1f" stroke="{c}" stroke-width="2"/>',
                 f'<rect x="{x:.0f}" y="{y:.0f}" width="8" height="{H}" rx="4" fill="{c}"/>',
                 f'<text x="{x + 18:.0f}" y="{y + 28:.0f}" fill="#F2EFE8" font-size="15" font-weight="600">{escape(name)}</text>',
                 f'<text x="{x + 18:.0f}" y="{y + 48:.0f}" fill="#9a9a9a" font-size="12">{escape(n["type"].split(".")[-1])}</text>']
+    used = {color(n) for n in nodes}
+    x = PAD
+    for c, label in ((GOLD, "Trigger"), (PURPLE, "AI"), (BLUE, "Logic / code"), (GREEN, "Integration")):
+        if c in used:
+            out.append(f'<rect x="{x}" y="18" width="14" height="14" rx="3" fill="{c}"/><text x="{x + 20}" y="30" fill="#cfcfcf" font-size="14">{label}</text>')
+            x += 150
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

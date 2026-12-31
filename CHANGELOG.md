@@ -16,6 +16,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-receptionist-dental-practice:** the nine public holidays of all German states are calculated for every year. Before, the list ended in May 2027 and later holidays would have been bookable. `closedDays` now only needs the practice holiday and the extra days of your state. 1 new unit test.
 - **ai-receptionist-dental-practice:** city and dental emergency service are now in the Settings node (`practice.city`, `practice.emergencyService`) instead of the AI prompt, so another city needs only one node. 1 new unit test.
 - **e-rechnung-autopilot:** `src/build.py` gives every node the same id on every build, so a rebuild only shows real changes in git. The output path is now optional.
+- **Diagrams:** `scripts/render_diagram.py` draws a colour legend, shows direct Gemini requests as AI and shortens long names so they stay in the box. Redrawn for **e-rechnung-autopilot**, **instagram-keyword-bot**, **ai-lead-follow-up** and **website-contact-form**.
 
 ### Fixed
 

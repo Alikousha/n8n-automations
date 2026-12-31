@@ -116,4 +116,8 @@
 <rect x="2260" y="492" width="8" height="64" rx="4" fill="#6CC59A"/>
 <text x="2278" y="520" fill="#F2EFE8" font-size="15" font-weight="600">Update Lead</text>
 <text x="2278" y="540" fill="#9a9a9a" font-size="12">googleSheets</text>
+<rect x="60" y="18" width="14" height="14" rx="3" fill="#D4A84B"/><text x="80" y="30" fill="#cfcfcf" font-size="14">Trigger</text>
+<rect x="210" y="18" width="14" height="14" rx="3" fill="#B784F7"/><text x="230" y="30" fill="#cfcfcf" font-size="14">AI</text>
+<rect x="360" y="18" width="14" height="14" rx="3" fill="#7FA7D9"/><text x="380" y="30" fill="#cfcfcf" font-size="14">Logic / code</text>
+<rect x="510" y="18" width="14" height="14" rx="3" fill="#6CC59A"/><text x="530" y="30" fill="#cfcfcf" font-size="14">Integration</text>
 </svg>
