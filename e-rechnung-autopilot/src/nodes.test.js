@@ -144,6 +144,22 @@ test('check: credit note is marked in the register, the same invoice twice is st
   assert.match(second.row['Prüfung'], /Doppelt/);
 });
 
+test('Telegram message: a credit note is called Gutschrift and has no due line', async () => {
+  const invoice = {
+    format: 'XRechnung (UBL)', typeCode: '380', invoiceNumber: 'RE-8', issueDate: '2026-11-03', dueDate: '2026-12-03', currency: 'EUR',
+    seller: { name: 'Bürobedarf Schneider GmbH', vatId: 'DE999000111' }, buyer: { name: 'Muster Handels GmbH' },
+    iban: 'DE89370400440532013000', net: 100, vat: 19, gross: 119, vatBreakdown: [{ rate: 19, base: 100, amount: 19 }], lines: [],
+    skonto: { percent: 2, until: '2026-11-13' },
+  };
+  const item = inv => ({ settings, invoice: inv, fileName: 'x.xml', fileType: 'xml', readBy: 'Code (exakt)' });
+  const items = [item(invoice), item({ ...invoice, typeCode: '381', invoiceNumber: 'GS-8' })];
+  const [bill, credit] = (await run('check_invoice.js', items, { withCore: true })).map(i => i.json.telegram.text);
+  assert.match(bill, /Neue Rechnung: Bürobedarf Schneider GmbH/);
+  assert.match(bill, /Fällig: 03\.12\.2026 · 💰 2 % Skonto bis 13\.11\.2026/);
+  assert.match(credit, /Neue Gutschrift: Bürobedarf Schneider GmbH/);
+  assert.doesNotMatch(credit, /Neue Rechnung|Fällig|Skonto/);
+});
+
 test('credit note files: from the XML to the register to the export as H', async () => {
   const dir = path.join(__dirname, '..', 'test-invoices');
   const { readXmlInvoice } = require('./core.js');

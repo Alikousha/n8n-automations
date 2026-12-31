@@ -69,11 +69,12 @@ for (let i = 0; i < items.length; i++) {
     'Exportiert': '',
   };
 
+  const credit = inv?.typeCode === '381'; // the supplier pays, so there is no due date and no Skonto to show
   const lines = [
-    `${errors.length ? '🔴' : warnings.length ? '🟡' : '🟢'} <b>Neue Rechnung: ${esc(row['Lieferant'] || it.fileName)}</b>`,
+    `${errors.length ? '🔴' : warnings.length ? '🟡' : '🟢'} <b>Neue ${credit ? 'Gutschrift' : 'Rechnung'}: ${esc(row['Lieferant'] || it.fileName)}</b>`,
     `Nr. ${esc(row['Rechnungsnr.'] || '–')} · ${deDate(row['Rechnungsdatum'])}`,
     `Brutto <b>${deMoney(inv?.gross)}</b> (Netto ${deMoney(inv?.net)} + USt ${deMoney(inv?.vat)})`,
-    `Fällig: ${deDate(row['Fällig am'])}` + (sk ? ` · 💰 ${sk.percent} % Skonto bis ${deDate(sk.until)}` : ''),
+    ...(credit ? [] : [`Fällig: ${deDate(row['Fällig am'])}` + (sk ? ` · 💰 ${sk.percent} % Skonto bis ${deDate(sk.until)}` : '')]),
     `Format: ${esc(row['Format'])} · gelesen von ${esc(row['Gelesen von'])}`,
     '',
     checks.length ? checks.map(c => (c.level === 'error' ? '❌ ' : '⚠️ ') + esc(c.text)).join('\n') : '✅ Alle Prüfungen bestanden.',

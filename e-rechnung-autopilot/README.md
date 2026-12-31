@@ -80,7 +80,7 @@ Run the tests locally:
 
 ```bash
 node --test src/core.test.js         # 13 unit tests (parser + checks), also run in CI
-node --test src/nodes.test.js        # 12 unit tests (approval, reminders, export), also run in CI
+node --test src/nodes.test.js        # 13 unit tests (approval, reminders, export), also run in CI
 cd src
 node test_core.js ../test-invoices
 node test_nodes.js ../test-invoices

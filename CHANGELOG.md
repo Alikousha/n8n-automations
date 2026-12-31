@@ -21,6 +21,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 - **bewerbungs-copilot:** the job filter deleted every bracket that starts with m, w, d, f or x, not only "(m/w/d)". "Remote (Deutschland)" and "Office (Düsseldorf)" were dropped as outside the region, and "IT Administrator (Windows)" and "(M365)" at one company counted as the same job. Only real gender notes are ignored now.
 - **e-rechnung-autopilot:** credit notes got warnings about a missing IBAN and due date, although the supplier is the one who pays. Both warnings now only appear for invoices.
+- **e-rechnung-autopilot:** the Telegram message for a credit note said "Neue Rechnung" and "Fällig: –". It now says "Neue Gutschrift" and has no due line. 1 new unit test.
 
 ## [1.4.0] – 2026-12-28
 
