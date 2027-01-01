@@ -9,6 +9,8 @@ const settings = {
     address: 'Musterstraße 12, 10115 Berlin',
     phone: '030 0000000',
     city: 'Berlin',
+    // Adds the extra public holidays of your state: BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH ('' = only the nine shared ones).
+    state: 'BE',
     // Who helps in the evening, at night, on weekends and holidays. The AI says this to patients in pain.
     emergencyService: 'the Berlin dental emergency service (zahnärztlicher Notdienst Berlin)'
   },
@@ -31,18 +33,16 @@ const settings = {
     5: [['08:00', '14:00']]
   },
 
-  // Closed days: practice holiday + the extra holiday of Berlin. The nine public holidays that all German
-  // states share are calculated below for every year, so they are not in this list.
-  // Other city? Remove 8 March and add the extra holidays of your state, one line per day (list for 2027: README → "Other cities").
-  // Open on a shared holiday? Add the date with false, for example '2027-10-03': false.
+  // Closed days: only your practice holiday. Public holidays are calculated below for every year:
+  // the nine that all German states share and the extra ones of practice.state.
+  // Local holiday (README → "Other cities")? Add it here, one line per day.
+  // Open on a public holiday? Add the date with false, for example '2027-10-03': false.
   closedDays: {
     '2026-12-24': 'Praxisurlaub / practice holiday',
     '2026-12-28': 'Praxisurlaub / practice holiday',
     '2026-12-29': 'Praxisurlaub / practice holiday',
     '2026-12-30': 'Praxisurlaub / practice holiday',
-    '2026-12-31': 'Praxisurlaub / practice holiday',
-    '2027-03-08': 'Frauentag (Berlin) / Women\'s Day',
-    '2028-03-08': 'Frauentag (Berlin) / Women\'s Day'
+    '2026-12-31': 'Praxisurlaub / practice holiday'
   },
 
   // Appointments the AI may book.
@@ -75,15 +75,28 @@ const settings = {
 const tz = settings.timezone;
 const now = DateTime.now().setZone(tz);
 
-// The nine public holidays of all German states. Five of them move with Easter (Gregorian calendar).
-function sharedHolidays(year) {
+// The nine public holidays of all German states + the extra ones of one state. Some move with Easter (Gregorian calendar).
+const STATES = ['BW', 'BY', 'BE', 'BB', 'HB', 'HH', 'HE', 'MV', 'NI', 'NW', 'RP', 'SL', 'SN', 'ST', 'SH', 'TH'];
+function publicHolidays(year, state) {
   const a = year % 19, b = Math.floor(year / 100), c = year % 100;
   const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
   const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
   const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
   const easter = DateTime.fromObject({ year, month: Math.floor(n / 31), day: (n % 31) + 1 }, { zone: tz });
   const fromEaster = days => easter.plus({ days }).toISODate();
+  const nov22 = DateTime.fromObject({ year, month: 11, day: 22 }, { zone: tz });
+  const extra = [ // [states, date, name]
+    ['BW BY ST', `${year}-01-06`, 'Heilige Drei Könige / Epiphany'],
+    ['BE MV', `${year}-03-08`, 'Frauentag / Women\'s Day'],
+    ['BW BY HE NW RP SL', fromEaster(60), 'Fronleichnam / Corpus Christi'],
+    ['SL', `${year}-08-15`, 'Mariä Himmelfahrt / Assumption Day'],
+    ['TH', `${year}-09-20`, 'Weltkindertag / Children\'s Day'],
+    ['BB HB HH MV NI SH SN ST TH', `${year}-10-31`, 'Reformationstag / Reformation Day'],
+    ['BW BY NW RP SL', `${year}-11-01`, 'Allerheiligen / All Saints\' Day'],
+    ['SN', nov22.minus({ days: (nov22.weekday + 4) % 7 }).toISODate(), 'Buß- und Bettag / Repentance Day'] // last Wednesday before 23 November
+  ].filter(([states]) => state && states.split(' ').includes(state)).map(([, day, name]) => [day, name]);
   return {
+    ...Object.fromEntries(extra),
     [`${year}-01-01`]: 'Neujahr / New Year',
     [fromEaster(-2)]: 'Karfreitag / Good Friday',
     [fromEaster(1)]: 'Ostermontag / Easter Monday',
@@ -95,7 +108,10 @@ function sharedHolidays(year) {
     [`${year}-12-26`]: '2. Weihnachtstag / Boxing Day'
   };
 }
-settings.closedDays = { ...sharedHolidays(now.year), ...sharedHolidays(now.year + 1), ...settings.closedDays }; // your own list wins
+const state = String(settings.practice.state || '').trim().toUpperCase();
+// A typing error must not make holidays bookable, so the workflow stops with a clear message.
+if (state && !STATES.includes(state)) throw new Error(`Settings: practice.state "${state}" is unknown. Use one of: ${STATES.join(', ')}`);
+settings.closedDays = { ...publicHolidays(now.year, state), ...publicHolidays(now.year + 1, state), ...settings.closedDays }; // your own list wins
 const out = [];
 
 for (const item of $input.all()) {

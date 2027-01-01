@@ -81,41 +81,41 @@ flowchart TD
 3. **Settings node:** set `toolUrl` to `https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH/tools`, set `toolSecret` to a long random string, and adjust the practice data, opening hours, holidays and appointment types.
 4. **Webhook node** *Booking Tools*: set the same path as in `toolUrl`.
 5. **Activate** the workflow and open the chat URL from the *Patient Chat* node.
-6. Outside Berlin, change the city, the emergency service and the public holidays in the Settings node: see [Other cities](#other-cities).
+6. Outside Berlin, change the city, the state and the emergency service in the Settings node: see [Other cities](#other-cities).
 7. Test: opening hours question, FAQ, booking on a weekday, booking on a weekend or holiday (must be refused), double booking (must be refused), and a pain message (must create a callback note).
 
 ## Other cities
 
 The demo practice is in Berlin. For another German city, edit only the **Settings node**:
 
-1. **`closedDays`:** remove `2027-03-08` (Women's Day is a holiday only in Berlin and Mecklenburg-Vorpommern) and add the days of your state from the table. One line per day, for example `'2027-05-27': 'Fronleichnam / Corpus Christi',`. The booking code refuses these days and tells the patient the reason.
+1. **`practice.state`:** the short code of your state from the table, for example `state: 'NW'` for Cologne. The code then adds the extra public holidays of this state for every year. The booking code refuses these days and tells the patient the reason. A wrong code stops the workflow with a clear message, so no holiday becomes bookable by mistake.
 2. **`practice`:** set `address`, `phone`, `city` and `emergencyService` (who helps patients in pain when the practice is closed). The AI prompt reads all of them from here.
-3. **Every year:** add your practice holiday and the extra days of your state. An extra day that is not in the list counts as a normal working day.
+3. **`closedDays`, every year:** add your practice holiday and, if you have one, the local holiday from the notes below the table. One line per day, for example `'2027-08-15': 'Mariä Himmelfahrt / Assumption Day',`.
 
-Nine days are holidays in every state: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. The code calculates them for every year (Easter included), so they need no entry. Open on one of them? Add the date with `false`, for example `'2027-10-03': false,`. Extra days in 2027:
+Nine days are holidays in every state: New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, 3 October, 25 and 26 December. The code calculates them for every year (Easter included), so they need no entry. Open on a public holiday? Add the date with `false`, for example `'2027-10-03': false,`. Extra days in 2027:
 
-| State | Extra public holidays 2027 |
-|---|---|
-| Baden-Württemberg | 6 Jan, 27 May, 1 Nov |
-| Bayern | 6 Jan, 27 May, 15 Aug ¹, 1 Nov |
-| Berlin | 8 Mar |
-| Brandenburg | 31 Oct ² |
-| Bremen, Hamburg, Niedersachsen, Schleswig-Holstein | 31 Oct |
-| Hessen | 27 May |
-| Mecklenburg-Vorpommern | 8 Mar, 31 Oct |
-| Nordrhein-Westfalen, Rheinland-Pfalz | 27 May, 1 Nov |
-| Saarland | 27 May, 15 Aug, 1 Nov |
-| Sachsen | 31 Oct, 17 Nov ³ |
-| Sachsen-Anhalt | 6 Jan, 31 Oct |
-| Thüringen | 20 Sep, 31 Oct ³ |
+| State | `state` | Extra public holidays 2027 |
+|---|---|---|
+| Baden-Württemberg | `BW` | 6 Jan, 27 May, 1 Nov |
+| Bayern | `BY` | 6 Jan, 27 May, 15 Aug ¹, 1 Nov |
+| Berlin | `BE` | 8 Mar |
+| Brandenburg | `BB` | 31 Oct ² |
+| Bremen, Hamburg, Niedersachsen, Schleswig-Holstein | `HB`, `HH`, `NI`, `SH` | 31 Oct |
+| Hessen | `HE` | 27 May |
+| Mecklenburg-Vorpommern | `MV` | 8 Mar, 31 Oct |
+| Nordrhein-Westfalen, Rheinland-Pfalz | `NW`, `RP` | 27 May, 1 Nov |
+| Saarland | `SL` | 27 May, 15 Aug, 1 Nov |
+| Sachsen | `SN` | 31 Oct, 17 Nov ³ |
+| Sachsen-Anhalt | `ST` | 6 Jan, 31 Oct |
+| Thüringen | `TH` | 20 Sep, 31 Oct ³ |
 
-¹ Only in towns with a Catholic majority. Augsburg also has 8 Aug. ² Easter Sunday and Whit Sunday are holidays too, but the practice is closed on Sundays anyway. ³ Corpus Christi (27 May) is also a holiday in some Catholic towns.
+¹ 15 Aug only in towns with a Catholic majority, so the code does not add it: put it in `closedDays` yourself. Augsburg also has 8 Aug. ² Easter Sunday and Whit Sunday are holidays too, but the practice is closed on Sundays anyway. ³ Corpus Christi (27 May) is also a holiday in some Catholic towns: add it yourself there.
 
 In 2027, 15 Aug, 3 Oct, 31 Oct and 26 Dec are Sundays and 1 May and 25 Dec are Saturdays, so they only matter if you open at weekends.
 
 ## Tests
 
-The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Fifteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks, the calculated holidays of 2027 and 2028, the holiday list the AI sees, and a prompt without a fixed city. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
+The booking code lives in [`src/`](src/) and is built into `workflow.json` by `python3 src/build.py`. Sixteen unit tests run it with a fixed clock and fake calendar events (also in CI): opening hours, lunch break, holidays, lead time, double booking, free slots, callbacks, the calculated holidays of 2027 and 2028, the extra holidays of all 16 states, the holiday list the AI sees, and a prompt without a fixed city. Eight more cover the public chat: language detection and the message limits per chat and per day. Another eight cover the nightly cleanup: only events with the demo mark that are older than the limit are deleted.
 
 ```bash
 npm install --no-save luxon@3

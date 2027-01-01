@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Added
+
+- **ai-receptionist-dental-practice:** `practice.state` in the Settings node (for example `'NW'`) adds the extra public holidays of that state for every year, Corpus Christi and the Saxon Buß- und Bettag included. `closedDays` now only needs the practice holiday. An unknown code stops the workflow with a clear message. 1 new unit test.
+
 ### Fixed
 
 - **bewerbungs-copilot:** jobs whose location is only "Remote", "100% Remote" or "Home Office" were dropped as outside the region. They now go to the AI, which looks for the country in the ad text. "Remote, USA" and similar are still dropped. 1 new unit test.

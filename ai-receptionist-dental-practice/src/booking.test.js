@@ -128,9 +128,9 @@ test('callback: needs name and phone, marks urgent ones, knows if the practice i
   assert.equal(call(cb).result.practiceOpenNow, false);
 });
 
-test('other cities: a holiday added in Settings is refused and listed for the AI only inside the booking horizon', () => {
+test('other cities: a holiday of the state is refused and listed for the AI only inside the booking horizon', () => {
   const source = fs.readFileSync(path.join(__dirname, 'settings.js'), 'utf8');
-  const cologne = source.replace(/\n    '2027-03-08':.*/, "\n    '2027-05-27': 'Fronleichnam / Corpus Christi',");
+  const cologne = source.replace("state: 'BE'", "state: 'NW'");
   assert.notEqual(cologne, source);
   const chat = code => new Function('$input', 'DateTime', code)({ all: () => [{ json: { chatInput: 'Hallo' } }] }, DateTime)[0].json;
   setNow('2027-04-12T09:00');
@@ -151,6 +151,28 @@ test('other cities: the system message has no fixed city, every practice value c
   const used = [...systemMessage.matchAll(/settings\.practice\.(\w+)/g)].map(m => m[1]);
   assert.ok(used.includes('city') && used.includes('emergencyService'));
   for (const key of used) assert.ok(practice[key], `Settings has practice.${key}`);
+});
+
+test('other cities: practice.state adds the extra holidays of each state, a typing error stops the workflow', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'settings.js'), 'utf8');
+  setNow('2027-01-02T09:00');
+  const daysOf = (state, year) => {
+    const code = source.replace("state: 'BE'", `state: '${state}'`);
+    const [{ json }] = new Function('$input', 'DateTime', code)({ all: () => [{ json: {} }] }, DateTime);
+    return Object.keys(json.settings.closedDays).filter(d => d.startsWith(year)).sort();
+  };
+  const shared = daysOf('', '2027');
+  assert.equal(shared.length, 9);
+  const extra = (state, year = '2027') => daysOf(state, year).filter(d => !daysOf('', year).includes(d)).map(d => d.slice(5)).join(' ');
+  const official = { // the table in the README
+    BW: '01-06 05-27 11-01', BY: '01-06 05-27 11-01', BE: '03-08', BB: '10-31', HB: '10-31', HH: '10-31', HE: '05-27', MV: '03-08 10-31',
+    NI: '10-31', NW: '05-27 11-01', RP: '05-27 11-01', SL: '05-27 08-15 11-01', SN: '10-31 11-17', ST: '01-06 10-31', SH: '10-31', TH: '09-20 10-31',
+  };
+  for (const [state, days] of Object.entries(official)) assert.equal(extra(state), days, state);
+  assert.equal(extra('SN', '2028'), '10-31 11-22'); // Buß- und Bettag and Corpus Christi move every year
+  assert.equal(extra('NW', '2028'), '06-15 11-01');
+  assert.equal(extra(' nw '), official.NW);
+  assert.throws(() => daysOf('Köln', '2027'), /practice\.state "KÖLN" is unknown\. Use one of: BW, BY/);
 });
 
 test('shared holidays are calculated for every year, the list in Settings wins', () => {
