@@ -160,6 +160,29 @@ test('Telegram message: a credit note is called Gutschrift and has no due line',
   assert.doesNotMatch(credit, /Neue Rechnung|Fällig|Skonto/);
 });
 
+test('currency: approval, checks, reminder and export show the currency of the invoice, never add two of them up', async () => {
+  const invoice = {
+    format: 'XRechnung (UBL)', typeCode: '380', invoiceNumber: 'CH-1', issueDate: '2026-11-03', dueDate: '2026-11-12', currency: 'CHF',
+    seller: { name: 'Alpen Muster AG', vatId: 'CH123456' }, buyer: { name: 'Muster Handels GmbH' },
+    iban: 'DE89370400440532013000', net: 100, vat: 19, gross: 120, vatBreakdown: [], lines: [],
+  };
+  const item = extra => ({ settings, invoice: { ...invoice, ...extra }, fileName: 'x.xml', fileType: 'xml', readBy: 'Code (exakt)' });
+  const items = [item(), item({ invoiceNumber: 'X-2', currency: '<b>' }), item({ invoiceNumber: 'X-3', currency: '' })];
+  const [chf, broken, empty] = (await run('check_invoice.js', items, { withCore: true })).map(i => i.json.telegram.text);
+  assert.match(chf, /Brutto <b>120,00 CHF<\/b> \(Netto 100,00 CHF \+ USt 19,00 CHF\)/);
+  assert.match(chf, /Netto \+ USt \(119,00 CHF\) ≠ Brutto \(120,00 CHF\)/);
+  assert.doesNotMatch(chf, /€/);
+  assert.match(broken, /120,00 &lt;B&gt;/); // text from the file cannot break the Telegram HTML
+  assert.match(empty, /Brutto <b>120,00 €/);
+
+  const rows = [row({ Brutto: 200 }), row({ ID: 'ER-2', Brutto: 1000, 'Währung': 'USD', 'Fällig am': '2026-11-12', 'Skonto %': 2, 'Skonto bis': '2026-11-10' }),
+    row({ ID: 'ER-3', Brutto: 50, 'Währung': 'usd', Format: 'XRechnung (UBL) · Gutschrift' })];
+  const [{ json: { text } }] = await run('due_soon.js', rows);
+  assert.match(text, /20,00 USD sparen/);
+  assert.match(text, /· 1\.000,00 USD · fällig/);
+  assert.match((await run('build_export.js', rows))[0].json.caption, /3 Rechnung\(en\), Summe 200,00 € \+ 950,00 USD$/);
+});
+
 test('credit note files: from the XML to the register to the export as H', async () => {
   const dir = path.join(__dirname, '..', 'test-invoices');
   const { readXmlInvoice } = require('./core.js');

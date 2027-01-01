@@ -227,7 +227,8 @@ function checkInvoice(inv, opts) {
   const out = [];
   const add = (level, code, text) => out.push({ level, code, text });
   const eq = (a, b) => a != null && b != null && Math.abs(a - b) <= tol;
-  const de = n => (n == null ? '–' : n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €');
+  const unit = !inv.currency || inv.currency === 'EUR' ? '€' : inv.currency;
+  const de = n => (n == null ? '–' : n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + unit);
 
   if (inv.format === 'PDF (KI gelesen)') {
     add('warning', 'NO_EINVOICE', 'Keine E-Rechnung (nur PDF). Ab 2027/2028 Pflicht: XRechnung oder ZUGFeRD beim Lieferanten anfordern.');

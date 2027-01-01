@@ -10,6 +10,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ### Fixed
 
+- **e-rechnung-autopilot:** the Telegram messages always showed "€", also for invoices in USD or CHF. Approval, check results, reminders and the export now show the currency of the invoice, and the export has one sum per currency. 1 new unit test.
 - **bewerbungs-copilot:** jobs whose location is only "Remote", "100% Remote" or "Home Office" were dropped as outside the region. They now go to the AI, which looks for the country in the ad text. "Remote, USA" and similar are still dropped. 1 new unit test.
 
 ## [1.5.0] – 2026-12-31

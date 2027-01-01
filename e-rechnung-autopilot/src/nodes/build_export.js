@@ -29,11 +29,17 @@ const buf = Buffer.from(csv, 'utf8');
 let data;
 try { data = await this.helpers.prepareBinaryData(buf, fileName, 'text/csv'); }
 catch (e) { data = { data: buf.toString('base64'), mimeType: 'text/csv', fileName, fileExtension: 'csv' }; }
-const sum = rows.reduce((a, r) => a + (Math.abs(toNum(r['Brutto'])) || 0) * (isCredit(r) ? -1 : 1), 0);
+// One sum per currency: euros and dollars are never added up.
+const sums = {};
+for (const r of rows) {
+  const cur = String(r['Währung'] || 'EUR').trim().toUpperCase();
+  sums[cur] = (sums[cur] || 0) + (Math.abs(toNum(r['Brutto'])) || 0) * (isCredit(r) ? -1 : 1);
+}
+const sumText = Object.entries(sums).map(([cur, n]) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur === 'EUR' ? '€' : cur}`).join(' + ');
 return [{
   json: {
     ids: rows.map(r => r['ID']),
-    caption: `📤 Buchungsexport: ${rows.length} Rechnung(en), Summe ${sum.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`,
+    caption: `📤 Buchungsexport: ${rows.length} Rechnung(en), Summe ${sumText}`,
   },
   binary: { data },
 }];
