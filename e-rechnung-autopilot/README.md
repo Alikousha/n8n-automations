@@ -4,6 +4,8 @@
 
 Automated intake, validation and approval of German supplier invoices (XRechnung, ZUGFeRD / Factur-X and plain PDF) with n8n.
 
+Also listed in [awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates), a community collection of n8n workflows.
+
 ## Quick import
 
 1. Download [`workflow.json`](https://raw.githubusercontent.com/Alikousha/n8n-automations/main/e-rechnung-autopilot/workflow.json) (right-click → *Save link as*).
