@@ -107,7 +107,7 @@ node --test bewerbungs-copilot/src/job_filter.test.js
 
 Eight more tests check the hard score rules in the node *Bewertung lesen*: German level, security clearance and citizenship, region, years of experience, and that an email address invented by the AI is never used.
 
-Another eight run the node *Jobs filtern*, which decides what the AI sees at all: title words, region and remote jobs, excluded companies, old ads, duplicates from several portals, the limits per company and per run, and links you send yourself.
+Another nine run the node *Jobs filtern*, which decides what the AI sees at all: title words, region and remote jobs (a job with only "Remote" as its location goes to the AI, which looks for the country in the ad text), excluded companies, old ads, duplicates from several portals, the limits per company and per run, and links you send yourself.
 
 The guard is a pattern check for numbers, known tools and job titles. It does not catch every wrong sentence, so read each draft before you approve it.
 

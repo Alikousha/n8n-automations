@@ -16,8 +16,8 @@ const daysAgo = n => new Date(Date.now() - n * 86400000).toLocaleString('sv-SE',
 const ad = { source: 'Arbeitnow', title: 'IT Administrator', company: 'Beispiel Netz GmbH', location: 'Bonn', text: 'Fictional job ad.', url: 'https://example.com/1' };
 
 // One run for the owner. Returns the jobs that go to the AI, the numbers for the daily report and the memory.
-async function run(jobs, { store = {}, scoring = {}, bundle = {}, http } = {}) {
-  const settings = { ...demo, scoring: { ...demo.scoring, ...scoring } };
+async function run(jobs, { store = {}, scoring = {}, search = {}, bundle = {}, http } = {}) {
+  const settings = { ...demo, scoring: { ...demo.scoring, ...scoring }, search: { ...demo.search, ...search } };
   const $ = () => ({ first: () => ({ json: { settings, source: 'search' } }) });
   const input = { all: () => [{ json: { bundles: [{ chatId: 'test', jobs: jobs.map(j => ({ ...ad, ...j })), ...bundle }] } }] };
   const self = { helpers: { httpRequest: http || (() => { throw new Error('no HTTP request expected'); }) } };
@@ -39,6 +39,16 @@ test('region: a city from Settings, or remote in Germany', async () => {
   }
   for (const location of ['München', 'Remote, USA', 'London']) assert.equal(await why({ location, remote: true }), 'Ort', location);
   assert.equal(await why({ location: '', remote: false }), 'Ort');
+});
+
+test('region: "Remote" without a country goes to the AI, which reads the ad text', async () => {
+  for (const location of ['Remote', 'remote', '100% Remote', 'Fully remote', 'Home Office', 'Homeoffice (100 %)', 'Remote / Home Office']) {
+    assert.ok(await passes({ location }), location);
+    assert.equal((await run([{ location }], { search: { acceptRemote: false } })).out.length, 0, `${location}, remote jobs switched off`);
+  }
+  for (const location of ['Remote, USA', 'Remote - Poland', 'Remote (worldwide)', 'Home Office, Wien']) assert.equal(await why({ location }), 'Ort', location);
+  const filterOf = name => codeOf(name).match(/function prefilter[\s\S]*?\n}/)[0];
+  assert.equal(filterOf('Karriereseiten prüfen'), filterOf('Jobs filtern'), 'career pages use the same filter');
   assert.ok(await passes({ location: 'München', source: 'Jobbörse BA' }), 'the Jobbörse search is already limited to the region');
 });
 

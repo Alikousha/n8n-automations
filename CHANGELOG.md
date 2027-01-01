@@ -4,6 +4,10 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## [Unreleased]
 
+### Fixed
+
+- **bewerbungs-copilot:** jobs whose location is only "Remote", "100% Remote" or "Home Office" were dropped as outside the region. They now go to the AI, which looks for the country in the ad text. "Remote, USA" and similar are still dropped. 1 new unit test.
+
 ## [1.5.0] – 2026-12-31
 
 Ready for 2027: public holidays calculated for every year, paid invoices and credit notes handled properly, and 104 unit tests in CI.
