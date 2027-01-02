@@ -7,11 +7,13 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 ### Added
 
 - **ai-receptionist-dental-practice:** `practice.state` in the Settings node (for example `'NW'`) adds the extra public holidays of that state for every year, Corpus Christi and the Saxon Buß- und Bettag included. `closedDays` now only needs the practice holiday. An unknown code stops the workflow with a clear message. 1 new unit test.
+- **bewerbungs-copilot:** 8 unit tests in CI for the weekly career-page check (job systems, careers link, `robots.txt`, broken pages), with fictional companies and no network.
 
 ### Fixed
 
 - **e-rechnung-autopilot:** the Telegram messages always showed "€", also for invoices in USD or CHF. Approval, check results, reminders and the export now show the currency of the invoice, and the export has one sum per currency. 1 new unit test.
 - **bewerbungs-copilot:** jobs whose location is only "Remote", "100% Remote" or "Home Office" were dropped as outside the region. They now go to the AI, which looks for the country in the ad text. "Remote, USA" and similar are still dropped. 1 new unit test.
+- **bewerbungs-copilot:** the career-page check took the first link with "jobs" or "stellen" in it, also `mailto:jobs@…`, a style sheet or `/bestellen`, and saved it as the careers page. These are skipped now. Job lists embedded with the Greenhouse script are recognised, and a static file of a job system no longer hides the real address.
 
 ## [1.5.0] – 2026-12-31
 

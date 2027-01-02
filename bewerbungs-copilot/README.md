@@ -83,6 +83,7 @@ flowchart TD
 | `src/honesty_guard.js` | The honesty guard (part of the node *Entwurf prüfen*), with tests and `build.py` |
 | `src/score_rules.test.js` | Tests for the hard score rules in the node *Bewertung lesen* |
 | `src/job_filter.test.js` | Tests for the filter before the AI in the node *Jobs filtern* |
+| `src/career_pages.test.js` | Tests for the weekly career-page check in the node *Karriereseiten prüfen* |
 
 ## Setup
 
@@ -103,11 +104,14 @@ The honesty guard lives in [`src/honesty_guard.js`](src/honesty_guard.js) and is
 node --test bewerbungs-copilot/src/honesty_guard.test.js
 node --test bewerbungs-copilot/src/score_rules.test.js
 node --test bewerbungs-copilot/src/job_filter.test.js
+node --test bewerbungs-copilot/src/career_pages.test.js
 ```
 
 Eight more tests check the hard score rules in the node *Bewertung lesen*: German level, security clearance and citizenship, region, years of experience, and that an email address invented by the AI is never used.
 
 Another nine run the node *Jobs filtern*, which decides what the AI sees at all: title words, region and remote jobs (a job with only "Remote" as its location goes to the AI, which looks for the country in the ad text), excluded companies, old ads, duplicates from several portals, the limits per company and per run, and links you send yourself.
+
+The last eight run the node *Karriereseiten prüfen* against fictional company websites, without network: which job system a page uses (Personio, Greenhouse, Workday and others), finding the careers link, never opening sites that forbid it (`robots.txt`, LinkedIn and similar), and carrying on when one company's page is broken.
 
 The guard is a pattern check for numbers, known tools and job titles. It does not catch every wrong sentence, so read each draft before you approve it.
 
