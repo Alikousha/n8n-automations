@@ -8,6 +8,7 @@ import json, pathlib, sys
 from html import escape
 
 W, H, PAD, SX, SY = 200, 64, 60, 1.1, 0.8
+GAP_X, GAP_Y = 24, 8
 GOLD, PURPLE, BLUE, GREEN, GREY = "#D4A84B", "#B784F7", "#7FA7D9", "#6CC59A", "#8a8a8a"
 LOGIC = ("code", "switch", "if", "set", "merge", "filter", "splitInBatches", "splitOut", "wait", "noOp", "aggregate", "sort", "limit")
 
@@ -21,11 +22,23 @@ def color(node):
         return PURPLE
     return BLUE if short in LOGIC else GREEN
 
+def spread(pos):
+    """n8n draws smaller boxes, so neighbours can overlap here: move the right one until there is a gap."""
+    placed = []
+    for name in sorted(pos, key=lambda n: pos[n]):
+        x, y = pos[name]
+        for px, py in sorted(placed):
+            if abs(y - py) < H + GAP_Y and x < px + W + GAP_X and px < x + W + GAP_X:
+                x = px + W + GAP_X
+        pos[name] = (x, y)
+        placed.append((x, y))
+
 def render(wf):
     nodes = [n for n in wf["nodes"] if not n["type"].endswith("stickyNote")]
     minx = min(n["position"][0] for n in nodes)
     miny = min(n["position"][1] for n in nodes)
     pos = {n["name"]: (PAD + (n["position"][0] - minx) * SX, PAD + (n["position"][1] - miny) * SY) for n in nodes}
+    spread(pos)
     width = int(max(x for x, _ in pos.values()) + W + PAD)
     height = int(max(y for _, y in pos.values()) + H + PAD)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="Inter,Helvetica,Arial,sans-serif">',

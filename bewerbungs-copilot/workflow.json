@@ -92,7 +92,7 @@
       "typeVersion": 1,
       "position": [
         -700,
-        720
+        1400
       ],
       "id": "ca71ec5c-05d1-4925-8f89-1a9e4cc64375",
       "name": "Notiz d32e3e"
@@ -100,7 +100,7 @@
     {
       "parameters": {
         "content": "### 4 · Apply (only after ✅)",
-        "height": 360,
+        "height": 440,
         "width": 1640,
         "color": 7
       },
@@ -108,7 +108,7 @@
       "typeVersion": 1,
       "position": [
         -700,
-        1000
+        1680
       ],
       "id": "a7688f7a-ed9d-411c-8c65-73a672958541",
       "name": "Notiz e62cf4"
@@ -1201,7 +1201,7 @@
       "typeVersion": 2,
       "position": [
         -640,
-        440
+        1060
       ],
       "id": "6dc41c89-42d3-4eef-b444-a6b5948cb63f",
       "name": "Lebenslauf vorbereiten"
@@ -1229,7 +1229,7 @@
       "typeVersion": 4.2,
       "position": [
         -420,
-        440
+        1060
       ],
       "id": "469cfc49-8338-4bed-be50-309b70555fc9",
       "name": "KI: Lebenslauf lesen",
@@ -1252,7 +1252,7 @@
       "typeVersion": 2,
       "position": [
         -200,
-        440
+        1060
       ],
       "id": "0b8fad96-ed67-45ca-a180-473cab2165eb",
       "name": "Lebenslauf prüfen"
@@ -1387,7 +1387,7 @@
       "typeVersion": 2,
       "position": [
         -640,
-        620
+        1240
       ],
       "id": "0c7afa13-7aba-48ca-8012-c5cd498b9778",
       "name": "Profil vorbereiten"
@@ -1415,7 +1415,7 @@
       "typeVersion": 4.2,
       "position": [
         -420,
-        620
+        1240
       ],
       "id": "4ec4c2c6-0f14-496a-9e33-add058a242dc",
       "name": "KI: Profil",
@@ -1438,7 +1438,7 @@
       "typeVersion": 2,
       "position": [
         -200,
-        620
+        1240
       ],
       "id": "ae69b7d8-54dc-4c97-8698-ac4b4723eee9",
       "name": "Profil lesen"
@@ -1499,7 +1499,7 @@
       "typeVersion": 2,
       "position": [
         -640,
-        800
+        1480
       ],
       "id": "ed903485-f60a-44f1-9ea3-3e99e72e13ca",
       "name": "Entwurf vorbereiten"
@@ -1527,7 +1527,7 @@
       "typeVersion": 4.2,
       "position": [
         -420,
-        800
+        1480
       ],
       "id": "a65dca4f-809b-4cd3-8d64-ab7043df2022",
       "name": "KI: Schreiben",
@@ -1550,7 +1550,7 @@
       "typeVersion": 2,
       "position": [
         -200,
-        800
+        1480
       ],
       "id": "385565b7-5087-450b-be21-553b026c1838",
       "name": "Entwurf prüfen"
@@ -1592,7 +1592,7 @@
       "typeVersion": 4.2,
       "position": [
         20,
-        800
+        1480
       ],
       "id": "51249f9c-17bb-4b8c-b169-2421611cd618",
       "name": "PDF erstellen",
@@ -1606,7 +1606,7 @@
       "typeVersion": 2,
       "position": [
         240,
-        800
+        1480
       ],
       "id": "eff5cc9b-7c47-4eab-a7b8-4e9873e78926",
       "name": "PDF benennen"
@@ -1679,7 +1679,7 @@
       "typeVersion": 1.2,
       "position": [
         460,
-        800
+        1480
       ],
       "id": "24d44ca9-b63c-431b-ad7a-2962240722a8",
       "name": "Telegram: Entwurf",
@@ -1698,7 +1698,7 @@
       "typeVersion": 2,
       "position": [
         -200,
-        980
+        1660
       ],
       "id": "b59b7aab-adce-46ca-9416-c441f1622a34",
       "name": "Neu datieren"
@@ -1740,7 +1740,7 @@
       "typeVersion": 4.2,
       "position": [
         20,
-        980
+        1660
       ],
       "id": "7545b83d-8d89-4087-ad97-b6931275138d",
       "name": "PDF neu erstellen",
@@ -1754,7 +1754,7 @@
       "typeVersion": 2,
       "position": [
         240,
-        980
+        1660
       ],
       "id": "3d647a03-11c6-4cf7-943e-c2caaf024b97",
       "name": "PDF neu benennen"
@@ -1767,7 +1767,7 @@
       "typeVersion": 2,
       "position": [
         -640,
-        1120
+        1880
       ],
       "id": "b9aa4dad-d4aa-495c-a749-49d4a2ba662b",
       "name": "Bewerbung vorbereiten"
@@ -1809,7 +1809,7 @@
       "typeVersion": 4.2,
       "position": [
         -420,
-        1120
+        1880
       ],
       "id": "5d419aef-1d7e-4b2c-9118-34d2d3f162e9",
       "name": "PDF für Versand",
@@ -1823,7 +1823,7 @@
       "typeVersion": 2,
       "position": [
         -200,
-        1120
+        1880
       ],
       "id": "20659eae-9aa5-4906-8dd2-dea1ba543db1",
       "name": "Versand vorbereiten"
@@ -1838,7 +1838,7 @@
       "typeVersion": 3.2,
       "position": [
         20,
-        1120
+        1880
       ],
       "id": "5167930f-8d65-4dc9-8d66-0dcde1366dd2",
       "name": "Versandweg"
@@ -1865,7 +1865,7 @@
       "typeVersion": 2.1,
       "position": [
         260,
-        1040
+        1800
       ],
       "id": "a9779b4f-b347-4ff6-834e-121a3baac4e8",
       "name": "Gmail: Bewerbung senden",
@@ -1919,7 +1919,7 @@
       "typeVersion": 1.2,
       "position": [
         260,
-        1200
+        1960
       ],
       "id": "6b737074-79c6-4df4-95b3-7c25d679c688",
       "name": "Telegram: Bewerbungspaket",
@@ -1938,7 +1938,7 @@
       "typeVersion": 2,
       "position": [
         500,
-        1120
+        1880
       ],
       "id": "44689698-a189-4fa9-9c94-0a8df096e915",
       "name": "Nach Versand"

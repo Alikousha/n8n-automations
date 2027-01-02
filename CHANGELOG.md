@@ -9,6 +9,11 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 - **ai-receptionist-dental-practice:** `practice.state` in the Settings node (for example `'NW'`) adds the extra public holidays of that state for every year, Corpus Christi and the Saxon Buß- und Bettag included. `closedDays` now only needs the practice holiday. An unknown code stops the workflow with a clear message. 1 new unit test.
 - **bewerbungs-copilot:** 8 unit tests in CI for the weekly career-page check (job systems, careers link, `robots.txt`, broken pages), with fictional companies and no network.
 
+### Changed
+
+- **Diagrams:** `scripts/render_diagram.py` keeps a gap between neighbouring boxes. Redrawn for **bewerbungs-copilot** and **ai-receptionist-dental-practice**.
+- **bewerbungs-copilot:** several rows of nodes lay on top of each other on the n8n canvas. They now have their own space; only positions changed.
+
 ### Fixed
 
 - **e-rechnung-autopilot:** the Telegram messages always showed "€", also for invoices in USD or CHF. Approval, check results, reminders and the export now show the currency of the invoice, and the export has one sum per currency. 1 new unit test.
